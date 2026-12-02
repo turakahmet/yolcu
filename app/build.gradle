@@ -23,9 +23,12 @@ android {
         }
     }
 
-    // Yayın imzası: şifreler koda girmez; git'e girmeyen key/keystore.properties dosyasından okunur.
-    // Dosya yoksa release derlemesi imzasız üretilir (Play'e yüklenemez).
-    def keystorePropsFile = rootProject.file("key/keystore.properties")
+    // Yayın imzası: şifreler koda ve depoya girmez. keystore.properties dosyasının yeri,
+    // kullanıcı düzeyindeki ~/.gradle/gradle.properties içindeki "islamyolu.keystoreProps"
+    // özelliğinden okunur (proje dışındaki anahtarlar klasörü). Tanımlı değilse eski
+    // key/keystore.properties denenir. Dosya yoksa release derlemesi imzasız üretilir.
+    def keystorePropsPath = findProperty("islamyolu.keystoreProps")
+    def keystorePropsFile = keystorePropsPath ? file(keystorePropsPath) : rootProject.file("key/keystore.properties")
     def keystoreProps = new Properties()
     if (keystorePropsFile.exists()) {
         keystorePropsFile.withInputStream { keystoreProps.load(it) }
@@ -33,7 +36,8 @@ android {
     signingConfigs {
         release {
             if (keystorePropsFile.exists()) {
-                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                // storeFile, keystore.properties dosyasının bulunduğu klasöre göre çözülür
+                storeFile = new File(keystorePropsFile.parentFile, keystoreProps.getProperty("storeFile"))
                 storePassword = keystoreProps.getProperty("storePassword")
                 keyAlias = keystoreProps.getProperty("keyAlias")
                 keyPassword = keystoreProps.getProperty("keyPassword")
