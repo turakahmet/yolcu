@@ -1252,6 +1252,24 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
 <!-- Ana ekran: hava durumu kartı -->
     <string name="weather_temp_placeholder" translatable="false">—°</string>
     <string name="weather_unavailable">%1$s için hava durumu alınamadı.</string>
+    <string name="weather_attribution">Hava verisi: Open-Meteo.com</string>
+    <!-- Hava durumu açıklamaları (WMO hava kodu → WeatherData.getWeatherDescriptionRes) -->
+    <string name="weather_desc_unknown">Bilinmiyor</string>
+    <string name="weather_desc_clear">Açık hava</string>
+    <string name="weather_desc_mostly_clear">Az bulutlu</string>
+    <string name="weather_desc_partly_cloudy">Parçalı bulutlu</string>
+    <string name="weather_desc_cloudy">Hava bulutlu</string>
+    <string name="weather_desc_sandstorm">Kum fırtınası</string>
+    <string name="weather_desc_fog">Sisli</string>
+    <string name="weather_desc_dense_fog">Yoğun sis</string>
+    <string name="weather_desc_drizzle">Yağmur çiseleme</string>
+    <string name="weather_desc_rain">Yağmurlu</string>
+    <string name="weather_desc_heavy_rain">Şiddetli yağmur</string>
+    <string name="weather_desc_snow">Kar yağışlı</string>
+    <string name="weather_desc_sleet">Karla karışık yağış</string>
+    <string name="weather_desc_snow_grains">Kar kristalleri</string>
+    <string name="weather_desc_storm">Fırtına</string>
+    <string name="weather_desc_thunderstorm">Şiddetli fırtına</string>
     <string name="weather_temp_format" translatable="false">%1$.1f°</string>
     <string name="weather_temp_whole_format" translatable="false">%1$d°</string>
     <!-- Ana Sayfa geri sayım kutuları -->

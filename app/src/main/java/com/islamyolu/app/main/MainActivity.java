@@ -29,8 +29,10 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
@@ -160,11 +162,12 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
                 prayerTimesViewModel.retrySync();
             }
         });
-        // Geri tuşu davranışını ayarla
+        // Geri tuşu: açık menü kapanır; menü ekranlarından Ana Sayfa'ya dönülür; Ana Sayfa'da uygulama kapanır.
+        // Fragment'ların kendi geri davranışları (sonradan eklendikleri için) bundan önce çalışır.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                finish();
+                handleBack();
             }
         });
 
@@ -191,6 +194,24 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         prayerTimesViewModel.refresh(MAIN_SCREEN_DAYS_AHEAD);
     }
 
+    private void handleBack() {
+        DrawerLayout drawer = binding.drawerLayout;
+        if (drawer.isDrawerOpen(GravityCompat.START)) {
+            drawer.closeDrawer(GravityCompat.START);
+            return;
+        }
+        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
+        NavDestination current = navController.getCurrentDestination();
+        if (current == null || current.getId() == R.id.nav_dashboard) {
+            finish();
+            return;
+        }
+        // Ana Sayfa yığında ise ona dönülür (aradaki ekranlar kapanır); değilse açılır
+        if (!navController.popBackStack(R.id.nav_dashboard, false)) {
+            navController.navigate(R.id.nav_dashboard);
+        }
+    }
+
     private void openCitySelection() {
         startActivity(new Intent(this, CitySelectionActivity.class));
     }
@@ -211,8 +232,12 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
         // Büyük başlık yalnızca Ana Sayfa'da; diğer ekranlarda ince çubuk
         homeHeader = new HomeHeader(this, binding.appBarMain.toolbar);
-        navController.addOnDestinationChangedListener((controller, destination, arguments) ->
-                homeHeader.setExpanded(destination.getId() == R.id.nav_dashboard));
+        View content = findViewById(R.id.nav_host_fragment_content_main);
+        navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
+            boolean home = destination.getId() == R.id.nav_dashboard;
+            homeHeader.setExpanded(home);
+            SystemBars.setHomeNavigation(this, content, home);
+        });
 
 
         // NavigationView'in header'ından View'leri bulma

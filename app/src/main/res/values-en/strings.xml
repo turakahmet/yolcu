@@ -337,6 +337,23 @@
     <string name="konum_verisi_bekliyor">Choose a city for the weather</string>
     <string name="weatherRefresh">Refresh weather</string>
     <string name="weather_unavailable">Weather is unavailable for %1$s.</string>
+    <string name="weather_attribution">Weather data: Open-Meteo.com</string>
+    <string name="weather_desc_unknown">Unknown</string>
+    <string name="weather_desc_clear">Clear sky</string>
+    <string name="weather_desc_mostly_clear">Mainly clear</string>
+    <string name="weather_desc_partly_cloudy">Partly cloudy</string>
+    <string name="weather_desc_cloudy">Cloudy</string>
+    <string name="weather_desc_sandstorm">Sandstorm</string>
+    <string name="weather_desc_fog">Foggy</string>
+    <string name="weather_desc_dense_fog">Dense fog</string>
+    <string name="weather_desc_drizzle">Drizzle</string>
+    <string name="weather_desc_rain">Rain</string>
+    <string name="weather_desc_heavy_rain">Heavy rain</string>
+    <string name="weather_desc_snow">Snow</string>
+    <string name="weather_desc_sleet">Sleet</string>
+    <string name="weather_desc_snow_grains">Snow grains</string>
+    <string name="weather_desc_storm">Storm</string>
+    <string name="weather_desc_thunderstorm">Severe thunderstorm</string>
     <!-- Home countdown boxes -->
     <string name="countdown_unit_hours">HOURS</string>
     <string name="countdown_unit_minutes">MINUTES</string>

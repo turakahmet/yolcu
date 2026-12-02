@@ -100,6 +100,8 @@
     <color name="color_home_bg_top">#0F3B2B</color>
     <color name="color_home_bg_mid">#1A4A35</color>
     <color name="color_home_bg_bottom">#2F5E40</color>
+    <!-- Ana Sayfa'da gezinme çubuğu (iki temada aynı; sayfa zemininin alt rengi) -->
+    <color name="color_home_nav_bar_scrim">#E62F5E40</color>
     <!-- Ana Sayfa geri sayım: kutu zemini ve etiketin iki yanındaki çizgi -->
     <color name="color_countdown_box">#4D0B2A1E</color>
     <color name="color_countdown_line">#99FFE08A</color>

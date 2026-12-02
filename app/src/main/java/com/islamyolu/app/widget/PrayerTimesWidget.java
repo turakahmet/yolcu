@@ -461,14 +461,14 @@ public class PrayerTimesWidget extends AppWidgetProvider {
                     double temp = weatherData.getCurrentWeather().getTemperature();
                     int roundedTemp = (temp % 1.0 >= 0.5) ? (int) Math.ceil(temp) : (int) Math.floor(temp);
 
-                    String weatherDesc = weatherData.getWeatherDescription();
+                    int weatherDescRes = weatherData.getWeatherDescriptionRes();
                     views.setTextViewText(R.id.weather_temp,
                             String.format(Locale.getDefault(), "%d°C", roundedTemp));
 
-                    views.setTextViewText(R.id.weather_desc, weatherDesc);
+                    views.setTextViewText(R.id.weather_desc, context.getString(weatherDescRes));
 
-                    // Eğer hava durumu "Bilinmiyor" ise refresh butonunu göster
-                    if ("Bilinmiyor".equals(weatherDesc)) {
+                    // Hava durumu bilinmiyorsa yenile düğmesini göster
+                    if (weatherDescRes == R.string.weather_desc_unknown) {
                         Log.e(TAG, "Hava durumu güncellenemedi weatherDesc Bilinmiyor");
                         showRefreshButton(views, context, appWidgetId);
                         appWidgetManager.partiallyUpdateAppWidget(appWidgetId, views);

@@ -186,7 +186,7 @@ public class Dashboard extends Fragment {
         if (current != null) {
             weatherTemp.setText(formatTemp(current.getTemperature()));
             weatherIcon.setImageResource(WeatherIcon.getWeatherIconResource(current.getWeatherCode(), current.isDay()));
-            weatherDesc.setText(weatherData.getWeatherDescription());
+            weatherDesc.setText(weatherData.getWeatherDescriptionRes());
             Double feels = current.getApparentTemperature();
             Integer humidity = current.getHumidity();
             Double wind = current.getWindSpeed();

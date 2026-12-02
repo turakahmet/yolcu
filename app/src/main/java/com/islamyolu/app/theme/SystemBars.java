@@ -39,6 +39,26 @@ public final class SystemBars {
                 night ? SystemBarStyle.dark(navScrim) : SystemBarStyle.light(navScrim, navScrim));
     }
 
+    /**
+     * Ana Sayfa'nın zemini iki temada da koyu yeşil olduğundan gezinme çubuğu da ona uyar: çubuğun
+     * arkasındaki boşluk (içeriğin alt iç boşluğu) sayfanın alt rengiyle boyanır, eski sürümlerde
+     * çubuk rengi de yeşil olur, ikonlar beyazdır. Diğer ekranlarda {@link #enable} görünümüne dönülür.
+     * Android 15+ hareketli gezinmede çubuk saydam olduğundan asıl uyumu arka plan sağlar.
+     *
+     * @param content {@link #padContent} verilen içerik alanı
+     */
+    public static void setHomeNavigation(@NonNull ComponentActivity activity, @NonNull View content, boolean home) {
+        if (home) {
+            content.setBackgroundColor(ContextCompat.getColor(activity, R.color.color_home_bg_bottom));
+            EdgeToEdge.enable(activity,
+                    SystemBarStyle.dark(Color.TRANSPARENT),
+                    SystemBarStyle.dark(ContextCompat.getColor(activity, R.color.color_home_nav_bar_scrim)));
+        } else {
+            content.setBackground(null);
+            enable(activity);
+        }
+    }
+
     /** Başlık: üstte durum çubuğu/kamera kesiği, yanlarda (yatay ekran) güvenli alan kadar iç boşluk. */
     public static void padHeader(@NonNull View header) {
         applyPadding(header, true, false);

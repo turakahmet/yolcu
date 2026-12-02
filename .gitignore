@@ -20,6 +20,9 @@ local.properties
 *.keystore
 /app/release/
 
+# Firebase yapılandırması (depo herkese açık; dosya Firebase konsolundan indirilir)
+/app/google-services.json
+
 # JVM çökme ve yerel log dosyaları
 hs_err_pid*.log
 replay_pid*.log

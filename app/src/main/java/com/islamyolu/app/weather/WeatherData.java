@@ -1,8 +1,10 @@
 package com.islamyolu.app.weather;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
 import com.google.gson.annotations.SerializedName;
+import com.islamyolu.app.R;
 
 import java.util.List;
 
@@ -105,29 +107,36 @@ public class WeatherData {
         return currentWeather;
     }
 
-    public String getWeatherDescription() {
-        if (currentWeather == null && daily == null)
-            return "Bilinmiyor";
-        int value = 0;
-        if (currentWeather != null)
+    /**
+     * Hava durumunun açıklaması (string kaynağı; TR/EN strings.xml). Veri yoksa
+     * {@code R.string.weather_desc_unknown}.
+     */
+    @StringRes
+    public int getWeatherDescriptionRes() {
+        Integer value = null;
+        if (currentWeather != null) {
             value = currentWeather.getWeatherCode();
-        else if (daily.getWeatherCodes() != null && !daily.getWeatherCodes().isEmpty() && daily != null)
+        } else if (daily != null && daily.getWeatherCodes() != null && !daily.getWeatherCodes().isEmpty()) {
             value = daily.getWeatherCodes().get(0);
+        }
+        if (value == null) {
+            return R.string.weather_desc_unknown;
+        }
 
         switch (value) {
             // Açık Hava (0)
             case 0:
-                return "Açık hava";
+                return R.string.weather_desc_clear;
 
             // Bulutlu Durumlar (1-3, 5, 19)
             case 1:
-                return "Az bulutlu";
+                return R.string.weather_desc_mostly_clear;
             case 2:
-                return "Parçalı bulutlu";
+                return R.string.weather_desc_partly_cloudy;
             case 3:
             case 5:
             case 19:
-                return "Hava bulutlu";
+                return R.string.weather_desc_cloudy;
 
             // Kum Fırtınası (8-9, 30-39)
             case 8:
@@ -142,7 +151,7 @@ public class WeatherData {
             case 37:
             case 38:
             case 39:
-                return "Kum fırtınası";
+                return R.string.weather_desc_sandstorm;
 
             // Sis (10-12, 28, 40-45)
             case 10:
@@ -155,14 +164,14 @@ public class WeatherData {
             case 43:
             case 44:
             case 45:
-                return "Sisli";
+                return R.string.weather_desc_fog;
 
             // Yoğun Sis (46-49)
             case 46:
             case 47:
             case 48:
             case 49:
-                return "Yoğun sis";
+                return R.string.weather_desc_dense_fog;
 
             // Çiseleme (20, 50, 52, 54, 56-60, 62, 64)
             case 20:
@@ -176,7 +185,7 @@ public class WeatherData {
             case 60:
             case 62:
             case 64:
-                return "Yağmur çiseleme";
+                return R.string.weather_desc_drizzle;
 
             // Yağmur (21, 51, 53, 55, 61, 63, 80, 91, 92)
             case 21:
@@ -188,14 +197,14 @@ public class WeatherData {
             case 80:
             case 91:
             case 92:
-                return "Yağmurlu";
+                return R.string.weather_desc_rain;
 
             // Şiddetli Yağmur (25, 65, 81, 82)
             case 25:
             case 65:
             case 81:
             case 82:
-                return "Şiddetli yağmur";
+                return R.string.weather_desc_heavy_rain;
 
             // Kar (22, 70-77, 85, 86)
             case 22:
@@ -208,7 +217,7 @@ public class WeatherData {
             case 77:
             case 85:
             case 86:
-                return "Kar yağışlı";
+                return R.string.weather_desc_snow;
 
             // Karışık Kar (23, 26, 27, 66-69, 83, 84, 87-90, 93, 94)
             case 23:
@@ -226,14 +235,14 @@ public class WeatherData {
             case 90:
             case 93:
             case 94:
-                return "Karla karışık yağış";
+                return R.string.weather_desc_sleet;
 
             // Kar Kristalleri (24, 76, 78, 79)
             case 24:
             case 76:
             case 78:
             case 79:
-                return "Kar kristalleri";
+                return R.string.weather_desc_snow_grains;
 
             // Fırtına (17, 18, 13, 29, 98, 99)
             case 13:
@@ -242,17 +251,17 @@ public class WeatherData {
             case 29:
             case 98:
             case 99:
-                return "Fırtına";
+                return R.string.weather_desc_storm;
 
             // Şiddetli Fırtına (95-97)
             case 95:
             case 96:
             case 97:
-                return "Şiddetli fırtına";
+                return R.string.weather_desc_thunderstorm;
 
             // Bilinmeyen Durumlar
             default:
-                return "Bilinmiyor";
+                return R.string.weather_desc_unknown;
         }
     }
 } 
