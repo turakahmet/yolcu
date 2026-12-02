@@ -34,6 +34,10 @@ android {
             resValue "string", "app_version", "${defaultConfig.versionName}.debug"
         }
     }
+    sourceSets {
+        // Room migration testi (MigrationTestHelper) dışa aktarılan şema JSON'larını buradan okur
+        androidTest.assets.srcDirs += files("$projectDir/schemas")
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8

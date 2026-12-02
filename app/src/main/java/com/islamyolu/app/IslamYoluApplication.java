@@ -5,7 +5,9 @@ import android.content.Context;
 
 import androidx.annotation.NonNull;
 
+import com.islamyolu.app.account.UserAccountRepository;
 import com.islamyolu.app.data.AppDatabase;
+import com.islamyolu.app.preferences.AppPreferences;
 import com.islamyolu.app.prayertimes.PrayerTimesParser;
 import com.islamyolu.app.prayertimes.PrayerTimesRepository;
 import com.islamyolu.app.prayertimes.PrayerTimesValidator;
@@ -25,6 +27,7 @@ public class IslamYoluApplication extends Application {
     private volatile AppDatabase database;
     private volatile PrayerTimesRepository prayerTimesRepository;
     private volatile SoundManager soundManager;
+    private volatile UserAccountRepository userAccountRepository;
 
     @Override
     public void onCreate() {
@@ -65,6 +68,25 @@ public class IslamYoluApplication extends Application {
                 if (result == null) {
                     result = new SoundManager(this);
                     soundManager = result;
+                }
+            }
+        }
+        return result;
+    }
+
+    /** Cihazdaki kullanıcı (misafir/hesap) ve puanı. İlk çağrıda kayıt arka planda yüklenir. */
+    @NonNull
+    public UserAccountRepository getUserAccountRepository() {
+        UserAccountRepository result = userAccountRepository;
+        if (result == null) {
+            synchronized (this) {
+                result = userAccountRepository;
+                if (result == null) {
+                    result = new UserAccountRepository(
+                            getDatabase().userAccountDao(),
+                            AppPreferences.from(this).game(),
+                            System::currentTimeMillis);
+                    userAccountRepository = result;
                 }
             }
         }

@@ -10,49 +10,46 @@ import android.graphics.drawable.ColorDrawable;
 import android.view.View;
 import android.widget.Button;
 
+import com.islamyolu.app.IslamYoluApplication;
 import com.islamyolu.app.R;
-import com.islamyolu.app.preferences.AppPreferences;
-import com.islamyolu.app.preferences.GamePreferences;
+import com.islamyolu.app.account.UserAccountRepository;
 
 import java.util.Objects;
 
+/**
+ * Oyun ekranlarının altın (puan) işlemleri. Puanın kaynağı Room'daki kullanıcı kaydıdır
+ * ({@link UserAccountRepository}); bu sınıf yalnızca oyunlara alışık oldukları arayüzü sunar.
+ */
 public class GoldService {
-    private static final int DEFAULT_GOLD = 1000;
-    private final GamePreferences gamePrefs;
+    private final UserAccountRepository account;
     private SoundManager sounds;
 
 
     public GoldService(Context context) {
-        gamePrefs = AppPreferences.from(context).game();
-    }
-
-    // Altın miktarını kaydet
-    public void saveGoldAmount(int userGold) {
-        gamePrefs.setGold(userGold);
+        account = IslamYoluApplication.from(context).getUserAccountRepository();
     }
 
     // Kayıtlı altın miktarını getir
     public int getGoldAmount() {
-        return gamePrefs.getGold(DEFAULT_GOLD);
+        return account.getPoints();
     }
 
     // Altın ekle
     public void addGoldAmount(int goldAmount) {
-        int currentGold = getGoldAmount();
-        int newGoldAmount = currentGold + goldAmount;
-        saveGoldAmount(newGoldAmount);
+        account.addPoints(goldAmount);
     }
 
-    // Altın harca
+    // Altın harca (bakiye 0'ın altına inmez)
     public void minusGoldAmount(int goldAmount) {
-        int currentGold = getGoldAmount();
-        int newGoldAmount = currentGold - goldAmount;
-        saveGoldAmount(newGoldAmount);
+        account.addPoints(-goldAmount);
     }
 
-    // Altın miktarını sıfırlamak için başlangıç miktarını ayarla
+    /**
+     * Açılışta kullanıcı kaydının arka planda yüklenmesini başlatır. İlk açılışta kayıt
+     * başlangıç puanıyla (eski sürümden geçişte mevcut altınla) oluşturulur.
+     */
     public void setInitialGoldAmount() {
-        gamePrefs.initGoldIfMissing(DEFAULT_GOLD);
+        // Depo oluşturulduğunda yükleme kendiliğinden başlar; burada ek iş yoktur
     }
 
     public void yetersizKaynakDialog(Context context) {
