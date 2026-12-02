@@ -11,8 +11,7 @@
         <item name="colorSecondary">#9CCC65</item>
         <item name="colorSecondaryVariant">@color/teal_700</item>
         <item name="colorOnSecondary">@color/white</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- Durum çubuğu rengi temada verilmez (bkz. values/themes.xml) -->
         <!-- Customize your theme here. -->
         <item name="android:actionMenuTextColor">@color/white</item>
         <item name="android:textColor">@color/white</item>
