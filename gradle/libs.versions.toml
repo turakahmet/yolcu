@@ -8,7 +8,7 @@
 
 [versions]
 # --- Gradle Eklentileri ---
-agp = "9.4.1"                     # Android Gradle Plugin
+agp = "9.5.3"                     # Android Gradle Plugin
 
 # --- Temel ve Arayüz (Core & UI) ---
 appcompat = "1.8.0"
