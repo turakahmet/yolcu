@@ -65,10 +65,9 @@ public class LocationService {
                 || locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER));
     }
 
-    /** Kaba (coarse) veya hassas (fine) konum izinlerinden biri verilmiş mi. */
+    /** Yaklaşık (coarse) konum izni verilmiş mi; uygulama hassas konum istemez. */
     public boolean hasLocationPermission() {
-        return ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                || ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
     }
 
     /** fresh=false iken bu kadar yeni hazır konum beklemeden kullanılır (açılış, kıble gibi). */

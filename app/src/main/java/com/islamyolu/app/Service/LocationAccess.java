@@ -51,16 +51,9 @@ public final class LocationAccess {
 
     /** Ekrana özel ayarlar; varsayılanlar çoğu ekran için yeterlidir. */
     public static final class Options {
-        boolean precise;
         boolean fresh;
         @StringRes int servicesOffMessage = R.string.location_off_message;
         @StringRes int declineLabel = R.string.location_off_decline;
-
-        /** Hassas konum (ör. kıble pusulası). Varsayılan: şehir düzeyi kaba konum. */
-        public Options precise(boolean value) {
-            precise = value;
-            return this;
-        }
 
         /**
          * Önbellekteki eski konum kullanılmaz; her istekte taze konum alınır.
@@ -146,9 +139,8 @@ public final class LocationAccess {
         if (service().hasLocationPermission()) {
             continueWhenServicesOn();
         } else {
-            permissionLauncher.launch(options.precise
-                    ? new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}
-                    : new String[]{Manifest.permission.ACCESS_COARSE_LOCATION});
+            // Uygulama yalnızca yaklaşık konum kullanır (manifestte hassas konum yok)
+            permissionLauncher.launch(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION});
         }
     }
 

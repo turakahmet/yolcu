@@ -70,9 +70,13 @@ public class QiblaCompassFragment extends Fragment implements SensorEventListene
     private Dialog mDialog;
     private boolean locationCheckDone = false;
 
-    /** Kıble için hassas konum; izin, konum açık/kapalı ve ayarlara yönlendirme merkezi LocationAccess'te */
+    /**
+     * Kıble için yaklaşık konum yeterli: ~2 km sapma Kâbe yönünde 0,1°'nin altında hata verir,
+     * pusula sensörünün kendi hatası bundan büyüktür. İzin, konum açık/kapalı ve ayarlara
+     * yönlendirme merkezi LocationAccess'te.
+     */
     private final LocationAccess locationAccess = LocationAccess.register(this,
-            new LocationAccess.Options().precise(true),
+            new LocationAccess.Options(),
             new LocationAccess.Callback() {
                 @Override
                 public void onLocation(@NonNull Location location) {
