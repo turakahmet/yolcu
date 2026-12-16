@@ -1,62 +1,59 @@
 package com.islamyolu.app.Service;
 
+import com.islamyolu.app.sound.AppSound;
+import com.islamyolu.app.sound.SoundManager;
+
 import android.app.Dialog;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.view.View;
 import android.widget.Button;
 
+import com.islamyolu.app.IslamYoluApplication;
 import com.islamyolu.app.R;
+import com.islamyolu.app.account.UserAccountRepository;
 
 import java.util.Objects;
 
+/**
+ * Oyun ekranlarının altın (puan) işlemleri. Puanın kaynağı Room'daki kullanıcı kaydıdır
+ * ({@link UserAccountRepository}); bu sınıf yalnızca oyunlara alışık oldukları arayüzü sunar.
+ */
 public class GoldService {
-    private static final String PREF_NAME = "GamePreferences";
-    private static final String GOLD_KEY = "userGold";
-    private static final int DEFAULT_GOLD = 1000;
-    private SharedPreferences sharedPreferences;
-    private SoundService soundService;
+    private final UserAccountRepository account;
+    private SoundManager sounds;
 
 
     public GoldService(Context context) {
-        sharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-    }
-
-    // Altın miktarını kaydet
-    public void saveGoldAmount(int userGold) {
-        sharedPreferences.edit().putInt(GOLD_KEY, userGold).apply();
+        account = IslamYoluApplication.from(context).getUserAccountRepository();
     }
 
     // Kayıtlı altın miktarını getir
     public int getGoldAmount() {
-        return sharedPreferences.getInt(GOLD_KEY, DEFAULT_GOLD);
+        return account.getPoints();
     }
 
     // Altın ekle
     public void addGoldAmount(int goldAmount) {
-        int currentGold = getGoldAmount();
-        int newGoldAmount = currentGold + goldAmount;
-        saveGoldAmount(newGoldAmount);
+        account.addPoints(goldAmount);
     }
 
-    // Altın harca
+    // Altın harca (bakiye 0'ın altına inmez)
     public void minusGoldAmount(int goldAmount) {
-        int currentGold = getGoldAmount();
-        int newGoldAmount = currentGold - goldAmount;
-        saveGoldAmount(newGoldAmount);
+        account.addPoints(-goldAmount);
     }
 
-    // Altın miktarını sıfırlamak için başlangıç miktarını ayarla
+    /**
+     * Açılışta kullanıcı kaydının arka planda yüklenmesini başlatır. İlk açılışta kayıt
+     * başlangıç puanıyla (eski sürümden geçişte mevcut altınla) oluşturulur.
+     */
     public void setInitialGoldAmount() {
-        if (sharedPreferences.getInt(GOLD_KEY, -1) == -1) {
-            saveGoldAmount(DEFAULT_GOLD); // Varsayılan olarak 5000 altın ver
-        }
+        // Depo oluşturulduğunda yükleme kendiliğinden başlar; burada ek iş yoktur
     }
 
     public void yetersizKaynakDialog(Context context) {
-        soundService = new SoundService(context);
+        sounds = SoundManager.from(context);
         Dialog mDialog = new Dialog(context);
         mDialog.setContentView(R.layout.yetersiz_kaynak_popup);
         Objects.requireNonNull(mDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -66,7 +63,7 @@ public class GoldService {
         closeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                soundService.commonButtonEffect();
+                sounds.play(AppSound.COMMON_BUTTON);
                 mDialog.dismiss();
             }
         });

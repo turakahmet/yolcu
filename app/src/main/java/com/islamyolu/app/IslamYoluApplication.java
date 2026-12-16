@@ -1,0 +1,115 @@
+package com.islamyolu.app;
+
+import android.app.Application;
+import android.content.Context;
+
+import androidx.annotation.NonNull;
+
+import com.islamyolu.app.account.UserAccountRepository;
+import com.islamyolu.app.data.AppDatabase;
+import com.islamyolu.app.preferences.AppPreferences;
+import com.islamyolu.app.prayertimes.PrayerTimesParser;
+import com.islamyolu.app.prayertimes.PrayerTimesRepository;
+import com.islamyolu.app.prayertimes.PrayerTimesValidator;
+import com.islamyolu.app.prayertimes.remote.PrayerTimesApiClient;
+import com.islamyolu.app.prayertimes.sync.PrayerTimesSyncScheduler;
+import com.islamyolu.app.sound.SoundManager;
+import com.islamyolu.app.theme.AppThemeManager;
+
+import java.time.Clock;
+
+/**
+ * Uygulama düzeyinde paylaşılan nesneler (gereksiz singleton yerine tek örnek burada tutulur).
+ * Veritabanı ilk ihtiyaç anında oluşturulur; açılışta disk işlemi yapılmaz.
+ */
+public class IslamYoluApplication extends Application {
+
+    private volatile AppDatabase database;
+    private volatile PrayerTimesRepository prayerTimesRepository;
+    private volatile SoundManager soundManager;
+    private volatile UserAccountRepository userAccountRepository;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        // Kullanıcının tema seçimi (Sistem/Açık/Koyu) ilk ekran çizilmeden uygulanır
+        AppThemeManager.applySaved(this);
+        // Haftalık vakit senkronizasyonu + açılışta tek seferlik kontrol (veri yeterliyse indirmez)
+        PrayerTimesSyncScheduler.onAppStart(this);
+    }
+
+    @NonNull
+    public static IslamYoluApplication from(@NonNull Context context) {
+        return (IslamYoluApplication) context.getApplicationContext();
+    }
+
+    @NonNull
+    public AppDatabase getDatabase() {
+        AppDatabase result = database;
+        if (result == null) {
+            synchronized (this) {
+                result = database;
+                if (result == null) {
+                    result = AppDatabase.create(this);
+                    database = result;
+                }
+            }
+        }
+        return result;
+    }
+
+    /** Uygulamadaki tüm seslerin tek giriş noktası (efektler, ezan, önizleme). */
+    @NonNull
+    public SoundManager getSoundManager() {
+        SoundManager result = soundManager;
+        if (result == null) {
+            synchronized (this) {
+                result = soundManager;
+                if (result == null) {
+                    result = new SoundManager(this);
+                    soundManager = result;
+                }
+            }
+        }
+        return result;
+    }
+
+    /** Cihazdaki kullanıcı (misafir/hesap) ve puanı. İlk çağrıda kayıt arka planda yüklenir. */
+    @NonNull
+    public UserAccountRepository getUserAccountRepository() {
+        UserAccountRepository result = userAccountRepository;
+        if (result == null) {
+            synchronized (this) {
+                result = userAccountRepository;
+                if (result == null) {
+                    result = new UserAccountRepository(
+                            getDatabase().userAccountDao(),
+                            AppPreferences.from(this).game(),
+                            System::currentTimeMillis);
+                    userAccountRepository = result;
+                }
+            }
+        }
+        return result;
+    }
+
+    @NonNull
+    public PrayerTimesRepository getPrayerTimesRepository() {
+        PrayerTimesRepository result = prayerTimesRepository;
+        if (result == null) {
+            synchronized (this) {
+                result = prayerTimesRepository;
+                if (result == null) {
+                    result = new PrayerTimesRepository(
+                            PrayerTimesApiClient.create(),
+                            getDatabase().prayerTimesDao(),
+                            new PrayerTimesParser(),
+                            new PrayerTimesValidator(),
+                            Clock.systemUTC());
+                    prayerTimesRepository = result;
+                }
+            }
+        }
+        return result;
+    }
+}

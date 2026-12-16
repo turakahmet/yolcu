@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Yolcu</string>
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Android Studio</string>
-    <string name="nav_header_subtitle">android.studio@android.com</string>
     <string name="nav_header_desc">Navigation header</string>
     <string name="action_settings">Settings</string>
     <string name="choose_avatar">Select profile picture</string>
@@ -16,18 +13,14 @@
     <string name="menu_basari">Badges</string>
     <string name="empty_text">-</string>
     <string name="no_Internet">Check your internet connection</string>
-    <string name="konumMevcutDegil">Latest location information is not available, location updates are being initiated…</string>
-    <string name="checkLocationAndInternet">Try again after clearing your internet and location information.</string>
-    <string name="no_Location">No URL found for this city</string>
     <string name="no_permit_location">Location permission denied</string>
     <string name="suggestion_location_permit">We recommend that you turn on notifications for prayer times and other announcements.</string>
     <string name="imsak">Fajr</string>
-    <string name="gunes">Sunsire</string>
+    <string name="gunes">Sunrise</string>
     <string name="ogle">Dhuhr</string>
     <string name="ikindi">Asr</string>
     <string name="aksam">Maghrib</string>
     <string name="yatsi">Isha</string>
-    <string name="konum">Location</string>
     <string name="refresh_img">refresh icon</string>
     <string name="defaultUserName">Enter Your Username</string>
     <string name="unvalid_username">Please enter a valid username</string>
@@ -36,7 +29,7 @@
     <string name="username_edit">Enter username</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
-    <string name="gunes_kalan">time left to Sunsire</string>
+    <string name="gunes_kalan">time left to Sunrise</string>
     <string name="ogle_kalan">time left to Dhuhr</string>
     <string name="ikindi_kalan">time left to Asr</string>
     <string name="aksam_kalan">time left to Maghrib</string>
@@ -50,15 +43,12 @@
     <string name="yatsi_namazi">Isha Prayer</string>
     <string name="imsak_vakti">Fajr Time</string>
     <string name="namaz_vakit_notification_header">Prayer Time</string>
-    <string name="imsak_vakit_notification_header">Fajr Time</string>
-    <string name="gunes_vakit_notification_body">10 minutes until sunrise!</string>
-    <string name="ogle_vakit_notification_body">10 minutes left until Dhuhr!</string>
-    <string name="ikindi_vakit_notification_body">10 minutes left until Asr!</string>
-    <string name="aksam_vakit_notification_body">10 minutes left until Maghrib!</string>
-    <string name="yatsi_vakit_notification_body">10 minutes left until Isha!</string>
-    <string name="imsak_vakit_notification_body">10 minutes left until Fajr time!</string>
-    <string name="kerahat_vakit_notification_header">Time of Karahat</string>
-    <string name="kerahat_vakit_notification_body">Do not pray except for the obligatory Asr prayer</string>
+    <string name="gunes_vakit_notification_body">## minutes left until sunrise! Don\'t miss the Fajr prayer.</string>
+    <string name="ogle_vakit_notification_body">## minutes left until Dhuhr!</string>
+    <string name="ikindi_vakit_notification_body">## minutes left until Asr!</string>
+    <string name="aksam_vakit_notification_body">## minutes left until Maghrib!</string>
+    <string name="yatsi_vakit_notification_body">## minutes left until Isha!</string>
+    <string name="imsak_vakit_notification_body">## minutes left until Fajr time!</string>
     <string name="play">Play</string>
     <string name="default_cost_coin">000</string>
     <string name="default_timer">00</string>
@@ -81,28 +71,21 @@
     <string name="harf_iste">request a letter</string>
     <string name="joker_label">Joker</string>
     <string name="edit_username">Edit Username</string>
-    <string name="total_altin">000</string>
-    <string name="toplam_rozet">Badge Earned:</string>
     <string name="badge_icon">badge icon</string>
+    <string name="badgeInfo">You haven\'t earned this badge yet</string>
     <string name="bilgi_yarisma">Who wants to reach guidance?</string>
     <string name="kelime_yarismasi">Word of Wisdom</string>
     <string name="esleme_yarismasi">Discovery of Esma-i Hüsna</string>
-    <string name="tebrikler">Congratulations</string>
     <string name="testYazisi">Lorem Ipsum is simply</string>
     <string name="kirkhadis">Let\'s Learn 40 Hadiths</string>
     <string name="yetersiz_kaynak_label">You don\'t have enough resources!  You can earn gold by answering questions correctly</string>
-    <string name="required_locaiton">Turn on your location from location settings</string>
     <string name="find_location_label">Searching for location...</string>
     <string name="compassInfo_bottom">Warning: Direction finding with electronic devices may not always give accurate results. For accurate results, please refer to the Masjids and Mosques near you.</string>
-    <string name="location_fail">Error retrieving location error message:</string>
     <string name="compassInfo_header">"1. Turn on your location permission and location settings for correct direction.\n2. Wait for your device to find your location information.\n3. When your location is found, city / district / neighborhood information will be written under the compass.\n4. Make sure you have accurate location information.\n5. Place your device on a flat surface.\n6. Turn your device to the right or left according to the Kaaba symbol.\n7.When you enter the approximate degree range, the compass degree will turn green and you can head in this direction."</string>
-    <string name="location_service_closed_header">Location Service is Off</string>
-    <string name="location_service_closed_message">Want to go to settings to turn on location service?</string>
     <string name="location_permission_required_header">Location Permission Required</string>
     <string name="location_permission_required_message">To use the location service, you need to provide location permission.</string>
     <string name="dovizTuru">Currency Type</string>
     <string name="altinTuru">Gold Type</string>
-    <string name="deteleButtonLabel">Delete</string>
     <string name="nisapMiktarHeader">Nisap amount could not be received from the service! You can continue the transaction by entering the gram gold purchase price value.</string>
     <string name="nisapTutarUser">Enter gram gold price</string>
     <string name="nisapMiktarInfo">The calculations and values ​​are for informational purposes only and the responsibility belongs to the user.</string>
@@ -110,15 +93,12 @@
     <string name="kerahat_vakti">Show Kerahat Times</string>
     <string name="sound_setting">App Sounds</string>
     <string name="vakit_sound_setting">Vibrate During Prayer</string>
-    <string name="prayer_times_updated">Updated Prayer Times</string>
-    <string name="prayer_times_updated_body">Prayer times updated. Reinstallation required.</string>
     <string name="vakitHerzamanGoster">Always Show Notifications</string>
     <string name="local_products_title">Local Products</string>
     <string name="local_products_description">Discover local products and be a conscious consumer. Find out if the products are local with a barcode scanner.</string>
     <string name="local_products_image">Local Products Icon</string>
     <string name="open_local_products_app">Open the App</string>
     <string name="testYazisiVakit">Calculating Time</string>
-    <string name="aylik_vakitler">Prayer Calendar</string>
     <string name="aylikNamazTakvim">Prayer Calendar</string>
     <string name="diniTakvim">Religious Days</string>
     <string name="islamicDays">Religious Days</string>
@@ -143,7 +123,6 @@
     <string name="matches_game_info">Match the following names with their meanings.</string>
     <string name="medya_ses_seviyesini_etiket">(Uses Media Volume)</string>
     <string name="ezan_duasi_etiket">Adhan prayer</string>
-    <string name="iletisim_bilgi_etiket">Contact and Information</string>
     <string name="iletisim_etiket">Communication</string>
     <string name="confirm">Confirm</string>
     <string name="devam_et">Continue</string>
@@ -160,5 +139,240 @@
     <string name="takvim_local_uyari">The calculation will be done automatically. Should I continue? Warning: system calculations may differ by +- 1 day depending on the Directorate of Religious Affairs.</string>
     <string name="yilLabel">Year</string>
     <string name="menu_anasayfa">Home</string>
-    <string name="namazVakitHesaplamaHata">An error occurred while calculating prayer times. Please check your location and internet settings. If the error persists, please contact us.</string>
+    <!-- Diyanet prayer times city selection -->
+    <string name="city_selection_title">Prayer Times City</string>
+    <string name="city_selection_step_country">Select your country</string>
+    <string name="city_selection_step_label_country">Country</string>
+    <string name="city_selection_step_label_state">Province / State</string>
+    <string name="city_selection_step_label_city">District / City</string>
+    <string name="city_selection_step_a11y">Step %1$d of 3: %2$s</string>
+    <string name="city_selection_step_state">Select province / state</string>
+    <string name="city_selection_step_city">Select district / city</string>
+    <string name="city_selection_search_hint">Search</string>
+    <string name="city_selection_empty_search">No results found</string>
+    <string name="city_selection_retry">Try again</string>
+    <string name="city_selection_no_internet">An internet connection is required to download the city list and prayer times. Please connect and try again. The download is done once; after that, prayer times work offline.</string>
+    <string name="city_selection_no_data_for_city">Diyanet does not publish prayer times for %1$s. You can choose another city in the same province / state.</string>
+    <string name="city_selection_unavailable_badge">No prayer times published by Diyanet</string>
+    <string name="city_selection_load_error">The list could not be loaded. Please try again.</string>
+    <string name="city_selection_download_error">Prayer times could not be downloaded right now. Your existing data is kept; please try again later.</string>
+    <string name="city_selection_downloading">Downloading prayer times for %1$s…</string>
+    <string name="city_selection_success">One year of prayer times downloaded for %1$s.</string>
+    <string name="prayer_city_current">Diyanet prayer city: %1$s</string>
+    <string name="prayer_city_not_selected">No Diyanet prayer city selected yet.</string>
+    <string name="city_selection_use_location">Find my current location</string>
+    <string name="city_selection_locating">Finding your location…</string>
+    <string name="city_selection_location_denied">Location permission was not granted. You can choose your city from the list.</string>
+    <string name="city_selection_location_unavailable">Your location could not be determined right now. Try again with "Find my current location" in an open area, or choose your city from the list.</string>
+    <string name="city_selection_location_no_match">No city matching your location was found. Please choose from the list.</string>
+    <string name="city_selection_location_pick_state">Country based on your location: %1$s. Please choose your province / state.</string>
+    <string name="city_selection_location_pick_city">Province / state based on your location: %1$s. Choose your district; if it is not listed, choose the provincial center (%1$s).</string>
+    <string name="city_selection_location_confirm_title">Your current location</string>
+    <string name="city_selection_location_rejected">You can choose your city step by step from the list.</string>
+    <string name="city_selection_location_confirm_yes">Confirm location</string>
+    <string name="city_selection_location_confirm_no">I\'ll choose from the list</string>
+    <string name="location_off_title">Location is off</string>
+    <string name="city_selection_location_off_message">Turn on your device location so we can find your city automatically. Come back after turning it on; the search will start by itself.</string>
+    <string name="location_open_settings">Turn on location</string>
+    <string name="location_off_message">Turn on your device location to use this feature. Come back after turning it on; it will continue by itself.</string>
+    <string name="location_off_decline">Cancel</string>
+    <string name="city_selection_location_off_list">Location is off. You can choose your city from the list.</string>
+    <string name="location_no_fix">Your location could not be determined right now. Please try again in an open area.</string>
+    <string name="location_line_country">Country: %1$s</string>
+    <string name="location_line_province">Province: %1$s</string>
+    <string name="location_line_district">District: %1$s</string>
+    <string name="location_line_state">State: %1$s</string>
+    <string name="location_line_city">City: %1$s</string>
+    <string name="location_line_prayer_center">Your district is not listed separately by Diyanet; prayer times for %1$s (provincial center) will be used.</string>    <!-- Prayer times display (Room) -->
+    <string name="prayer_status_no_city">Choose your city for prayer times</string>
+    <string name="prayer_status_outdated_offline">Prayer times are outdated, please connect to the internet</string>
+    <string name="prayer_status_updating">Updating prayer times…</string>
+    <string name="prayer_choose_city">Choose city</string>
+    <string name="kerahat_in_progress">YOU ARE IN A KERAHAT (DISLIKED) TIME</string>
+    <string name="prayer_remaining_with_kerahat">%1$s / %2$s</string>
+    <string name="widget_next_prayer_label">~Until %1$s~</string>
+    <string name="prayer_notification_next">until %1$s</string>
+    <string name="prayer_notification_hijri">Hijri: %1$s</string>
+    <string name="prayer_notification_time">%1$s: %2$s</string>
+    <string name="prayer_monthly_needs_city">Choose your prayer times city first to see the calendar.</string>
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi\' al-Awwal</item>
+        <item>Rabi\' al-Thani</item>
+        <item>Jumada al-Awwal</item>
+        <item>Jumada al-Thani</item>
+        <item>Rajab</item>
+        <item>Sha\'ban</item>
+        <item>Ramadan</item>
+        <item>Shawwal</item>
+        <item>Dhu al-Qadah</item>
+        <item>Dhu al-Hijjah</item>
+    </string-array>
+    <string name="widget_description">Prayer times, time remaining and weather</string>
+    <!-- City migration from the previous version -->
+    <string name="legacy_migration_title">Your prayer times city</string>
+    <string name="legacy_migration_message">Your location was saved as %1$s in the previous version. Prayer times now come from Diyanet for each district.\n\nDownload prayer times for %2$s (provincial center)? You can change your district later in Settings.</string>
+    <string name="legacy_migration_yes">Yes, download</string>
+    <string name="legacy_migration_other">Choose another city</string>
+    <string name="legacy_migration_failed">Prayer times could not be downloaded. You can choose your city from the list.</string>
+    <string name="network_error_title">Connection Error</string>
+    <string name="no_internet_title">No Internet</string>
+    <string name="no_internet_continue_message">You have no internet connection. Do you want to continue?</string>
+    <string name="prayer_countdown_channel_name">Prayer countdown</string>
+    <string name="prayer_countdown_channel_description">Silent ongoing notification showing the time left to the next prayer</string>
+    <string name="prayer_notification_loading">Loading prayer times…</string>
+    <!-- Ayarlar > Ezan sesi / Ezan duası (sıra koddaki seçenek numaralarıyla aynı) -->
+    <string-array name="ezan_sound_options">
+        <item>Adhan</item>
+        <item>Short adhan</item>
+        <item>Muhabbet</item>
+        <item>Short notification</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="ezan_dua_options">
+        <item>Adhan prayer</item>
+        <item>Adhan prayer and meaning</item>
+        <item>Off</item>
+    </string-array>
+    <string name="prayer_alarm_channel_name">Prayer Times</string>
+    <string name="prayer_alarm_channel_description">Prayer time notifications</string>
+    <!-- Battery optimization (Settings) -->
+    <string name="battery_optimization_restricted">Battery optimization is on: prayer notifications may be delayed or missed on some devices.</string>
+    <string name="battery_optimization_unrestricted">Battery optimization is off: prayer notifications arrive on time.</string>
+    <string name="battery_optimization_button">Make notifications arrive on time</string>
+    <string name="battery_optimization_dialog_title">Battery optimization</string>
+    <string name="battery_optimization_dialog_message">In the list that opens, find İslam Yolu and choose \"Don\'t optimize\" (or \"Unrestricted\").\n\nHonor/Huawei: Settings › Battery › App launch › İslam Yolu › turn off \"Manage automatically\" and enable all options.\n\nXiaomi: App settings › Battery saver › \"No restrictions\".\n\nSamsung: Battery › Background usage limits › add to \"Never sleeping apps\".</string>
+    <string name="battery_optimization_open">Open settings</string>
+    <!-- New Settings screens (Task 1) -->
+    <string name="settings_navigate_up">Back</string>
+    <string name="settings_coming_soon">Coming soon</string>
+    <string name="settings_account_title">Account and Sync</string>
+    <string name="settings_notifications_title">Notifications</string>
+    <string name="settings_sound_title">Sound and Vibration</string>
+    <string name="settings_reminders_title">Reminders and Karahat</string>
+    <string name="settings_location_title">Location and Prayer Times</string>
+    <string name="settings_app_title">App Settings</string>
+    <string name="settings_data_title">Data and Storage</string>
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_subtitle">Contact, privacy and version</string>
+    <string name="settings_notifications_summary">%1$d/%2$d prayer notifications on</string>
+    <string name="settings_notifications_off">Prayer notifications are off</string>
+    <string name="settings_sound_summary_on">Adhan, notification and vibration settings</string>
+    <string name="settings_sound_summary_off">App sounds are off</string>
+    <string name="settings_footer">%1$s · v%2$s</string>
+    <string name="settings_section_prayer_notifications">Prayer Notifications</string>
+    <string name="settings_section_general">General</string>
+    <string name="settings_notify_all">All notifications</string>
+    <string name="settings_notify_all_subtitle">Turns all six prayer notifications on or off together</string>
+    <string name="settings_always_show_subtitle">Shows the time left to the next prayer in the notification shade</string>
+    <string name="settings_notification_permission_denied">Notification permission was not granted. You can enable it in system settings.</string>
+    <string name="settings_app_sounds_subtitle">Adhan and in-app sounds</string>
+    <string name="settings_vibrate_subtitle">Switches to vibrate at prayer time and restores after %1$d min</string>
+    <string name="settings_section_ezan">Adhan</string>
+    <string name="settings_ezan_sound_label">Adhan notification sound</string>
+    <string name="settings_section_before_prayer">Before Prayer Reminder</string>
+    <string name="settings_reminder_title">Reminder time</string>
+    <string name="settings_section_kerahat">Karahat</string>
+    <string name="settings_kerahat_subtitle">Shows karahat times on the home screen</string>
+    <string name="settings_section_prayer_city">Prayer Times (Diyanet)</string>
+    <string name="settings_section_weather_city">Weather</string>
+    <string name="settings_weather_city_subtitle">City used for the weather</string>
+    <string name="settings_update_from_location">Update from location</string>
+    <string name="settings_contact_subtitle">Feedback, suggestions and bug reports</string>
+    <string name="settings_version_title">Version</string>
+    <!-- Task 2a/2b: test notification, sound preview, per-prayer time -->
+    <string name="settings_preview_play">Play sound</string>
+    <string name="settings_preview_stop">Stop</string>
+    <string name="settings_preview_time">%1$s / %2$s</string>
+    <string name="settings_test_notification">Test notification</string>
+    <string name="settings_test_notification_message">%1$s (test notification)</string>
+    <string name="settings_test_notification_sent">Test notification sent. Check the notification shade.</string>
+    <string name="settings_test_notification_channel_off">The prayer time notification channel is off. Prayer notifications will not arrive until it is turned on.</string>
+    <string name="settings_test_notification_app_off">App notifications are off. Prayer notifications will not arrive until they are turned on.</string>
+    <string name="settings_prayer_enabled">Notifications for this prayer</string>
+    <string name="settings_prayer_enabled_subtitle">Before prayer reminder and adhan sound</string>
+    <string name="settings_reminder_on_subtitle">When off, only the adhan sound plays</string>
+    <string name="settings_minutes_before">%1$d minutes before</string>
+    <string name="settings_prayer_reminder_summary">Reminder %1$d min before</string>
+    <string name="settings_prayer_reminder_off">Before prayer reminder off</string>
+    <!-- Task 2c/2d: karahat notification, vibrate at prayer -->
+    <string name="settings_silence_duration">Return to previous profile</string>
+    <string name="settings_silence_helper">Not changed if the phone is already silent, on vibrate or in Do Not Disturb</string>
+    <string name="settings_minutes_after">after %1$d minutes</string>
+    <string name="settings_kerahat_notify">Karahat notification</string>
+    <string name="settings_kerahat_notify_subtitle">Notifies 45 min before Dhuhr and Maghrib, when karahat begins</string>
+    <string name="kerahat_channel_name">Karahat times</string>
+    <string name="kerahat_channel_description">Notifies when a karahat time begins</string>
+    <string name="kerahat_notification_title">Karahat time has begun</string>
+    <string name="kerahat_notification_message">%2$d minutes left until %1$s; karahat time has begun.</string>
+    <string name="settings_reminder_times">Before prayer reminder times</string>
+    <string name="settings_reminder_times_subtitle">Each prayer\'s time is set in Notifications, in that prayer\'s settings</string>
+    <string name="settings_reminders_summary_kerahat_notify">Karahat notification on</string>
+    <string name="settings_reminders_summary_kerahat_shown">Karahat shown on the home screen</string>
+    <string name="settings_reminders_summary_kerahat_off">Karahat display off</string>
+    <string name="settings_sabah_reminder_info">The Fajr prayer ends at sunrise. The notification is sent before sunrise.</string>
+    <string name="settings_sabah_reminder_summary">Reminder %1$d min before sunrise</string>
+    <!-- Adhan playback service -->
+    <string name="ezan_playback_channel_name">Adhan sound</string>
+    <string name="ezan_playback_channel_description">Shown while the adhan plays; it can be stopped from here</string>
+    <string name="ezan_playing_title">Adhan is playing</string>
+    <string name="ezan_playing_text">Press the volume down key or tap Stop to silence it.</string>
+    <string name="ezan_stop">Stop</string>
+    <string name="settings_ezan_helper">Uses the media volume. While playing, the volume down key silences the adhan and the prayer.</string>
+    <!-- Task 3a: theme -->
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light theme</string>
+    <string name="theme_dark">Dark theme</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_theme_subtitle">System default follows the phone\'s light/dark setting</string>
+    <string name="settings_app_summary">Theme: %1$s</string>
+    <!-- Task 3b: home header -->
+    <string name="home_notifications">Notification settings</string>
+    <string name="home_countdown_cd">Time left until the next prayer. Opens the monthly prayer calendar</string>
+    <string name="home_change_city_cd">Change prayer times city</string>
+<!-- Ana ekran: hava durumu kartı -->
+    <string name="baglaniyor_etiket">Connecting…</string>
+    <string name="konum_verisi_bekliyor">Choose a city for the weather</string>
+    <string name="weatherRefresh">Refresh weather</string>
+    <string name="weather_unavailable">Weather is unavailable for %1$s.</string>
+    <string name="weather_attribution">Weather data: Open-Meteo.com</string>
+    <string name="weather_desc_unknown">Unknown</string>
+    <string name="weather_desc_clear">Clear sky</string>
+    <string name="weather_desc_mostly_clear">Mainly clear</string>
+    <string name="weather_desc_partly_cloudy">Partly cloudy</string>
+    <string name="weather_desc_cloudy">Cloudy</string>
+    <string name="weather_desc_sandstorm">Sandstorm</string>
+    <string name="weather_desc_fog">Foggy</string>
+    <string name="weather_desc_dense_fog">Dense fog</string>
+    <string name="weather_desc_drizzle">Drizzle</string>
+    <string name="weather_desc_rain">Rain</string>
+    <string name="weather_desc_heavy_rain">Heavy rain</string>
+    <string name="weather_desc_snow">Snow</string>
+    <string name="weather_desc_sleet">Sleet</string>
+    <string name="weather_desc_snow_grains">Snow grains</string>
+    <string name="weather_desc_storm">Storm</string>
+    <string name="weather_desc_thunderstorm">Severe thunderstorm</string>
+    <!-- Home countdown boxes -->
+    <string name="countdown_unit_hours">HOURS</string>
+    <string name="countdown_unit_minutes">MINUTES</string>
+    <string name="countdown_unit_seconds">SECONDS</string>
+    <!-- Weather card: extra values -->
+    <string name="weather_feels_like">Feels like</string>
+    <string name="weather_humidity">Humidity</string>
+    <string name="weather_wind">Wind</string>
+    <string name="weather_humidity_format">%1$d%%</string>
+    <string name="weather_wind_format">%1$.0f km/h</string>
+    <string name="home_name_boy_title">Boy name</string>
+    <string name="home_name_girl_title">Girl name</string>
+    <string name="home_name_boy_refresh_cd">Show another boy name</string>
+    <string name="home_name_girl_refresh_cd">Show another girl name</string>
+    <string name="home_hadith_refresh_cd">Show another hadith</string>
+    <string name="home_date_hijri_label">Hijri calendar</string>
+    <string name="home_hadith_share_cd">Share hadith</string>
+    <string name="dashboard_ibadet_label">Worship</string>
+    <string name="dashboard_takvim_label">Calendar</string>
+    <string name="dashboard_yarisma_label">Quiz</string>
+    <string name="home_takvim_needs_location">Set your location to use the calendar.</string>
 </resources>

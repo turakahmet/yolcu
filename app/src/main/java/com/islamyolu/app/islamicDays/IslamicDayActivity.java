@@ -19,7 +19,7 @@ import com.islamyolu.app.R;
 import com.islamyolu.app.Service.APIService;
 import com.islamyolu.app.Service.NetworkServiceUtil;
 import com.islamyolu.app.Utils.APIClient;
-import com.islamyolu.app.VakitApi.NamazVakiti;
+import com.islamyolu.app.prayertimes.PrayerDisplay;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -113,7 +113,7 @@ public class IslamicDayActivity extends AppCompatActivity {
         yearSelectSpinner = findViewById(R.id.yearSelectSpinner);
 
 
-        hijriDateText.setText(NamazVakiti.getInstance().getHicriDate());
+        hijriDateText.setText(PrayerDisplay.hijriTodayCalculated(this));
 
     }
 
@@ -292,7 +292,7 @@ public class IslamicDayActivity extends AppCompatActivity {
     }
 
     private void yaklasanTarihGuncelle(List<DiniGun> diniGunList) {
-        SimpleDateFormat sdf = new SimpleDateFormat("dd MMMM yyyy", new Locale("tr", "TR"));
+        SimpleDateFormat sdf = new SimpleDateFormat("dd MMMM yyyy", Locale.forLanguageTag("tr-TR"));
         Date currentDate = new Date();
 
         for (DiniGun diniGun : diniGunList) {
@@ -314,7 +314,7 @@ public class IslamicDayActivity extends AppCompatActivity {
 
     private void siralamaYap(List<DiniGun> diniGunList) {
         // Gün adını dikkate almadan Türkçe tarihleri parse edebilmek için formatter
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMMM yyyy", new Locale("tr")); // 'd' tek haneli günleri de kapsar
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("tr")); // 'd' tek haneli günleri de kapsar
 
         diniGunList.sort(Comparator.comparing(d -> {
             try {

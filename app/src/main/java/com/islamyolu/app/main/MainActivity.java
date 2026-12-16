@@ -4,14 +4,8 @@ import android.Manifest;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.location.Address;
-import android.location.Geocoder;
 import android.location.Location;
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.InputFilter;
@@ -29,141 +23,197 @@ import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
-import com.google.android.gms.location.FusedLocationProviderClient;
-import com.google.android.gms.location.LocationCallback;
-import com.google.android.gms.location.LocationRequest;
-import com.google.android.gms.location.LocationResult;
-import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.location.Priority;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.navigation.NavigationView;
 import com.islamyolu.app.R;
+import com.islamyolu.app.theme.SystemBars;
+import com.islamyolu.app.Service.AddressResolver;
 import com.islamyolu.app.Service.BadgeService;
 import com.islamyolu.app.Service.GoldService;
-import com.islamyolu.app.Service.SharedPrefsHelperService;
-import com.islamyolu.app.Service.SoundService;
-import com.islamyolu.app.VakitApi.City;
-import com.islamyolu.app.VakitApi.CityUrlMapping;
+import com.islamyolu.app.Service.LocationAccess;
+import com.islamyolu.app.Service.LocationService;
+import com.islamyolu.app.preferences.AppPreferences;
+import com.islamyolu.app.preferences.LocationPreferences;
+import com.islamyolu.app.preferences.UserPreferences;
+import com.islamyolu.app.Service.PrayerNotificationService;
+import com.islamyolu.app.sound.AppSound;
+import com.islamyolu.app.sound.SoundManager;
 import com.islamyolu.app.VakitApi.DailyPrayerWorkerReceiver;
-import com.islamyolu.app.VakitApi.NamazVakiti;
-import com.islamyolu.app.VakitApi.PrayerTimesFetcher;
-import com.islamyolu.app.VakitApi.VakitNoApi;
 import com.islamyolu.app.databinding.ActivityMainBinding;
 import com.islamyolu.app.monthlyCalender.MonthlyPrayerActivity;
+import com.islamyolu.app.prayertimes.LegacyCityMigration;
+import com.islamyolu.app.prayertimes.PrayerSlot;
+import com.islamyolu.app.prayertimes.PrayerSyncResult;
+import com.islamyolu.app.prayertimes.ui.CitySelectionActivity;
+import com.islamyolu.app.prayertimes.ui.PrayerTimesPanel;
+import com.islamyolu.app.prayertimes.ui.PrayerTimesViewModel;
 import com.islamyolu.app.profile.Avatar;
 
-import java.io.IOException;
-import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity implements ProfilePictureDialogFragment.ProfilePictureDialogListener {
 
     private AppBarConfiguration mAppBarConfiguration;
+    /** Ana Sayfa'da büyük, diğer ekranlarda ince başlık */
+    private HomeHeader homeHeader;
     private ActivityMainBinding binding;
-    private TextView imsakTime, gunesTime, ogleTime, ikindiTime, aksamTime, yatsiTime, locationTextView, usernameTextView, kalanSureTextView, toolbarKalanSureLabel, total_user_gold, total_rozet;
-    private LinearLayout imsakTimeLayout, gunesTimeLayout, ogleTimeLayout, ikindiTimeLayout, aksamTimeLayout, yatsiTimeLayout, locationRefreshLayout, remain_time_layout;
+    private TextView imsakTime, gunesTime, ogleTime, ikindiTime, aksamTime, yatsiTime, usernameTextView, kalanSureTextView, toolbarKalanSureLabel, total_user_gold, total_rozet;
+    private LinearLayout imsakTimeLayout, gunesTimeLayout, ogleTimeLayout, ikindiTimeLayout, aksamTimeLayout, yatsiTimeLayout, locationRefreshLayout;
+    /** Geri sayım alanı: dokununca aylık vakit takvimi */
+    private View remain_time_layout;
 
-    private FusedLocationProviderClient fusedLocationClient;
-    private static final int REQUEST_LOCATION_PERMISSION = 1;
-    private LocationCallback locationCallback;
-    private boolean isLocationFetching = false; // Konum alınıp alınmadığını kontrol etmek için
+    /** İzin, konum açık/kapalı ve konum alma merkezi LocationAccess'te */
+    private final LocationAccess locationAccess = LocationAccess.register(this, new LocationAccess.Options(),
+            new LocationAccess.Callback() {
+                @Override
+                public void onLocation(@NonNull Location location) {
+                    saveLastKnownLocation(location);
+                    handleNewLocation(location);
+                }
 
-    // SharedPreferences için tanımlar
-    private SharedPreferences locationPrefs;
-    private SharedPreferences userPrefs;
+                @Override
+                public void onUnavailable(@NonNull LocationService.Unavailable reason) {
+                    onLocationUnavailable(reason);
+                }
+            });
 
-    public static final String LOCATION_PREFS = "location_prefs";
-    private static final String USER_PREFS = "user_prefs";
-    private static final String USERNAME_KEY = "username";
-    private static final String LAST_KNOWN_LAT_KEY = "last_known_latitude";
-    private static final String LAST_KNOWN_LON_KEY = "last_known_longitude";
-    private static final String AVATAR_ICON = "profile_picture_name";
-    public static final String SETTINGS_PREFS = "SettingPrefs";
+    // Yerel tercihler merkezi AppPreferences'tan
+    private LocationPreferences locationPrefs;
+    private UserPreferences userPrefs;
     private ImageButton refreshButton;
     private ImageView editIcon;
     private static final int REQUEST_NOTIFICATION_PERMISSION = 123;
     private ShapeableImageView userAvatar;
-    private SoundService soundService;
+    private SoundManager sounds;
     private BadgeService badgeService;
     private GoldService goldService;
 
+    /** Ana ekran: bugün + yarının imsakı için yeterli gün */
+    private static final int MAIN_SCREEN_DAYS_AHEAD = 2;
+    private PrayerTimesViewModel prayerTimesViewModel;
+    private PrayerTimesPanel prayerTimesPanel;
+    @Nullable private PrayerTimesViewModel.State prayerState;
+    private boolean alarmsScheduled;
+    private boolean legacyMigrationChecked;
+    private final ExecutorService background = Executors.newSingleThreadExecutor();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Android 15+ kenardan kenara zorunlu: yeşil başlık durum çubuğunun arkasına uzanır
+        SystemBars.enable(this);
         super.onCreate(savedInstanceState);
         // Binding işlemi
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        SystemBars.padHeader(findViewById(R.id.app_bar));
+        SystemBars.padContent(findViewById(R.id.nav_host_fragment_content_main));
 
-        // SharedPreferences ve servisler
-        SharedPrefsHelperService sharedPrefsHelperService = new SharedPrefsHelperService(getApplicationContext(), SETTINGS_PREFS);
-        locationPrefs = getSharedPreferences(LOCATION_PREFS, Context.MODE_PRIVATE);
-        userPrefs = getSharedPreferences(USER_PREFS, Context.MODE_PRIVATE);
-        sharedPrefsHelperService.defaultSettingPreference();
-
-        // FusedLocationProviderClient başlatma
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+        // Tercihler ve servisler
+        AppPreferences preferences = AppPreferences.from(this);
+        locationPrefs = preferences.location();
+        userPrefs = preferences.user();
+        preferences.settings().applyDefaultsOnFirstRun();
+        // Kalıcı vakit bildirimi açıksa ve sistem/üretici servisi kapattıysa yeniden başlatılır
+        PrayerNotificationService.startIfEnabled(this);
 
         initializeViews();
         initializeServices();
         initializeHeaderView();
         initialGoldAmount();
-//        checkInternetConnection();
 
-        // Refresh butonuna tıklama işlemi
-        refreshButton.setOnClickListener(v -> {
-            // Konum bilgilerini yenilemek için
-            try {
-                getLastLocation();
-            } catch (Exception e) {
-                e.printStackTrace(); // Hata ayıklamak için
-                // Kullanıcıya bir hata mesajı gösterebilirsiniz
+        // Namaz vakitleri Room'dan LiveData ile gelir (§5); şehir seçilmemiş/veri bitmişse durum mesajı gösterilir (§6)
+        prayerTimesViewModel = new ViewModelProvider(this).get(PrayerTimesViewModel.class);
+        prayerTimesViewModel.getState().observe(this, state -> {
+            prayerState = state;
+            prayerTimesPanel.render(state);
+            // Önceki sürümdeki gibi her açılışta alarmlar bir kez yeniden kurulur
+            if (state.status == PrayerTimesViewModel.Status.OK && !alarmsScheduled) {
+                alarmsScheduled = true;
+                setupPrayerAlarms();
+            }
+            // Önceki sürümden gelen kullanıcı: kayıtlı il yeni şehir yapısına bir kez taşınır (onayla)
+            if (state.status == PrayerTimesViewModel.Status.NO_CITY && !legacyMigrationChecked) {
+                legacyMigrationChecked = true;
+                offerLegacyMigration();
             }
         });
-        // Geri tuşu davranışını ayarla
+
+        // Yenile: şehir seçilmemişse seçim ekranı, vakitler güncel değilse indirme yeniden denenir
+        refreshButton.setOnClickListener(v -> {
+            if (prayerState == null || prayerState.status == PrayerTimesViewModel.Status.NO_CITY) {
+                openCitySelection();
+            } else {
+                prayerTimesViewModel.retrySync();
+            }
+        });
+        // Geri tuşu: açık menü kapanır; menü ekranlarından Ana Sayfa'ya dönülür; Ana Sayfa'da uygulama kapanır.
+        // Fragment'ların kendi geri davranışları (sonradan eklendikleri için) bundan önce çalışır.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                finish();
+                handleBack();
             }
         });
 
 
-        // Konum izni kontrolü
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED) {
-            // İzin yoksa izin iste
-            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQUEST_LOCATION_PERMISSION);
-        } else {
-            // İzin varsa konumu al
-            getLastLocation();
+        // Açılışta: izin yoksa istenir; konum kapalıysa pencere gösterilmez, son kayıtlı konum kullanılır
+        if (savedInstanceState == null) {
+            locationAccess.requestSingleLocation(false);
         }
 
         remain_time_layout.setOnClickListener(v -> {
-            getSharedPreferences(MainActivity.LOCATION_PREFS, MODE_PRIVATE);
-            String getCityNameFromPreferences = locationPrefs.getString("city_name", "");
-            if (getCityNameFromPreferences.isEmpty()) {
-                Toast.makeText(this, "Takvim için konum ayarı yapmalısınız.", Toast.LENGTH_SHORT).show();
+            if (prayerState == null || prayerState.selection == null) {
+                Toast.makeText(this, R.string.prayer_monthly_needs_city, Toast.LENGTH_SHORT).show();
+                openCitySelection();
                 return;
             }
-            Intent intent = new Intent(MainActivity.this, MonthlyPrayerActivity.class);
-            startActivity(intent);
+            startActivity(new Intent(MainActivity.this, MonthlyPrayerActivity.class));
         });
     }
 
-    private boolean hasNotificationPermission() {
-        return ContextCompat.checkSelfPermission(this,
-                Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Şehir değişmiş veya gün dönmüş olabilir
+        prayerTimesViewModel.refresh(MAIN_SCREEN_DAYS_AHEAD);
+    }
+
+    private void handleBack() {
+        DrawerLayout drawer = binding.drawerLayout;
+        if (drawer.isDrawerOpen(GravityCompat.START)) {
+            drawer.closeDrawer(GravityCompat.START);
+            return;
+        }
+        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
+        NavDestination current = navController.getCurrentDestination();
+        if (current == null || current.getId() == R.id.nav_dashboard) {
+            finish();
+            return;
+        }
+        // Ana Sayfa yığında ise ona dönülür (aradaki ekranlar kapanır); değilse açılır
+        if (!navController.popBackStack(R.id.nav_dashboard, false)) {
+            navController.navigate(R.id.nav_dashboard);
+        }
+    }
+
+    private void openCitySelection() {
+        startActivity(new Intent(this, CitySelectionActivity.class));
     }
 
 
@@ -180,6 +230,15 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
 
+        // Büyük başlık yalnızca Ana Sayfa'da; diğer ekranlarda ince çubuk
+        homeHeader = new HomeHeader(this, binding.appBarMain.toolbar);
+        View content = findViewById(R.id.nav_host_fragment_content_main);
+        navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
+            boolean home = destination.getId() == R.id.nav_dashboard;
+            homeHeader.setExpanded(home);
+            SystemBars.setHomeNavigation(this, content, home);
+        });
+
 
         // NavigationView'in header'ından View'leri bulma
         View headerView = navigationView.getHeaderView(0); // Header layout'a erişim
@@ -191,18 +250,14 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
 
         // Edit icon click listener
-        String savedUsername = userPrefs.getString(USERNAME_KEY, getString(R.string.defaultUserName));
+        String savedUsername = userPrefs.getUsername(getString(R.string.defaultUserName));
         // Kaydedilen kullanıcı adını TextView'e ata
         usernameTextView.setText(savedUsername);
         // Daha önce kaydedilmiş avatarı yükleme
-        String savedName = userPrefs.getString(AVATAR_ICON, Avatar.MAN_1.name());
+        String savedName = userPrefs.getAvatarName(Avatar.MAN_1.name());
         Avatar savedAvatar = Avatar.fromName(savedName);
         userAvatar.setImageResource(savedAvatar.getResId());
 
-//        // SharedPreferences içindeki tüm verileri temizle
-//        SharedPreferences.Editor editor = userPrefs.edit();
-//        editor.clear(); // Tüm verileri temizle
-//        editor.apply(); // Değişiklikleri kaydet
         editIcon.setOnClickListener(v -> {
             if (savedUsername.equals(getString(R.string.defaultUserName))) {
                 usernameTextView.setText("");
@@ -211,7 +266,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         });
 
         userAvatar.setOnClickListener(v -> {
-            soundService.commonButtonEffect();
+            sounds.play(AppSound.COMMON_BUTTON);
             ProfilePictureDialogFragment dialogFragment = new ProfilePictureDialogFragment();
             dialogFragment.show(getSupportFragmentManager(), "profilePictureDialog");
             dialogFragment.setCancelable(false);
@@ -251,7 +306,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     }
 
     private void initializeServices() {
-        soundService = new SoundService(this);
+        sounds = SoundManager.from(this);
         badgeService = new BadgeService(this);
     }
 
@@ -263,7 +318,6 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         ikindiTime = findViewById(R.id.ikindi_time);
         aksamTime = findViewById(R.id.aksam_time);
         yatsiTime = findViewById(R.id.yatsi_time);
-        locationTextView = findViewById(R.id.location_time);
         refreshButton = findViewById(R.id.refresh_button);
 
         imsakTimeLayout = findViewById(R.id.imsak_layout);
@@ -276,6 +330,31 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         locationRefreshLayout = findViewById(R.id.location_refresh_Layout);
         remain_time_layout = findViewById(R.id.remain_time_layout);
         toolbarKalanSureLabel = findViewById(R.id.toolbarKalanSureLabel);
+
+        PrayerTimesPanel.Views panelViews = new PrayerTimesPanel.Views();
+        panelViews.times.put(PrayerSlot.IMSAK, imsakTime);
+        panelViews.times.put(PrayerSlot.GUNES, gunesTime);
+        panelViews.times.put(PrayerSlot.OGLE, ogleTime);
+        panelViews.times.put(PrayerSlot.IKINDI, ikindiTime);
+        panelViews.times.put(PrayerSlot.AKSAM, aksamTime);
+        panelViews.times.put(PrayerSlot.YATSI, yatsiTime);
+        panelViews.layouts.put(PrayerSlot.IMSAK, imsakTimeLayout);
+        panelViews.layouts.put(PrayerSlot.GUNES, gunesTimeLayout);
+        panelViews.layouts.put(PrayerSlot.OGLE, ogleTimeLayout);
+        panelViews.layouts.put(PrayerSlot.IKINDI, ikindiTimeLayout);
+        panelViews.layouts.put(PrayerSlot.AKSAM, aksamTimeLayout);
+        panelViews.layouts.put(PrayerSlot.YATSI, yatsiTimeLayout);
+        panelViews.remainingLabel = toolbarKalanSureLabel;
+        panelViews.kerahatLabel = findViewById(R.id.home_countdown_kerahat);
+        panelViews.remainingTime = kalanSureTextView;
+        panelViews.refreshLayout = locationRefreshLayout;
+        // Ana Sayfa: saat / dakika / saniye kutuları ve sıradaki vaktin ikonu
+        panelViews.remainingHours = findViewById(R.id.home_countdown_hours).findViewById(R.id.countdown_box_value);
+        panelViews.remainingMinutes = findViewById(R.id.home_countdown_minutes).findViewById(R.id.countdown_box_value);
+        panelViews.remainingSeconds = findViewById(R.id.home_countdown_seconds).findViewById(R.id.countdown_box_value);
+        panelViews.nextIcon = findViewById(R.id.home_countdown_icon);
+        prayerTimesPanel = new PrayerTimesPanel(this, panelViews, AppPreferences.from(this).settings(),
+                () -> prayerTimesViewModel.refresh(MAIN_SCREEN_DAYS_AHEAD));
     }
 
 
@@ -286,171 +365,98 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     }
 
 
-    // Son konumu al veya SharedPreferences'dan yükle
-    private void getLastLocation() {
-
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this,
-                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            // İzin yoksa izin iste
-            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQUEST_LOCATION_PERMISSION);
+    /**
+     * Konum artık namaz vakti için kullanılmıyor (vakitler seçili şehrin Room verisinden gelir);
+     * yalnızca hava durumu için "city_name" güncellenir. Konum alınamazsa son kayıtlı konum denenir.
+     */
+    private void onLocationUnavailable(LocationService.Unavailable reason) {
+        if (reason == LocationService.Unavailable.PERMISSION_DENIED) {
+            Toast.makeText(this, R.string.no_permit_location, Toast.LENGTH_SHORT).show();
             return;
         }
+        Location savedLocation = loadLastKnownLocation();
+        if (savedLocation != null) {
+            handleNewLocation(savedLocation);
+        }
+    }
 
-        // Son bilinen konumu al
-        fusedLocationClient.getLastLocation().addOnCompleteListener(task -> {
-            if (task.isSuccessful() && task.getResult() != null) {
-                Location locationResult = task.getResult();
-                saveLastKnownLocation(locationResult); // Konumu kaydet
-                handleNewLocation(locationResult);
-            } else {
-                // Konum alınamadı, SharedPreferences'dan son konumu al
-                Location savedLocation = loadLastKnownLocation();
-                if (savedLocation != null) {
-                    handleNewLocation(savedLocation);
-                } else {
-                    // Son konum yok, konum güncellemelerini başlat
-                    locationRefreshLayout.setVisibility(View.VISIBLE);
-                    Toast.makeText(MainActivity.this, R.string.konumMevcutDegil, Toast.LENGTH_SHORT).show();
-                    startLocationUpdates();
-                }
+    // Yeni konumu işleme: hava durumu için il adı (mevcut il listesiyle eşleşsin diye Türkçe çözümlenir)
+    private void handleNewLocation(Location location) {
+        requestNotificationPermission();
+
+        new AddressResolver(this).resolveAsync(location.getLatitude(), location.getLongitude(),
+                Locale.forLanguageTag("tr"), address -> {
+                    if (isFinishing() || isDestroyed() || address == null) {
+                        return;
+                    }
+                    String city = address.getAdminArea();
+                    if (city == null || city.isEmpty()) {
+                        return;
+                    }
+                    locationPrefs.setLegacyCityName(city);
+                    Log.d("MainActivity", "Hava durumu için il kaydedildi");
+                });
+    }
+
+    /** Eski il kaydı varsa il merkezinin vakitlerini önerir; eşleşmez veya internet yoksa sessiz kalır. */
+    private void offerLegacyMigration() {
+        background.execute(() -> {
+            LegacyCityMigration.Offer offer = LegacyCityMigration.findOffer(getApplicationContext());
+            if (offer != null) {
+                runOnUiThread(() -> showLegacyMigrationDialog(offer));
             }
         });
     }
 
-    // Konum güncellemelerini başlat
-    private void startLocationUpdates() {
-        if (isLocationFetching) return; // Zaten konum alınıyorsa tekrar başlatma
-
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this,
-                Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            // İzin yoksa izin iste
-            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQUEST_LOCATION_PERMISSION);
+    private void showLegacyMigrationDialog(LegacyCityMigration.Offer offer) {
+        if (isFinishing() || isDestroyed()) {
             return;
         }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.legacy_migration_title)
+                .setMessage(getString(R.string.legacy_migration_message, offer.legacyName, offer.selection.getCityName()))
+                .setCancelable(false)
+                .setPositiveButton(R.string.legacy_migration_yes, (d, w) -> acceptLegacyMigration(offer))
+                .setNegativeButton(R.string.legacy_migration_other, (d, w) -> {
+                    LegacyCityMigration.decline(getApplicationContext());
+                    openCitySelection();
+                })
+                .show();
+    }
 
-        isLocationFetching = true;
-
-        // LocationRequest oluşturma (yeni API ile)
-        LocationRequest locationRequest = new LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 10000)
-                .setMinUpdateIntervalMillis(5000) // En fazla 5 saniye aralıklarla güncelleme
-                .build();
-
-        // Konum güncelleme geri çağrısı
-        locationCallback = new LocationCallback() {
-            @Override
-            public void onLocationResult(@NonNull LocationResult locationResult) {
-                for (Location location : locationResult.getLocations()) {
-                    saveLastKnownLocation(location); // Konumu kaydet
-                    handleNewLocation(location);
-                    // Konum bilgisi alındıktan sonra güncellemeleri durdur
-                    stopLocationUpdates();
+    private void acceptLegacyMigration(LegacyCityMigration.Offer offer) {
+        Toast.makeText(this, getString(R.string.city_selection_downloading, offer.selection.getCityName()),
+                Toast.LENGTH_SHORT).show();
+        background.execute(() -> {
+            PrayerSyncResult result = LegacyCityMigration.accept(getApplicationContext(), offer);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (result.isSuccess()) {
+                    prayerTimesViewModel.refresh(MAIN_SCREEN_DAYS_AHEAD);
+                } else {
+                    // İndirilemedi (internet/sunucu): taşıma durumu yazılmadı, sonraki açılışta yeniden sorulur
+                    Toast.makeText(this, R.string.legacy_migration_failed, Toast.LENGTH_LONG).show();
+                    openCitySelection();
                 }
-            }
-        };
-
-        // Konum güncellemelerini başlat
-        fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, null);
+            });
+        });
     }
 
-    // Konum güncellemelerini durdur
-    private void stopLocationUpdates() {
-        if (!isLocationFetching) return;
-
-        fusedLocationClient.removeLocationUpdates(locationCallback);
-        isLocationFetching = false;
+    /** Açılışta bir kez: ezan/bildirim alarmları Room'daki bugünün vakitleriyle kurulur. */
+    private void setupPrayerAlarms() {
+        sendBroadcast(new Intent(this, DailyPrayerWorkerReceiver.class));
+        Log.d("MainActivity", "Alarmlar kurulmak üzere DailyPrayerWorker başlatıldı");
     }
 
-    // Yeni konumu işleme
-    private void handleNewLocation(Location location) {
-        requestNotificationPermission();
-
-        new Thread(() -> {
-            try {
-                Geocoder geocoder = new Geocoder(this, new Locale("tr"));
-                List<Address> addresses = geocoder.getFromLocation(location.getLatitude(), location.getLongitude(), 1);
-
-                if (addresses != null && !addresses.isEmpty()) {
-                    Address address = addresses.get(0);
-                    String city = address.getAdminArea();
-
-                    if (city != null && !city.isEmpty()) {
-                        runOnUiThread(() -> {
-                            // UI güncelle
-                            locationTextView.setText(city);
-
-                            // Şehir bilgisini kaydet
-                            locationPrefs.edit().putString("city_name", city).apply();
-                            Log.d("MainActivity", "Şehir bilgisi kaydedildi: " + city);
-
-                            // Namaz vakitlerini al ve alarmları kur
-                            fetchPrayerTimesNoAPI(city);
-                        });
-                    }
-                }
-            } catch (IOException e) {
-                Log.e("MainActivity", "Geocoder hatası: " + e.getMessage());
-            }
-        }).start();
-    }
-
-    private void fetchPrayerTimesNoAPI(String city) {
-        if (City.fromCityName(city) == null) {
-            Toast.makeText(this, city + " Şehiri için Namaz vakitleri bulunamadı. Sorun devam ederse bizimle iletişime geçiniz.", Toast.LENGTH_LONG).show();
-            return;
-        }
-        PrayerTimesFetcher prayerTimesFetcher = new PrayerTimesFetcher(this, imsakTime, gunesTime, ogleTime, ikindiTime, aksamTime, yatsiTime, imsakTimeLayout, gunesTimeLayout, ogleTimeLayout, ikindiTimeLayout, aksamTimeLayout, yatsiTimeLayout, locationRefreshLayout, kalanSureTextView, remain_time_layout, toolbarKalanSureLabel);
-        boolean vakitVarmi = prayerTimesFetcher.fetchPrayerTimesNoAPI(city);
-        if (!vakitVarmi) {
-            Toast.makeText(this, city + " Şehiri için Namaz vakitleri bulunamadı. Sorun devam ederse bizimle iletişime geçiniz.", Toast.LENGTH_LONG).show();
-            return;
-        }
-        VakitNoApi vakitNoApi = new VakitNoApi();
-        NamazVakiti namazVakiti = vakitNoApi.localPrayerTimes(Objects.requireNonNull(City.fromCityName(city)).getLatitude(), Objects.requireNonNull(City.fromCityName(city)).getLongitude());
-        setupPrayerAlarms(namazVakiti);
-    }
-
-    // Namaz vakitlerini çekme
-    private void fetchPrayerTimes(String city) {
-        CityUrlMapping cityUrlMapping = new CityUrlMapping();
-        String url = cityUrlMapping.getUrlForCity(city);
-        if (url != null) {
-            PrayerTimesFetcher prayerTimesFetcher = new PrayerTimesFetcher(this, imsakTime, gunesTime, ogleTime, ikindiTime, aksamTime, yatsiTime, imsakTimeLayout, gunesTimeLayout, ogleTimeLayout, ikindiTimeLayout, aksamTimeLayout, yatsiTimeLayout, locationRefreshLayout, kalanSureTextView, remain_time_layout, toolbarKalanSureLabel);
-            prayerTimesFetcher.fetchPrayerTimes(url);
-        } else {
-            Log.e("MainActivity", "Namaz vakitleri alınamadı: " + city + " için");
-        }
-    }
-
-    private void setupPrayerAlarms(NamazVakiti namazVakiti) {
-        // DailyPrayerWorker'ı başlat ve namaz vakitlerini ilet
-        Intent intent = new Intent(this, DailyPrayerWorkerReceiver.class);
-
-        // Namaz vakitlerini intent'e ekle
-        intent.putExtra("imsak", namazVakiti.getImsak());
-        intent.putExtra("gunes", namazVakiti.getGunes());
-        intent.putExtra("ogle", namazVakiti.getOgle());
-        intent.putExtra("ikindi", namazVakiti.getIkindi());
-        intent.putExtra("aksam", namazVakiti.getAksam());
-        intent.putExtra("yatsi", namazVakiti.getYatsi());
-
-        sendBroadcast(intent);
-        Log.d("MainActivity", "Alarmlar kurulmak üzere DailyPrayerWorker başlatıldı - Vakitler iletildi");
-    }
-
-    // Son bilinen konumu SharedPreferences'a kaydet
+    // Son bilinen konumu kaydet
     private void saveLastKnownLocation(Location location) {
-        SharedPreferences.Editor editor = locationPrefs.edit();
-        editor.putFloat(LAST_KNOWN_LAT_KEY, (float) location.getLatitude());
-        editor.putFloat(LAST_KNOWN_LON_KEY, (float) location.getLongitude());
-        editor.apply();
+        locationPrefs.saveLastKnownLocation(location.getLatitude(), location.getLongitude());
     }
 
-    // Son bilinen konumu SharedPreferences'dan yükle
+    // Son bilinen konumu yükle
     private Location loadLastKnownLocation() {
-        float lat = locationPrefs.getFloat(LAST_KNOWN_LAT_KEY, Float.NaN);
-        float lon = locationPrefs.getFloat(LAST_KNOWN_LON_KEY, Float.NaN);
+        float lat = locationPrefs.getLastKnownLatitude();
+        float lon = locationPrefs.getLastKnownLongitude();
         if (!Float.isNaN(lat) && !Float.isNaN(lon)) {
             Location location = new Location("");
             location.setLatitude(lat);
@@ -465,14 +471,6 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
                                            @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == REQUEST_LOCATION_PERMISSION) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                getLastLocation();
-            } else {
-                locationRefreshLayout.setVisibility(View.VISIBLE);
-                Toast.makeText(this, R.string.no_permit_location, Toast.LENGTH_SHORT).show();
-            }
-        }
         if (requestCode == REQUEST_NOTIFICATION_PERMISSION) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 // Kullanıcı izni verdi, bildirimleri başlatabilirsiniz
@@ -516,10 +514,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
                     } else {
                         usernameTextView.setText(newUsername);
 
-                        // SharedPreferences'a kaydet
-                        SharedPreferences.Editor editor = userPrefs.edit();
-                        editor.putString(USERNAME_KEY, newUsername);
-                        editor.apply();
+                        userPrefs.setUsername(newUsername);
 
                         // Kullanıcıya bilgi ver
                         Toast.makeText(MainActivity.this, getString(R.string.valid_username_1) + " " + newUsername, Toast.LENGTH_SHORT).show();
@@ -548,46 +543,21 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.action_settings) {
-            Intent intent = new Intent(this, SettingsActivity.class);
-            startActivity(intent);
+        if (item.getItemId() == R.id.action_notifications) {
+            // Zil: Ayarlar → Bildirimler (Ayarlar'ın tamamı sol menüde)
+            startActivity(SettingsActivity.notificationsIntent(this));
             return true;
         }
         return super.onOptionsItemSelected(item);
     }
 
-    private void checkInternetConnection() {
-        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-        // Modern API kullanımı (SDK 27 ve üstü)
-        Network network = cm.getActiveNetwork();
-        if (network != null) {
-            NetworkCapabilities capabilities = cm.getNetworkCapabilities(network);
-            boolean isConnected = capabilities != null && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
-
-            if (!isConnected) {
-                locationRefreshLayout.setVisibility(View.VISIBLE);
-                startActivity(new Intent(this, NetworkCheckActivity.class));
-                Toast.makeText(this, R.string.no_Internet, Toast.LENGTH_SHORT).show();
-                finish();
-            }
-        } else {
-            // Eğer aktif ağ yoksa
-            locationRefreshLayout.setVisibility(View.VISIBLE);
-            startActivity(new Intent(this, NetworkCheckActivity.class));
-            Toast.makeText(this, R.string.no_Internet, Toast.LENGTH_SHORT).show();
-            finish();
-        }
-    }
 
 
     @Override
     public void onProfilePictureSelected(Avatar avatar) {
-        soundService.commonButtonEffect();
+        sounds.play(AppSound.COMMON_BUTTON);
 
-        // SharedPreferences’a enum adı kaydet
-        SharedPreferences.Editor editor = userPrefs.edit();
-        editor.putString(AVATAR_ICON, avatar.name());
-        editor.apply();
+        userPrefs.setAvatarName(avatar.name());
 
         // Avatar göster
         userAvatar.setImageResource(avatar.getResId());
@@ -596,6 +566,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     @Override
     protected void onPause() {
         super.onPause();
+        prayerTimesPanel.stop();
         Log.d("Lifecycle", "onPause called");
     }
 
@@ -607,6 +578,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
     @Override
     protected void onDestroy() {
+        background.shutdown();
         super.onDestroy();
         Log.d("Lifecycle", "onDestroy called");
     }

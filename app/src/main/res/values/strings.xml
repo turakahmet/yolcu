@@ -1,9 +1,6 @@
 <resources>
     <string name="app_name">İslam Yolu</string>
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">TechTurak</string>
-    <string name="nav_header_subtitle">android.studio@android.com</string>
     <string name="nav_header_desc">Navigation header</string>
     <string name="action_settings">Ayarlar</string>
     <string name="menu_anasayfa">Ana Sayfa</string>
@@ -15,9 +12,6 @@
     <string name="menu_basari">Rozetler</string>
     <string name="empty_text">-</string>
     <string name="no_Internet">İnternet bağlantınızı kontrol edin</string>
-    <string name="konumMevcutDegil">Konum Alınamadı! Namaz vakitleri için konum ve internet açınız</string>
-    <string name="checkLocationAndInternet">internet ve konum bilgilerinizi açıktan sonra tekrar deneyiniz</string>
-    <string name="no_Location">Bu şehir için URL bulunamadı</string>
     <string name="no_permit_location">Konum izni reddedildi</string>
     <string name="suggestion_location_permit">Namaz vakitleri ve diğer duyurular için bildirimleri açmanızı öneriyoruz</string>
     <string name="gunes">Güneş</string>
@@ -25,7 +19,6 @@
     <string name="ikindi">İkindi</string>
     <string name="aksam">Akşam</string>
     <string name="yatsi">Yatsı</string>
-    <string name="konum">Konum</string>
     <string name="refresh_img">yenileme simgesi</string>
     <string name="defaultUserName">Kullanıcı Adınız Giriniz</string>
     <string name="imsak">İmsak</string>
@@ -52,21 +45,17 @@
     <string name="imsak_vakti">İmsak Vakti</string>
 
     <string name="namaz_vakit_notification_header">Namaz Vakti</string>
-    <string name="imsak_vakit_notification_header">İmsak Vakti</string>
-    <string name="gunes_vakit_notification_body">Güneş Doğmasına ## dakika kaldı!</string>
+    <string name="gunes_vakit_notification_body">Güneş doğmasına ## dakika kaldı! Sabah namazını kaçırmayın.</string>
     <string name="ogle_vakit_notification_body">Öğle namazına ## dakika kaldı!</string>
     <string name="ikindi_vakit_notification_body">İkindi namazına ## dakika kaldı!</string>
     <string name="aksam_vakit_notification_body">Akşam namazına ## dakika kaldı!</string>
     <string name="yatsi_vakit_notification_body">Yatsı namazına ## dakika kaldı!</string>
     <string name="imsak_vakit_notification_body">İmsak vaktine ## dakika kaldı!</string>
-    <string name="kerahat_vakit_notification_header">Kerahat Vakti</string>
-    <string name="kerahat_vakit_notification_body">İkindi namazının farzı hariç namaz kılmayınız</string>
     <string name="play">KATIL</string>
     <string name="default_cost_coin">000</string>
     <string name="default_timer">00</string>
     <string name="default_value">0</string>
     <string name="default_time_clock">00:01</string>
-    <string name="default_time_clock_detail" translatable="false">00:00:00</string>
     <string name="soru_yukleniyor">Soru yükleniyor</string>
     <string name="tamam">TAMAM</string>
     <string name="uyariLabel">Uyarı</string>
@@ -84,17 +73,13 @@
     <string name="harf_iste">Harf iste</string>
     <string name="joker_label">Joker</string>
     <string name="edit_username">Kullanıcı Adını Düzenle</string>
-    <string name="total_altin">000</string>
-    <string name="toplam_rozet">Kazanılan Rozet:</string>
     <string name="badge_icon">rozet simge</string>
     <string name="bilgi_yarisma">Kim hidayete erişmek ister?</string>
     <string name="kelime_yarismasi">Kelime-i Hikmet</string>
     <string name="yetersiz_kaynak_label">Yeterli kaynağınız yok!  Sorulara doğru yanıt vererek altın kazanabilirsin</string>
     <string name="esleme_yarismasi">Esma-i Hüsna Keşfi</string>
-    <string name="tebrikler">Tebrikler</string>
     <string name="testYazisi">Lorem Ipsum is simply</string>
     <string name="kirkhadis">40 Hadis-i Şerifi Öğrenelim</string>
-    <string name="dortbin_sunnet_adablari" translatable="false">4000 Sünnet ve Adabları</string>
     <string name="hadisinAnlami" translatable="false">Hadisi Anlayalım</string>
     <string name="hadisidenDersCikaralim" translatable="false">Hadisten Çıkarılan Dersler</string>
 
@@ -257,18 +242,13 @@
     <string name="basiret" translatable="false">Ebû Hüreyre radıyallahu anh’den rivayet edildiğine göre Resûl-i Ekrem sallallahu aleyhi ve sellem şöyle buyurdu:\n“Mü’min bir yılan deliğinden iki defa ısırılmaz.”</string>
     <string name="basiret_K" translatable="false">Riyâzü’s-Sâlihîn, Hadis No: 1838 (Buhârî, Edeb 83; Müslim Zühd 63. Ayrıca bk. Ebû Dâvûd, Edeb 29; İbni Mâce, Fiten 13)</string>
     <string name="basiret_T" translatable="false">1. Müslüman, her konuda dikkatli ve uyanık olmalıdır. Kendisini aldatmak isteyenlerin oyununa gelmemelidir.\n\n2. Bir defa yanılmış, aldatılmış, oyuna getirilmiş olsa bile, ikinci defa aynı oyuna gelmemelidir</string>
-    <string name="required_locaiton">Konum ayarlarından konumunuzu açınız</string>
     <string name="find_location_label">Konum aranıyor...</string>
     <string name="compassInfo_bottom">Uyarı: Elektronik cihazlar ile yön bulma her zaman doğru sonuç vermeyebilir. Kesin sonuç için yakınınızda bulunan Mescit ve Camileri referans alınız </string>
-    <string name="location_fail">"Konum alınırken hata oluştur hata mesaj: "</string>
     <string name="compassInfo_header">1.\tDoğru yön için konum izni ve konum ayarlarınızı açınız. \n2.\tCihazınızın konum bilginizi bulmasını bekleyiniz. \n3.\tKonumunuz bulunduğunda pusula altında il /ilçe /mahalle bilgileri yazacaktır.\n4.\tDoğru konum bilgisi olduğundan emin olun. \n5.\tCihazınızı düz bir zemine yerleştiriniz. \n6.\tKâbe sembolüne göre cihazınızı sağa veya sola çeviriniz. \n7.\tYaklaşık derece aralığına girdiğinizde pusula derecesi yeşil renk olacaktır bu yöne doğru yönelebilirsiniz.</string>
-    <string name="location_service_closed_header">Konum Servisi Kapalı</string>
-    <string name="location_service_closed_message">Konum servisini açmak için ayarlara gitmek ister misiniz?</string>
     <string name="location_permission_required_header">Konum İzni Gerekli</string>
     <string name="location_permission_required_message">Konum servisini kullanabilmek için konum izni vermeniz gerekiyor.</string>
     <string name="dovizTuru">Döviz Türü</string>
     <string name="altinTuru">Altın Türü</string>
-    <string name="deteleButtonLabel">Sil</string>
     <string name="nisapMiktarHeader">Nisap tutarı servisten alınamadı! İşleme gram altın alış fiyatı değeri girerek devam edebilirsiniz.</string>
     <string name="nisapTutarUser">Gram altın fiyat giriniz</string>
     <string name="nisapMiktarInfo">Yapılan hesaplamalar ve değerler bilgi amaçlıdır sorumluluk kullanıcı aittir.</string>
@@ -477,25 +457,19 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="sound_setting">Uygulama Sesleri</string>
     <string name="vakit_sound_setting">Namazda Titreşime Al</string>
     <string name="app_version" translatable="false">1.0.1</string>
-    <string name="prayer_times_updated">Namaz Vakitleri Güncellendi</string>
-    <string name="prayer_times_updated_body">Namaz vakitleri güncellendi. Yeniden kurulum gerekiyor.</string>
     <string name="vakitHerzamanGoster">Bildirimleri Her Zaman Göster</string>
     <string name="local_products_title">Yerli Ürünler</string>
     <string name="local_products_description">Yerli ürünleri keşfedin ve bilinçli bir tüketici olun. Barkod tarayıcı ile ürünlerin yerli olup olmadığını öğrenin.</string>
     <string name="local_products_image">Yerli Ürünler İkonu</string>
     <string name="open_local_products_app">Uygulamayı Aç</string>
     <string name="app_logo_description" translatable="false">widget logo</string>
-    <string name="weather_icon_description" translatable="false">weather label</string>
     <string name="tempatura_default" translatable="false">0°C</string>
     <string name="testYazisiVakit">Vakit Hesaplanıyor</string>
-    <string name="aylik_vakitler">Namaz Takvimi</string>
     <string name="prayer_time_image_desc" translatable="false">Aylik vakit arkaplan resim</string>
     <string name="aylikNamazTakvim">Namaz Takvimi</string>
     <string name="diniTakvim">Dini Günler</string>
     <string name="islamicDays">Dini Günler</string>
     <string name="yaklasanTarihYok">Yaklaşan Tarih Bulunamadı!</string>
-    <string name="ibadetCard_2" translatable="false">İslam’ın ve İmanın Şartları</string>
-    <string name="ibadetCard_3" translatable="false">Namaz İbadeti</string>
     <string name="introTitle" translatable="false">Giriş Başlık</string>
     <string name="introDescription" translatable="false">Giriş Açıklama</string>
     <string name="introStartButton">Başla</string>
@@ -511,8 +485,6 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="intro_5_desc" translatable="false">Güncel Kur Bilgileri ile Varlık Listenizi Oluşturun Zekâtınızı Kolayca Hesaplayın</string>
     <string name="intro_6" translatable="false">İslam Tarihinin Benzersiz Kutsal Emanetlerini Keşfedin</string>
     <string name="intro_6_desc" translatable="false">İslami Değerleri Dijital Ortamda İnceleyin. Görsel Anlatımlı İslami Değerlere Göz Atın</string>
-    <string name="intro_7" translatable="false">İhtiyaç Duyulan Pek Çok Bilgi için Reklamsız Tek Uygulama</string>
-    <string name="intro_7_desc" translatable="false">Uygulamanın Gelişiminde Bize Katılın</string>
     <string name="feedBackHeader">İletişim ve Destek</string>
     <string name="feedBackAd">Adınız</string>
     <string name="feedBackAciklama">Açıklama</string>
@@ -544,17 +516,8 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="matches_game_info">Aşağıdaki isimleri anlamları ile eşletiriniz</string>
     <string name="testVakit_icon" translatable="false">Vakit icon</string>
     <string name="bildirim_icon" translatable="false">Bildirim ikonu</string>
-    <string name="bildirimler_etiket" translatable="false">Bildirimler</string>
-    <string name="tum_bildirimler_etiket" translatable="false">Tüm Bildirimler</string>
-    <string name="vakit_oncesi_etiket" translatable="false">Vakit Öncesi Uyarı</string>
-    <string name="bes_dk_etiket" translatable="false">5 dk</string>
-    <string name="on_dk_etiket" translatable="false">10 dk</string>
-    <string name="yirmi_dk_etiket" translatable="false">20 dk</string>
-    <string name="ses_ayar_etiket" translatable="false">Ses Ayarı</string>
-    <string name="ezan_bildirim_sesi_etiket" translatable="false">Ezan bildirim sesi</string>
     <string name="medya_ses_seviyesini_etiket">(Medya Ses seviyesini kullanır)</string>
     <string name="ezan_duasi_etiket">Ezan duası</string>
-    <string name="iletisim_bilgi_etiket">İletişim ve Bilgi</string>
     <string name="iletisim_etiket">İletişim</string>
     <string name="harf_kutucugu" translatable="false">Harf Kutuları</string>
     <string name="onay_icon" translatable="false">Onay ikon</string>
@@ -584,24 +547,17 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="profil_resmi" translatable="false">Profil resmi</string>
     <string name="rozet_icon" translatable="false">Rozet ikon</string>
     <string name="loading_data" translatable="false">yükleniyor…</string>
-    <string name="baglaniyor_etiket" translatable="false">Bağlanıyor…</string>
+    <string name="baglaniyor_etiket">Bağlanıyor…</string>
     <string name="wdiget_test_city" translatable="false">ANKARA</string>
     <string name="widget_settings_title" translatable="false">Widget Ayarları</string>
     <string name="transparency_value" translatable="false">Şeffaflık: %0</string>
-    <string name="widget_background_color" translatable="false">Arkaplan Rengi</string>
-    <string name="widget_beyaz" translatable="false">Beyaz</string>
-    <string name="wdiget_siyah" translatable="false">Siyah</string>
     <string name="test_rozeti" translatable="false">Test Rozeti</string>
     <string name="compassHardwareInfo" translatable="false">Kıble Bulucu özelliğini kullanabilmek için cihazınızda pusula (compass) sensörü bulunması gerekmektedir. Ancak cihazınız bu özelliği desteklemiyor. Diğer tüm özellikleri kullanmaya devam edebilirsiniz.</string>
     <string name="compassHardwareInfoHeader" translatable="false">Kıble Bulucu Desteklenmiyor</string>
-    <string name="ebabyicon" translatable="false">erkekbabyIcon</string>
-    <string name="kbabyicon" translatable="false">kızbabyIcon</string>
-    <string name="gunu_ismi" translatable="false">Günün ismi</string>
-    <string name="badgeInfo" translatable="false">Henüz bu rozeti kazanmadın</string>
-    <string name="nameRefresh" translatable="false">isim yenile icon</string>
+    <string name="badgeInfo">Henüz bu rozeti kazanmadın</string>
     <string name="isimtagAnlam" translatable="false">"Anlamı: "</string>
     <string name="isim_aciklama" translatable="false">%1$s\n%2$s%3$s</string>
-    <string name="konum_verisi_bekliyor" translatable="false">Konum verisi bekliyor</string>
+    <string name="konum_verisi_bekliyor">Hava durumu için şehir seçin</string>
     <string name="devamhadis" translatable="false">devamı…</string>
     <string name="dahaazhadis" translatable="false">Daha az</string>
     <string name="pzt" translatable="false">Pzt</string>
@@ -609,11 +565,10 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="car" translatable="false">Car</string>
     <string name="per" translatable="false">Per</string>
     <string name="cum" translatable="false">Cum</string>
-    <string name="dashboard_ibadet_label" translatable="false">İbadet</string>
-    <string name="dashboard_takvim_label" translatable="false">Takvim</string>
-    <string name="dashboard_yarisma_label" translatable="false">Yarışma</string>
-    <string name="hadislogo" translatable="false">hadisLogo</string>
-    <string name="weatherRefresh" translatable="false">hava durum yenile buton</string>
+    <string name="dashboard_ibadet_label">İbadet</string>
+    <string name="dashboard_takvim_label">Takvim</string>
+    <string name="dashboard_yarisma_label">Yarışma</string>
+    <string name="weatherRefresh">Hava durumunu yenile</string>
     <string name="hadis_header" translatable="false">Hadis-i Şerif</string>
     <string name="hadis_format" translatable="false">%1$s\n%2$s</string>
     <string name="yarisma_kuran" translatable="false">Kur’an Yolculuğu</string>
@@ -642,12 +597,12 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="share_button_description">Paylaş butonu</string>
     <string name="takvim_local_uyari">Hesaplama otomatik olarak yapılacaktır devam edilsin mi? Uyarı, sistem hesaplamaları da diyanete göre +-1 gün farklılıklar olabilir.</string>
     <string name="yilLabel">Yıl</string>
-    <string name="namazVakitHesaplamaHata">Namaz vakitleri hesaplarken hata oluştu. Konum ve internet ayarlarınızı kontrol edin. Hata devam ederse iletişime geçebilirsiniz.</string>
 
     <string-array name="ezan_sound_options">
         <item>Ezan</item>
         <item>Kısa ezan</item>
-        <item>Bildirim</item>
+        <item>Muhabbet</item>
+        <item>Kısa Bildirim</item>
         <item>Kapalı</item>
     </string-array>
 
@@ -880,7 +835,7 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
         <item>Necati#Kurtuluş, selamet</item>
         <item>Necib#Soylu, değerli, seçkin</item>
         <item>Mahmud#Övülmüş, beğenilmiş (Muhammed isminin kökeni)</item>
-        <item>İskender–Güçlü, kuvvetli (Zülkarneyn\'in ismi olarak da bilinir,Kehf 83–98)</item>
+        <item>İskender#Güçlü, kuvvetli (Zülkarneyn\'in ismi olarak da bilinir, Kehf 83–98)</item>
         <item>Derviş#Allah\'a yönelmiş, dünyevi arzulardan uzak duran</item>
         <item>Mustafa#Seçilmiş, güzide (Peygamber Efendimizin sıfatı)</item>
         <item>Muttalip#İsteyen, arayan (Peygamber Efendimizin dedesinin ismi)</item>
@@ -1114,4 +1069,227 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
         <item>Aybüke#ay ışığı,ay gibi parlak,ay yüzlü,ay benizli,akıllı zeki.</item>
         <item>Aybike#ay ışığı,ay gibi parlak,ay yüzlü,ay benizli,akıllı zeki.</item>
     </string-array>
+    <!-- Diyanet namaz vakti şehri seçimi -->
+    <string name="city_selection_title">Namaz Vakti Şehri</string>
+    <string name="city_selection_step_country">Ülkenizi seçin</string>
+    <string name="city_selection_step_label_country">Ülke</string>
+    <string name="city_selection_step_label_state">İl / Eyalet</string>
+    <string name="city_selection_step_label_city">İlçe / Şehir</string>
+    <string name="city_selection_step_a11y">Adım %1$d / 3: %2$s</string>
+    <string name="city_selection_step_state">İl / eyalet seçin</string>
+    <string name="city_selection_step_city">İlçe / şehir seçin</string>
+    <string name="city_selection_search_hint">Ara</string>
+    <string name="city_selection_empty_search">Sonuç bulunamadı</string>
+    <string name="city_selection_retry">Tekrar dene</string>
+    <string name="city_selection_no_internet">Şehir listesini ve namaz vakitlerini indirmek için internet bağlantısı gerekiyor. Bağlantınızı açıp tekrar deneyin. İndirme bir kez yapılır; sonrasında vakitler internetsiz çalışır.</string>
+    <string name="city_selection_no_data_for_city">%1$s için Diyanet namaz vakti yayımlamıyor. Aynı il / eyaletteki başka bir şehri seçebilirsiniz.</string>
+    <string name="city_selection_unavailable_badge">Diyanet vakit yayımlamıyor</string>
+    <string name="city_selection_load_error">Liste yüklenemedi. Lütfen tekrar deneyin.</string>
+    <string name="city_selection_download_error">Namaz vakitleri şu an indirilemedi. Mevcut verileriniz korunuyor; lütfen daha sonra tekrar deneyin.</string>
+    <string name="city_selection_downloading">%1$s için namaz vakitleri indiriliyor…</string>
+    <string name="city_selection_success">%1$s için 1 yıllık namaz vakitleri indirildi.</string>
+    <string name="prayer_city_current">Diyanet vakit şehri: %1$s</string>
+    <string name="prayer_city_not_selected">Diyanet vakit şehri henüz seçilmedi.</string>
+    <string name="city_selection_use_location">Mevcut konumumu bul</string>
+    <string name="city_selection_locating">Konumunuz bulunuyor…</string>
+    <string name="city_selection_location_denied">Konum izni verilmedi. Şehrinizi listeden seçebilirsiniz.</string>
+    <string name="city_selection_location_unavailable">Konumunuz şu an belirlenemedi. Açık bir alanda "Mevcut konumumu bul" ile tekrar deneyebilir ya da şehrinizi listeden seçebilirsiniz.</string>
+    <string name="city_selection_location_no_match">Konumunuza uygun şehir bulunamadı. Lütfen listeden seçin.</string>
+    <string name="city_selection_location_pick_state">Konumunuza göre ülke: %1$s. Lütfen il / eyaletinizi seçin.</string>
+    <string name="city_selection_location_pick_city">Konumunuza göre il / eyalet: %1$s. İlçenizi seçin; ilçeniz listede yoksa il merkezini (%1$s) seçin.</string>
+    <string name="city_selection_location_confirm_title">Mevcut konumunuz</string>
+    <string name="city_selection_location_rejected">Şehrinizi adım adım listeden seçebilirsiniz.</string>
+    <string name="city_selection_location_confirm_yes">Konumu onayla</string>
+    <string name="city_selection_location_confirm_no">Listeden seçeceğim</string>
+    <string name="location_off_title">Konum kapalı</string>
+    <string name="city_selection_location_off_message">Şehrinizi otomatik bulabilmemiz için cihazınızın konumunu açın. Açtıktan sonra geri dönün; arama kendiliğinden başlar.</string>
+    <string name="location_open_settings">Konumu aç</string>
+    <string name="location_off_message">Bu özellik için cihazınızın konumunu açın. Açtıktan sonra geri dönün; işlem kendiliğinden devam eder.</string>
+    <string name="location_off_decline">Vazgeç</string>
+    <string name="city_selection_location_off_list">Konum kapalı. Şehrinizi listeden seçebilirsiniz.</string>
+    <string name="location_no_fix">Konumunuz şu an belirlenemedi. Açık bir alanda tekrar deneyin.</string>
+    <string name="location_line_country">Ülke: %1$s</string>
+    <string name="location_line_province">Şehir: %1$s</string>
+    <string name="location_line_district">İlçe: %1$s</string>
+    <string name="location_line_state">Eyalet: %1$s</string>
+    <string name="location_line_city">Şehir: %1$s</string>
+    <string name="location_line_prayer_center">İlçeniz Diyanet listesinde ayrı yer almıyor; %1$s (il merkezi) namaz vakitleri kullanılacak.</string>    <!-- Namaz vakitleri gösterimi (Room) -->
+    <string name="prayer_status_no_city">Namaz vakitleri için şehrinizi seçin</string>
+    <string name="prayer_status_outdated_offline">Vakitler güncel değil, internete bağlanın</string>
+    <string name="prayer_status_updating">Vakitler güncelleniyor…</string>
+    <string name="prayer_choose_city">Şehir seç</string>
+    <string name="kerahat_in_progress">KERAHAT VAKTİ İÇİNDESİNİZ</string>
+    <string name="prayer_remaining_with_kerahat">%1$s / %2$s</string>
+    <string name="widget_next_prayer_label">~%1$s Vaktine~</string>
+    <string name="prayer_notification_next">sonra %1$s vakti</string>
+    <string name="prayer_notification_hijri">Hicri: %1$s</string>
+    <string name="prayer_notification_time">%1$s: %2$s</string>
+    <string name="prayer_monthly_needs_city">Takvim için önce namaz vakti şehrinizi seçin.</string>
+    <string-array name="hijri_months">
+        <item>Muharrem</item>
+        <item>Safer</item>
+        <item>Rebiülevvel</item>
+        <item>Rebiülahir</item>
+        <item>Cemaziyelevvel</item>
+        <item>Cemaziyelahir</item>
+        <item>Recep</item>
+        <item>Şaban</item>
+        <item>Ramazan</item>
+        <item>Şevval</item>
+        <item>Zilkade</item>
+        <item>Zilhicce</item>
+    </string-array>
+    <string name="widget_description">Namaz vakitleri, kalan süre ve hava durumu</string>
+    <!-- Önceki sürümden şehir taşıma -->
+    <string name="legacy_migration_title">Namaz vakti şehriniz</string>
+    <string name="legacy_migration_message">Önceki sürümde konumunuz %1$s olarak kayıtlı. Namaz vakitleri artık Diyanet\'ten ilçe bazında geliyor.\n\n%2$s (il merkezi) vakitleri indirilsin mi? İlçenizi daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
+    <string name="legacy_migration_yes">Evet, indir</string>
+    <string name="legacy_migration_other">Başka şehir seç</string>
+    <string name="legacy_migration_failed">Vakitler indirilemedi. Şehrinizi listeden seçebilirsiniz.</string>
+    <string name="network_error_title">Bağlantı Hatası</string>
+    <string name="no_internet_title">İnternet Yok</string>
+    <string name="no_internet_continue_message">İnternet bağlantınız yok. Devam etmek istiyor musunuz?</string>
+    <string name="prayer_countdown_channel_name">Vakit geri sayımı</string>
+    <string name="prayer_countdown_channel_description">Sıradaki namaz vaktine kalan süreyi sessizce gösteren kalıcı bildirim</string>
+    <string name="prayer_notification_loading">Vakitler yükleniyor…</string>
+    <string name="prayer_alarm_channel_name">Namaz Vakitleri</string>
+    <string name="prayer_alarm_channel_description">Namaz vakti bildirimleri</string>
+    <!-- Pil optimizasyonu (Ayarlar) -->
+    <string name="battery_optimization_restricted">Pil optimizasyonu açık: vakit bildirimleri bazı cihazlarda gecikebilir veya gelmeyebilir.</string>
+    <string name="battery_optimization_unrestricted">Pil optimizasyonu kapalı: vakit bildirimleri zamanında gelir.</string>
+    <string name="battery_optimization_button">Bildirimlerin zamanında gelmesini sağla</string>
+    <string name="battery_optimization_dialog_title">Pil optimizasyonu</string>
+    <string name="battery_optimization_dialog_message">Açılan listede İslam Yolu\'nu bulun ve \"Optimize etme\" (veya \"Kısıtlama yok\") seçin.\n\nHonor/Huawei: Ayarlar › Pil › Uygulama başlatma › İslam Yolu › \"Otomatik yönet\"i kapatıp tüm seçenekleri açın.\n\nXiaomi: Uygulama ayarları › Pil tasarrufu › \"Kısıtlama yok\".\n\nSamsung: Pil › Arka plan kullanım sınırları › \"Hiç uyku moduna geçmeyen uygulamalar\" listesine ekleyin.</string>
+    <string name="battery_optimization_open">Ayarları aç</string>
+    <!-- Yeni Ayarlar ekranları (Görev 1) -->
+    <string name="settings_navigate_up">Geri</string>
+    <string name="settings_coming_soon">Yakında</string>
+    <string name="settings_account_title">Hesap ve Senkronizasyon</string>
+    <string name="settings_notifications_title">Bildirimler</string>
+    <string name="settings_sound_title">Ses ve Titreşim</string>
+    <string name="settings_reminders_title">Hatırlatmalar ve Kerahat</string>
+    <string name="settings_location_title">Konum ve Vakit Hesabı</string>
+    <string name="settings_app_title">Uygulama Ayarları</string>
+    <string name="settings_data_title">Veri ve Depolama</string>
+    <string name="settings_about_title">Hakkında</string>
+    <string name="settings_about_subtitle">İletişim, gizlilik ve sürüm</string>
+    <string name="settings_notifications_summary">%1$d/%2$d namaz bildirimi aktif</string>
+    <string name="settings_notifications_off">Namaz bildirimleri kapalı</string>
+    <string name="settings_sound_summary_on">Ezan, bildirim ve titreşim ayarları</string>
+    <string name="settings_sound_summary_off">Uygulama sesleri kapalı</string>
+    <string name="settings_footer">%1$s · v%2$s</string>
+    <string name="settings_section_prayer_notifications">Namaz Bildirimleri</string>
+    <string name="settings_section_general">Genel</string>
+    <string name="settings_notify_all">Tüm bildirimler</string>
+    <string name="settings_notify_all_subtitle">Altı vaktin bildirimini birlikte açar veya kapatır</string>
+    <string name="settings_always_show_subtitle">Sıradaki vakte kalan süreyi bildirim panelinde gösterir</string>
+    <string name="settings_notification_permission_denied">Bildirim izni verilmedi. İzni sistem ayarlarından açabilirsiniz.</string>
+    <string name="settings_app_sounds_subtitle">Ezan ve uygulama içi sesler</string>
+    <string name="settings_vibrate_subtitle">Vakit girince titreşime alır, %1$d dk sonra eski haline döndürür</string>
+    <string name="settings_section_ezan">Ezan</string>
+    <string name="settings_ezan_sound_label">Ezan bildirim sesi</string>
+    <string name="settings_section_before_prayer">Vakit Öncesi Uyarı</string>
+    <string name="settings_reminder_title">Hatırlatma süresi</string>
+    <string name="settings_section_kerahat">Kerahat</string>
+    <string name="settings_kerahat_subtitle">Kerahat vakitlerini ana ekranda gösterir</string>
+    <string name="settings_section_prayer_city">Namaz Vakitleri (Diyanet)</string>
+    <string name="settings_section_weather_city">Hava Durumu</string>
+    <string name="settings_weather_city_subtitle">Hava durumu için kullanılan şehir</string>
+    <string name="settings_update_from_location">Konumdan güncelle</string>
+    <string name="settings_contact_subtitle">Görüş, öneri ve hata bildirimi</string>
+    <string name="settings_version_title">Sürüm</string>
+    <!-- Görev 2a/2b: test bildirimi, ses önizleme, vakit başına süre -->
+    <string name="settings_preview_play">Sesi dinle</string>
+    <string name="settings_preview_stop">Durdur</string>
+    <string name="settings_preview_time">%1$s / %2$s</string>
+    <string name="settings_test_notification">Bildirimi test et</string>
+    <string name="settings_test_notification_message">%1$s (deneme bildirimi)</string>
+    <string name="settings_test_notification_sent">Deneme bildirimi gönderildi. Bildirim panelini kontrol edin.</string>
+    <string name="settings_test_notification_channel_off">Namaz vakti bildirim kanalı kapalı. Açmadan vakit bildirimleri gelmez.</string>
+    <string name="settings_test_notification_app_off">Uygulamanın bildirimleri kapalı. Açmadan vakit bildirimleri gelmez.</string>
+    <string name="settings_prayer_enabled">Bu vaktin bildirimleri</string>
+    <string name="settings_prayer_enabled_subtitle">Vakit öncesi uyarı ve ezan sesi</string>
+    <string name="settings_reminder_on_subtitle">Kapalıysa yalnızca ezan sesi çalar</string>
+    <string name="settings_minutes_before">%1$d dakika önce</string>
+    <string name="settings_prayer_reminder_summary">%1$d dk önce uyarı</string>
+    <string name="settings_prayer_reminder_off">Vakit öncesi uyarı kapalı</string>
+    <!-- Görev 2c/2d: kerahat bildirimi, namazda titreşim -->
+    <string name="settings_silence_duration">Eski profile dönüş</string>
+    <string name="settings_silence_helper">Telefon zaten sessiz, titreşimde veya Rahatsız Etmeyin modundaysa dokunulmaz</string>
+    <string name="settings_minutes_after">%1$d dakika sonra</string>
+    <string name="settings_kerahat_notify">Kerahat bildirimi</string>
+    <string name="settings_kerahat_notify_subtitle">Öğle ve akşamdan 45 dk önce, kerahat başlarken bildirir</string>
+    <string name="kerahat_channel_name">Kerahat vakitleri</string>
+    <string name="kerahat_channel_description">Kerahat vaktinin başladığını bildirir</string>
+    <string name="kerahat_notification_title">Kerahat vakti girdi</string>
+    <string name="kerahat_notification_message">%1$s vaktine %2$d dakika kaldı; kerahat vakti başladı.</string>
+    <string name="settings_reminder_times">Vakit öncesi uyarı süreleri</string>
+    <string name="settings_reminder_times_subtitle">Her vaktin süresi Bildirimler\'de, vaktin kendi ayarından seçilir</string>
+    <string name="settings_reminders_summary_kerahat_notify">Kerahat bildirimi açık</string>
+    <string name="settings_reminders_summary_kerahat_shown">Kerahat ana ekranda gösterilir</string>
+    <string name="settings_reminders_summary_kerahat_off">Kerahat gösterimi kapalı</string>
+    <string name="settings_sabah_reminder_info">Sabah namazı güneş doğunca biter. Bildirim güneş doğmadan önce gönderilir.</string>
+    <string name="settings_sabah_reminder_summary">Güneş doğmadan %1$d dk önce uyarı</string>
+    <!-- Ezan çalma servisi -->
+    <string name="ezan_playback_channel_name">Ezan sesi</string>
+    <string name="ezan_playback_channel_description">Ezan okunurken gösterilir; buradan susturulabilir</string>
+    <string name="ezan_playing_title">Ezan okunuyor</string>
+    <string name="ezan_playing_text">Susturmak için ses kısma tuşuna basın veya Durdur\'a dokunun.</string>
+    <string name="ezan_stop">Durdur</string>
+    <string name="settings_ezan_helper">Medya ses seviyesini kullanır. Çalarken ses kısma tuşu ezanı ve duayı susturur.</string>
+    <!-- Görev 3a: tema -->
+    <string name="theme_system">Sistem varsayılanı</string>
+    <string name="theme_light">Açık tema</string>
+    <string name="theme_dark">Koyu tema</string>
+    <string name="settings_section_appearance">Görünüm</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="settings_theme_subtitle">Sistem varsayılanı seçiliyse telefonun açık/koyu ayarına uyar</string>
+    <string name="settings_app_summary">Tema: %1$s</string>
+    <!-- Görev 3b: ana ekran başlığı -->
+    <string name="home_notifications">Bildirim ayarları</string>
+    <string name="home_countdown_cd">Sıradaki vakte kalan süre. Aylık vakit takvimini açar</string>
+    <string name="home_change_city_cd">Vakit şehrini değiştir</string>
+<!-- Ana ekran: hava durumu kartı -->
+    <string name="weather_temp_placeholder" translatable="false">—°</string>
+    <string name="weather_unavailable">%1$s için hava durumu alınamadı.</string>
+    <string name="weather_attribution">Hava verisi: Open-Meteo.com</string>
+    <!-- Hava durumu açıklamaları (WMO hava kodu → WeatherData.getWeatherDescriptionRes) -->
+    <string name="weather_desc_unknown">Bilinmiyor</string>
+    <string name="weather_desc_clear">Açık hava</string>
+    <string name="weather_desc_mostly_clear">Az bulutlu</string>
+    <string name="weather_desc_partly_cloudy">Parçalı bulutlu</string>
+    <string name="weather_desc_cloudy">Hava bulutlu</string>
+    <string name="weather_desc_sandstorm">Kum fırtınası</string>
+    <string name="weather_desc_fog">Sisli</string>
+    <string name="weather_desc_dense_fog">Yoğun sis</string>
+    <string name="weather_desc_drizzle">Yağmur çiseleme</string>
+    <string name="weather_desc_rain">Yağmurlu</string>
+    <string name="weather_desc_heavy_rain">Şiddetli yağmur</string>
+    <string name="weather_desc_snow">Kar yağışlı</string>
+    <string name="weather_desc_sleet">Karla karışık yağış</string>
+    <string name="weather_desc_snow_grains">Kar kristalleri</string>
+    <string name="weather_desc_storm">Fırtına</string>
+    <string name="weather_desc_thunderstorm">Şiddetli fırtına</string>
+    <string name="weather_temp_format" translatable="false">%1$.1f°</string>
+    <string name="weather_temp_whole_format" translatable="false">%1$d°</string>
+    <!-- Ana Sayfa geri sayım kutuları -->
+    <string name="countdown_box_empty" translatable="false">--</string>
+    <string name="countdown_separator" translatable="false">:</string>
+    <string name="countdown_unit_hours">SAAT</string>
+    <string name="countdown_unit_minutes">DAKİKA</string>
+    <string name="countdown_unit_seconds">SANİYE</string>
+    <!-- Hava kartı: ek değerler -->
+    <string name="weather_feels_like">Hissedilen</string>
+    <string name="weather_humidity">Nem</string>
+    <string name="weather_wind">Rüzgar</string>
+    <string name="weather_humidity_format">%%%1$d</string>
+    <string name="weather_wind_format">%1$.0f km/sa</string>
+    <string name="home_name_boy_title">Erkek ismi</string>
+    <string name="home_name_girl_title">Kız ismi</string>
+    <string name="home_name_boy_refresh_cd">Başka erkek ismi göster</string>
+    <string name="home_name_girl_refresh_cd">Başka kız ismi göster</string>
+    <string name="home_hadith_refresh_cd">Başka hadis göster</string>
+    <string name="home_date_hijri_label">Hicri takvim</string>
+    <string name="home_hadith_share_cd">Hadisi paylaş</string>
+    <string name="home_takvim_needs_location">Takvim için konum ayarı yapmalısınız.</string>
 </resources>

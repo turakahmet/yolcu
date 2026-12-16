@@ -6,8 +6,12 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Yalnızca yaklaşık (şehir düzeyi) konum: namaz vakti şehri, hava durumu ve kıble için yeterli.
+         Hassas konum bilerek istenmez; bir kütüphane eklerse de birleşik manifestten çıkarılır. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        tools:node="remove" />
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
@@ -17,9 +21,10 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
-    <!-- Android 14 (API 34) için gerekli izinler -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- Android 14+: kalıcı vakit bildirimi servisi (başka türe uymadığı için specialUse) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Android 14+: ezan sesini çalan ön plan servisi -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
     <uses-feature
         android:name="android.hardware.sensor.accelerometer"
@@ -34,6 +39,7 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
     <application
+        android:name=".IslamYoluApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -60,14 +66,20 @@
         <receiver
             android:name=".VakitApi.AlarmReceiver"
             android:exported="false" />
-        <receiver android:name=".VakitApi.NotificationCancelReceiver" />
         <receiver android:name=".VakitApi.DailyPrayerWorkerReceiver" />
+        <!-- Namazda titreşimden sonra eski zil moduna dönüş -->
+        <receiver
+            android:name=".VakitApi.PrayerSilencer$RestoreReceiver"
+            android:exported="false" />
 
         <activity
             android:name=".main.MainActivity"
             android:windowSoftInputMode="adjustPan"
             android:theme="@style/Theme.Yolcu.NoActionBar" />
         <activity android:name=".main.NetworkCheckActivity" />
+        <activity
+            android:name=".prayertimes.ui.CitySelectionActivity"
+            android:label="@string/city_selection_title" />
         <activity android:name=".game.InfoGameActivity" />
         <activity android:name=".game.WordGameActivity" />
         <activity android:name=".game.MatchesGameActivity" />
@@ -82,7 +94,8 @@
         <activity android:name=".feedback.BilgilendirmeActivity" />
         <activity
             android:name=".main.SettingsActivity"
-            android:label="@string/action_settings" />
+            android:label="@string/action_settings"
+            android:theme="@style/Theme.Yolcu.Settings" />
         <activity
             android:name=".monthlyCalender.MonthlyPrayerActivity"
             android:label="@string/aylikNamazTakvim" />
@@ -94,11 +107,17 @@
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
+        <!-- Kalıcı vakit geri sayımı. Konum kullanmaz ve veri eşitlemez: eski "location|dataSync" türü
+             Android 14+'da konum izni yokken başlatmayı engelliyor, Android 15'te 6 saatte durduruluyordu. -->
         <service
             android:name=".Service.PrayerNotificationService"
             android:enabled="true"
             android:exported="false"
-            android:foregroundServiceType="location|dataSync" />
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Persistent notification that shows a live countdown to the next Islamic prayer time, enabled by the user in settings." />
+        </service>
 
         <receiver
             android:name=".VakitApi.BootReceiver"
@@ -106,6 +125,11 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <!-- Uygulama güncellemesinden sonra alarmları yeniden kurmak için -->
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <!-- Saat/saat dilimi değişince geçmiş sayılıp atlanan vakitler yeniden kurulur -->
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
         <receiver
@@ -114,6 +138,9 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.appwidget.action.APPWIDGET_OPTIONS_CHANGED" />
+                <!-- Saat/saat dilimi değişince geri sayım yeniden hesaplanır (arka plan kısıtından muaf) -->
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="com.myapp.yolcu.UPDATE_WIDGET" />
                 <action android:name="com.myapp.yolcu.UPDATE_WEATHER" />
                 <action android:name="com.myapp.yolcu.REFRESH_WEATHER" />
@@ -125,23 +152,21 @@
         <receiver
             android:name=".receiver.PrayerSoundReceiver"
             android:enabled="true"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
-
-        <service
-            android:name=".Service.PrayerSoundControlService"
-            android:enabled="true"
             android:exported="false" />
+
+        <!-- Vakit ezanı/duası: ses bitene kadar ön planda; ses kısma tuşu veya "Durdur" ile susar -->
+        <service
+            android:name=".sound.PrayerAudioService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <activity
             android:name=".widget.WidgetSettingsActivity"
             android:exported="true"
             android:theme="@style/Theme.AppCompat.Light.Dialog">
+            <!-- Widget yapılandırma ekranı (başlatıcılar bu action ile açar) -->
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
         <provider

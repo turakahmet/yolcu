@@ -122,6 +122,7 @@
                     tools:ignore="UseAppTint" />
             </LinearLayout>
 
+            <!-- Kalan süre saniyesiz SS:DD; widget her dakika başında yeniden çizilir -->
             <TextView
                 android:id="@+id/widget_next_prayer_time"
                 android:layout_width="match_parent"
@@ -129,7 +130,6 @@
                 android:fontFamily="cursive"
                 android:gravity="center"
                 android:maxLines="1"
-                android:text="@string/default_time_clock"
                 android:layout_marginEnd="5dp"
                 android:textColor="@color/widget_text_color"
                 android:textSize="48sp"
