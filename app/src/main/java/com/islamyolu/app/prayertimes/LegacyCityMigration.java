@@ -14,6 +14,7 @@ import com.islamyolu.app.prayertimes.location.PlaceMatcher;
 import com.islamyolu.app.prayertimes.remote.PlacesResponse;
 import com.islamyolu.app.prayertimes.sync.PrayerTimesSyncScheduler;
 import com.islamyolu.app.prayertimes.sync.PrayerTimesUpdateNotifier;
+import com.islamyolu.app.weather.WeatherUpdateScheduler;
 
 /**
  * Önceki sürümden gelen kullanıcının kayıtlı ilini ("city_name", ör. "Isparta") yeni şehir yapısına
@@ -94,6 +95,8 @@ public final class LegacyCityMigration {
             prefs.setLegacyMigrationState(STATE_MIGRATED);
             PrayerTimesUpdateNotifier.onPrayerTimesUpdated(context);
             PrayerTimesSyncScheduler.onCityChanged(context);
+            // Hava durumu yeni şehre geçer
+            WeatherUpdateScheduler.onCityChanged(context);
         }
         return result;
     }

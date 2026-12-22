@@ -19,7 +19,6 @@ import androidx.core.content.ContextCompat;
 
 import com.islamyolu.app.R;
 import com.islamyolu.app.preferences.AppPreferences;
-import com.islamyolu.app.VakitApi.City;
 import com.islamyolu.app.prayertimes.CurrentPrayerTimes;
 import com.islamyolu.app.prayertimes.PrayerClock;
 import com.islamyolu.app.prayertimes.PrayerCountdown;
@@ -30,7 +29,9 @@ import com.islamyolu.app.prayertimes.db.PrayerDayEntity;
 import com.islamyolu.app.main.MainActivity;
 import com.islamyolu.app.weather.WeatherData;
 import com.islamyolu.app.weather.WeatherIcon;
+import com.islamyolu.app.weather.WeatherLocation;
 import com.islamyolu.app.weather.WeatherService;
+import com.islamyolu.app.weather.WeatherUpdateScheduler;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -117,8 +118,8 @@ public class PrayerTimesWidget extends AppWidgetProvider {
 
     /**
      * Vakitleri bir kez Room'dan okur, tüm widget'ları çizer ve bir sonraki güncellemeyi planlar.
-     * Hava durumu her çizimde kayıtlı veriden yazılır; {@code weatherMaxAgeMs}'den eskiyse ve
-     * internet varsa ayrıca yenilenir.
+     * Hava durumu her çizimde kayıtlı veriden yazılır; son güncellemeden 1 saat geçtiyse ortak arka
+     * plan işi yeniler. Yalnızca yenile düğmesinde ({@code MAX_AGE_FORCE}) doğrudan istek atılır.
      */
     private void updateWidgets(Context context, int[] appWidgetIds, long weatherMaxAgeMs) {
         if (appWidgetIds == null || appWidgetIds.length == 0) {
@@ -130,16 +131,22 @@ public class PrayerTimesWidget extends AppWidgetProvider {
             try {
                 Instant now = Instant.now();
                 CurrentPrayerTimes current = CurrentPrayerTimes.load(app, now);
-                City weatherLocation = weatherLocation(app);
+                // Arka plan thread'i: seçili şehrin koordinatı gerekirse bir kez çözümlenir
+                WeatherLocation weatherLocation = new WeatherService(app).resolveLocation();
                 AppWidgetManager manager = AppWidgetManager.getInstance(app);
                 for (int appWidgetId : appWidgetIds) {
                     boolean full = isFullSize(manager.getAppWidgetOptions(appWidgetId));
                     RemoteViews views = buildViews(app, appWidgetId, current, now, full);
                     manager.updateAppWidget(appWidgetId, views);
                     if (full && weatherLocation != null) {
-                        updateWeatherInfo(app, weatherLocation.getLatitude(), weatherLocation.getLongitude(),
-                                weatherMaxAgeMs, manager, appWidgetId);
+                        updateWeatherInfo(app, weatherLocation,
+                                weatherMaxAgeMs == WeatherService.MAX_AGE_FORCE, manager, appWidgetId);
                     }
+                }
+                // Widget kendisi istek atmaz: 1 saat dolduysa ortak arka plan işi yeniler, gelen veri
+                // widget'ları yeniden çizdirir (Open-Meteo ücretsiz; dakikalık çizimde istek olmasın)
+                if (weatherLocation != null && weatherMaxAgeMs != WeatherService.MAX_AGE_FORCE) {
+                    WeatherUpdateScheduler.refreshIfStale(app, weatherLocation);
                 }
                 scheduleUpdateAt(app, nextRedrawAt(current, now));
             } catch (RuntimeException e) {
@@ -148,13 +155,6 @@ public class PrayerTimesWidget extends AppWidgetProvider {
                 pendingResult.finish();
             }
         });
-    }
-
-    /** Hava durumu eski il bilgisinden (city_name; Ayarlar > Güncelle) */
-    @Nullable
-    private static City weatherLocation(Context context) {
-        String weatherCity = AppPreferences.from(context).location().getLegacyCityName();
-        return weatherCity != null ? City.fromCityName(weatherCity) : null;
     }
 
     /** Başlatıcının bildirdiği boyuttan (dikey konum: en az genişlik, en çok yükseklik) düzen seçimi */
@@ -449,12 +449,11 @@ public class PrayerTimesWidget extends AppWidgetProvider {
      * geri sayım dahil) cevap gelince yeniden uygulanıyordu; cevap vakit geçtikten sonra gelirse
      * widget geçmiş vakte sayıp eksiye düşüyor ve bir sonraki çizime kadar öyle kalıyordu.
      */
-    private void updateWeatherInfo(Context context, double latitude, double longitude, long maxAgeMs,
+    private void updateWeatherInfo(Context context, WeatherLocation location, boolean force,
                                    AppWidgetManager appWidgetManager, int appWidgetId) {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.prayer_times_widget);
-        // İnternet yoksa son kayıtlı veri gösterilir; hiç veri yoksa onError -> yenile düğmesi
         WeatherService weatherService = new WeatherService(context);
-        weatherService.load(latitude, longitude, maxAgeMs, new WeatherService.WeatherCallback() {
+        WeatherService.WeatherCallback callback = new WeatherService.WeatherCallback() {
             @Override
             public void onSuccess(WeatherData weatherData) {
                 if (weatherData != null && weatherData.getCurrentWeather() != null) {
@@ -497,7 +496,19 @@ public class PrayerTimesWidget extends AppWidgetProvider {
                 showRefreshButton(views, context, appWidgetId);
                 appWidgetManager.partiallyUpdateAppWidget(appWidgetId, views);
             }
-        });
+        };
+        if (force) {
+            // Kullanıcı widget'taki yenile düğmesine bastı: hemen sunucudan istenir
+            weatherService.load(location.getLatitude(), location.getLongitude(), WeatherService.MAX_AGE_FORCE, callback);
+            return;
+        }
+        // Normal çizim: yalnızca kayıtlı veri; hiç veri yoksa yenile düğmesi (veri gelince yeniden çizilir)
+        WeatherData cached = weatherService.getCached(location);
+        if (cached != null) {
+            callback.onSuccess(cached);
+        } else {
+            callback.onError("Kayıtlı hava verisi yok");
+        }
     }
 
     // Refresh butonunu göstermek için yardımcı metod

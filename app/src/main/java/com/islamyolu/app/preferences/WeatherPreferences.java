@@ -5,12 +5,17 @@ import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.islamyolu.app.weather.WeatherLocation;
+
 /** Hava durumu önbelleği ("WeatherPrefs"). */
 public final class WeatherPreferences {
 
     private static final String KEY_LAST_UPDATE = "last_update";
     private static final String KEY_DATA = "weather_data";
     private static final String KEY_LOCATION = "weather_location";
+    private static final String KEY_PLACE_LAT = "weather_place_lat";
+    private static final String KEY_PLACE_LON = "weather_place_lon";
+    private static final String KEY_PLACE_CITY_ID = "weather_place_city_id";
 
     private final SharedPreferences prefs;
 
@@ -55,5 +60,44 @@ public final class WeatherPreferences {
                 .putLong(KEY_LAST_UPDATE, epochMillis)
                 .putString(KEY_LOCATION, locationKey)
                 .apply();
+    }
+
+    // --- Hava durumunun istendiği nokta (koordinat; seçili namaz vakti şehrine bağlı) ---
+
+    /** Kayıtlı hava konumu; yoksa null. */
+    @Nullable
+    public WeatherLocation getPlace() {
+        if (!prefs.contains(KEY_PLACE_LAT) || !prefs.contains(KEY_PLACE_LON)) {
+            return null;
+        }
+        double lat = Double.longBitsToDouble(prefs.getLong(KEY_PLACE_LAT, 0));
+        double lon = Double.longBitsToDouble(prefs.getLong(KEY_PLACE_LON, 0));
+        if (!WeatherLocation.isValid(lat, lon)) {
+            return null;
+        }
+        return new WeatherLocation(lat, lon, prefs.getInt(KEY_PLACE_CITY_ID, WeatherLocation.NO_CITY));
+    }
+
+    /** Yeni konum kaydedilir; eski konumun verisi sonraki istekte sunucudan yenilenir. */
+    public void savePlace(@NonNull WeatherLocation place) {
+        prefs.edit()
+                .putLong(KEY_PLACE_LAT, Double.doubleToRawLongBits(place.getLatitude()))
+                .putLong(KEY_PLACE_LON, Double.doubleToRawLongBits(place.getLongitude()))
+                .putInt(KEY_PLACE_CITY_ID, place.getCityId())
+                .apply();
+    }
+
+    /** Ekranlar yeni veri yazıldığında kendini yenilesin diye (ör. saatlik arka plan güncellemesi). */
+    public void registerListener(@NonNull SharedPreferences.OnSharedPreferenceChangeListener listener) {
+        prefs.registerOnSharedPreferenceChangeListener(listener);
+    }
+
+    public void unregisterListener(@NonNull SharedPreferences.OnSharedPreferenceChangeListener listener) {
+        prefs.unregisterOnSharedPreferenceChangeListener(listener);
+    }
+
+    /** Değişen anahtar hava verisinin kendisi mi */
+    public static boolean isDataKey(@Nullable String key) {
+        return KEY_DATA.equals(key);
     }
 }

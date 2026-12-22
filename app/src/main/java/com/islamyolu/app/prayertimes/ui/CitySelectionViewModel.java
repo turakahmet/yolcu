@@ -31,6 +31,8 @@ import com.islamyolu.app.prayertimes.remote.CountriesResponse;
 import com.islamyolu.app.prayertimes.remote.PlacesResponse;
 import com.islamyolu.app.prayertimes.sync.PrayerTimesSyncScheduler;
 import com.islamyolu.app.prayertimes.sync.PrayerTimesUpdateNotifier;
+import com.islamyolu.app.weather.WeatherLocationResolver;
+import com.islamyolu.app.weather.WeatherUpdateScheduler;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -101,6 +103,10 @@ public class CitySelectionViewModel extends AndroidViewModel {
     // Aşağıdakiler yalnızca ana thread'de okunur/yazılır
     @Nullable private Message messageAfterLoad;
     @Nullable private PlacesResponse places;
+    /** Son "Mevcut konumumu bul" koordinatı {enlem, boylam}; öneri onaylanınca hava konumu olur */
+    @Nullable private double[] lastDeviceCoords;
+    /** Onaylanan konum önerisinin koordinatı; bir sonraki selectCity'de kullanılıp silinir */
+    @Nullable private double[] pendingWeatherCoords;
     @Nullable private CountriesResponse.Country country;
     @Nullable private PlacesResponse.State state;
     /** Konum akışı arka plan thread'inden de okur */
@@ -278,6 +284,7 @@ public class CitySelectionViewModel extends AndroidViewModel {
     }
 
     public void onLocationReceived(double latitude, double longitude) {
+        lastDeviceCoords = new double[]{latitude, longitude};
         if (!network.isConnected()) {
             loading.setValue(false);
             loadCountries(); // internet uyarısını ve tekrar dene seçeneğini gösterir
@@ -334,6 +341,7 @@ public class CitySelectionViewModel extends AndroidViewModel {
         if (suggestion.target != null && suggestion.match.state != null) {
             state = suggestion.match.state;
             showCities();
+            pendingWeatherCoords = lastDeviceCoords;
             selectCity(suggestion.target);
         } else {
             applyLocationMatch(suggestion.places, suggestion.match);
@@ -519,11 +527,18 @@ public class CitySelectionViewModel extends AndroidViewModel {
     }
 
     private void selectCity(@NonNull PlaceItem item) {
+        // Konum onayıyla gelindiyse cihaz koordinatı bu şehrin hava konumu olur; elle seçimde yok
+        double[] coords = pendingWeatherCoords;
+        pendingWeatherCoords = null;
+        selectCity(item, coords);
+    }
+
+    private void selectCity(@NonNull PlaceItem item, @Nullable double[] weatherCoords) {
         if (item.unavailable) {
             message.setValue(new Message(R.string.city_selection_no_data_for_city, item.name, false));
             return;
         }
-        Runnable retry = () -> selectCity(item);
+        Runnable retry = () -> selectCity(item, weatherCoords);
         if (!startRemoteWork(retry)) return;
         message.setValue(new Message(R.string.city_selection_downloading, item.name, false));
 
@@ -539,6 +554,11 @@ public class CitySelectionViewModel extends AndroidViewModel {
                 // Yeni şehrin vakitleriyle alarmlar/widget'lar yenilenir; arka plan senkronu yeni şehre geçer
                 PrayerTimesUpdateNotifier.onPrayerTimesUpdated(getApplication());
                 PrayerTimesSyncScheduler.onCityChanged(getApplication());
+                // Hava durumu yeni şehre geçer ve hemen indirilir (ilk kurulum dahil)
+                if (weatherCoords != null) {
+                    WeatherLocationResolver.saveForCity(getApplication(), item.id, weatherCoords[0], weatherCoords[1]);
+                }
+                WeatherUpdateScheduler.onCityChanged(getApplication());
             }
             runOnMain(() -> onCitySynced(item, result, retry));
         });

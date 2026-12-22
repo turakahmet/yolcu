@@ -5,6 +5,7 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.WorkerThread;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
@@ -13,7 +14,7 @@ import com.islamyolu.app.Service.WeatherApiService;
 import com.islamyolu.app.preferences.AppPreferences;
 import com.islamyolu.app.preferences.WeatherPreferences;
 
-import java.util.Locale;
+import java.io.IOException;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -37,10 +38,19 @@ public class WeatherService {
         weatherApi = retrofit.create(WeatherApiService.class);
     }
 
-    /** Uygulama açılışında: veri bundan eskiyse internet varken yenilenir */
-    public static final long MAX_AGE_APP_MS = 15 * 60 * 1000L;
-    /** Widget güncellemesinde: saatte bir yeterli (widget dakikada bir çizilir, API'yi yormasın) */
-    public static final long MAX_AGE_WIDGET_MS = 60 * 60 * 1000L;
+    /**
+     * Hava verisinin geçerlilik süresi. Open-Meteo ücretsiz bir servis: uygulama her açıldığında,
+     * ana sayfaya her dönüldüğünde veya widget her çizildiğinde istek atılmaz; son başarılı
+     * güncellemenin üzerinden bu süre geçmediyse kayıtlı veri gösterilir.
+     */
+    public static final long UPDATE_INTERVAL_MS = 60 * 60 * 1000L;
+    /** Widget'ın normal çizimi (dakikada bir): kayıtlı veri; 1 saat geçtiyse ortak iş yeniler */
+    public static final long MAX_AGE_WIDGET_MS = UPDATE_INTERVAL_MS;
+    /**
+     * Saatlik arka plan işi. İş tam 60. dakikada değil biraz önce/sonra çalışabilir; eşik 60 dk olsaydı
+     * 59. dakikadaki çalışma atlanır ve veri 2 saat eski kalırdı. Bu yüzden 5 dk tolerans.
+     */
+    public static final long MAX_AGE_BACKGROUND_MS = UPDATE_INTERVAL_MS - 5 * 60 * 1000L;
     /** Kullanıcı yenile dediğinde */
     public static final long MAX_AGE_FORCE = 0L;
 
@@ -108,7 +118,51 @@ public class WeatherService {
     /** Konum anahtarı: ~1 km hassasiyet yeterli (aynı şehirde küçük kaymalar yeni istek açmasın) */
     @NonNull
     private static String locationKey(double latitude, double longitude) {
-        return String.format(Locale.ROOT, "%.2f,%.2f", latitude, longitude);
+        return new WeatherLocation(latitude, longitude, WeatherLocation.NO_CITY).cacheKey();
+    }
+
+    /** Hava konumunu çözümler (seçili şehir → cihaz konumu); ağ/Geocoder kullanabilir. */
+    @WorkerThread
+    @Nullable
+    public WeatherLocation resolveLocation() {
+        return new WeatherLocationResolver(context, weatherApi).resolve();
+    }
+
+    /** Bu konumun kayıtlı verisi {@code maxAgeMs}'den yeni mi (yeniyse istek atılmaz) */
+    public boolean isFresh(@NonNull WeatherLocation location, long maxAgeMs) {
+        return getCached(location.cacheKey()) != null
+                && System.currentTimeMillis() - getLastUpdateTime() < maxAgeMs;
+    }
+
+    /** Yalnızca kayıtlı veri (ağ yok); bu konuma ait değilse null. */
+    @Nullable
+    public WeatherData getCached(@NonNull WeatherLocation location) {
+        return getCached(location.cacheKey());
+    }
+
+    /**
+     * Arka plan güncellemesi: sunucudan senkron indirir ve kaydeder. Kayıt, açık ekranları
+     * (SharedPreferences dinleyicisi) ve widget'ı yeniler.
+     *
+     * @return başarılıysa true; ağ/sunucu hatasında false (çağıran yeniden dener)
+     */
+    @WorkerThread
+    public boolean fetchAndStore(@NonNull WeatherLocation location) {
+        try {
+            Response<WeatherData> response = weatherApi.getForecast(location.getLatitude(), location.getLongitude(),
+                    CURRENT_FIELDS, DAILY_FIELDS, FORECAST_DAYS, "auto").execute();
+            WeatherData data = response.body();
+            if (response.isSuccessful() && data != null && data.getCurrentWeather() != null) {
+                AppPreferences.from(context).weather().save(new Gson().toJson(data),
+                        System.currentTimeMillis(), location.cacheKey());
+                return true;
+            }
+            Log.e(TAG, "Hava durumu alınamadı: HTTP " + response.code());
+            return false;
+        } catch (IOException | RuntimeException e) {
+            Log.e(TAG, "Hava durumu API hatası: " + e.getMessage(), e);
+            return false;
+        }
     }
 
     /** Bu konuma ait, yeni biçimde (hissedilen/nem/rüzgar alanlı istekle) kaydedilmiş veri; yoksa null */

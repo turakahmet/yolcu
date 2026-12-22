@@ -62,6 +62,7 @@ import com.islamyolu.app.prayertimes.ui.CitySelectionActivity;
 import com.islamyolu.app.prayertimes.ui.PrayerTimesPanel;
 import com.islamyolu.app.prayertimes.ui.PrayerTimesViewModel;
 import com.islamyolu.app.profile.Avatar;
+import com.islamyolu.app.weather.WeatherUpdateScheduler;
 
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
@@ -367,7 +368,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
     /**
      * Konum artık namaz vakti için kullanılmıyor (vakitler seçili şehrin Room verisinden gelir);
-     * yalnızca hava durumu için "city_name" güncellenir. Konum alınamazsa son kayıtlı konum denenir.
+     * şehir seçilmemişse hava durumu son bilinen konumdan alınır. Konum alınamazsa son kayıtlı konum denenir.
      */
     private void onLocationUnavailable(LocationService.Unavailable reason) {
         if (reason == LocationService.Unavailable.PERMISSION_DENIED) {
@@ -383,6 +384,8 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     // Yeni konumu işleme: hava durumu için il adı (mevcut il listesiyle eşleşsin diye Türkçe çözümlenir)
     private void handleNewLocation(Location location) {
         requestNotificationPermission();
+        // İlk kurulumda şehir seçilmeden de hava durumu konumdan hemen gelsin (veri tazeyse istek atılmaz)
+        WeatherUpdateScheduler.onLocationAvailable(this);
 
         new AddressResolver(this).resolveAsync(location.getLatitude(), location.getLongitude(),
                 Locale.forLanguageTag("tr"), address -> {

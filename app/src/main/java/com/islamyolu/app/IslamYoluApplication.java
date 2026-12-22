@@ -15,6 +15,7 @@ import com.islamyolu.app.prayertimes.remote.PrayerTimesApiClient;
 import com.islamyolu.app.prayertimes.sync.PrayerTimesSyncScheduler;
 import com.islamyolu.app.sound.SoundManager;
 import com.islamyolu.app.theme.AppThemeManager;
+import com.islamyolu.app.weather.WeatherUpdateScheduler;
 
 import java.time.Clock;
 
@@ -36,6 +37,8 @@ public class IslamYoluApplication extends Application {
         AppThemeManager.applySaved(this);
         // Haftalık vakit senkronizasyonu + açılışta tek seferlik kontrol (veri yeterliyse indirmez)
         PrayerTimesSyncScheduler.onAppStart(this);
+        // Hava durumu saat başı arka planda yenilenir (internet varken)
+        WeatherUpdateScheduler.onAppStart(this);
     }
 
     @NonNull

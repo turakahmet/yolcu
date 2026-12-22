@@ -3,6 +3,7 @@ package com.islamyolu.app.main;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -45,15 +46,17 @@ import com.islamyolu.app.R;
 import com.islamyolu.app.Rozet.Badge;
 import com.islamyolu.app.Service.BadgeService;
 import com.islamyolu.app.preferences.AppPreferences;
-import com.islamyolu.app.preferences.LocationPreferences;
-import com.islamyolu.app.VakitApi.City;
+import com.islamyolu.app.preferences.WeatherPreferences;
 import com.islamyolu.app.databinding.FragmentDashboardBinding;
 import com.islamyolu.app.islamicDays.IslamicDayActivity;
 import com.islamyolu.app.prayertimes.ui.CitySelectionActivity;
 import com.islamyolu.app.prayertimes.ui.PrayerTimesViewModel;
 import com.islamyolu.app.weather.WeatherData;
 import com.islamyolu.app.weather.WeatherIcon;
+import com.islamyolu.app.weather.WeatherLocation;
 import com.islamyolu.app.weather.WeatherService;
+import com.islamyolu.app.weather.WeatherUpdateScheduler;
+import com.islamyolu.app.Service.NetworkServiceUtil;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -68,6 +71,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Random;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class Dashboard extends Fragment {
 
@@ -89,7 +94,17 @@ public class Dashboard extends Fragment {
     /** Vakitlerin altındaki miladi/hicri tarih paneli */
     @Nullable private HomeDatePanel datePanel;
     boolean acikMi = false;
-    private LocationPreferences sharedPrefs;
+    /** Hava konumu çözümleme (Geocoder/ağ) ana thread dışında */
+    private final ExecutorService weatherExecutor = Executors.newSingleThreadExecutor();
+    /**
+     * Saatlik arka plan işi veya widget yeni hava verisi kaydedince kart kayıtlı veriden yenilenir
+     * (ağ isteği atılmaz).
+     */
+    private final SharedPreferences.OnSharedPreferenceChangeListener weatherDataListener = (prefs, key) -> {
+        if (WeatherPreferences.isDataKey(key) && binding != null && isAdded()) {
+            initializeWeather(binding.getRoot(), requireContext(), WeatherRefresh.CACHE_ONLY);
+        }
+    };
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -97,7 +112,6 @@ public class Dashboard extends Fragment {
         View root = binding.getRoot();
         initializeViews(root);
         initializeServices(root.getContext());
-        initializeWeather(root, root.getContext(), WeatherService.MAX_AGE_APP_MS);
         initializeBadgeList();
         initializeNames();
         initializeHadis(root.getContext());
@@ -122,6 +136,31 @@ public class Dashboard extends Fragment {
                 });
     }
 
+    /**
+     * Ekran her görünür olduğunda (ilk açılış, şehir seçiminden/ayarlardan dönüş) hava kartı kayıttan
+     * çizilir; son güncellemeden 1 saat geçtiyse arka planda yenilenir. Gelen veri dinleyiciyle yansır.
+     */
+    @Override
+    public void onStart() {
+        super.onStart();
+        AppPreferences.from(requireContext()).weather().registerListener(weatherDataListener);
+        if (binding != null) {
+            initializeWeather(binding.getRoot(), requireContext(), WeatherRefresh.IF_STALE);
+        }
+    }
+
+    @Override
+    public void onStop() {
+        AppPreferences.from(requireContext()).weather().unregisterListener(weatherDataListener);
+        super.onStop();
+    }
+
+    @Override
+    public void onDestroy() {
+        weatherExecutor.shutdownNow();
+        super.onDestroy();
+    }
+
     @Override
     public void onResume() {
         super.onResume();
@@ -139,28 +178,58 @@ public class Dashboard extends Fragment {
         }
     }
 
+    /** Hava kartının nasıl yenileneceği */
+    private enum WeatherRefresh {
+        /** Yalnızca kayıtlı veri çizilir (yeni veri kaydedildi bildirimi) */
+        CACHE_ONLY,
+        /** Kayıtlı veri çizilir; son güncellemeden 1 saat geçtiyse arka plan işi istenir */
+        IF_STALE,
+        /** Kullanıcı yenile düğmesine bastı: hemen sunucudan istenir */
+        FORCE
+    }
+
     /**
-     * Hava kartı çevrim dışı önceliklidir: son kayıtlı veri hemen gösterilir; internet varsa ve veri
-     * {@code maxAgeMs}'den eskiyse sunucudan yenilenir (uygulama her açıldığında en fazla 15 dk eski).
+     * Hava kartı çevrim dışı önceliklidir: son kayıtlı veri hemen gösterilir. Open-Meteo ücretsiz
+     * olduğundan ekran kendisi istek atmaz; 1 saat dolduysa tek bir arka plan işi istenir (aynı anda
+     * sırada olan iş varsa yenisi eklenmez), gelen veri tercih dinleyicisiyle karta yansır.
+     * Konum (seçili şehir → cihaz konumu) arka planda çözümlenir; Geocoder/ağ ana thread'i bekletmez.
      */
-    private void initializeWeather(View root, Context context, long maxAgeMs) {
-        WeatherService weatherService = new WeatherService(context);
-        sharedPrefs = AppPreferences.from(context).location();
-        String cityName = sharedPrefs.getLegacyCityName();
-        if (cityName == null || cityName.isEmpty()) {
+    private void initializeWeather(View root, Context context, WeatherRefresh refresh) {
+        WeatherService weatherService = new WeatherService(context.getApplicationContext());
+        weatherExecutor.execute(() -> {
+            WeatherLocation location = weatherService.resolveLocation();
+            WeatherData cached = location != null ? weatherService.getCached(location) : null;
+            root.post(() -> loadWeather(root, weatherService, location, cached, refresh));
+        });
+    }
+
+    private void loadWeather(View root, WeatherService weatherService, @Nullable WeatherLocation location,
+                             @Nullable WeatherData cached, WeatherRefresh refresh) {
+        if (binding == null || !isAdded()) {
+            return; // ekran kapandı
+        }
+        if (location == null) {
+            // Şehir seçilmedi, konum da yok: "konum bekleniyor"; konum/şehir gelince iş kartı yeniler
             weatherPanel.setVisibility(View.VISIBLE);
             weatherFrame.setVisibility(View.INVISIBLE);
             return;
-        } else {
-            weatherPanel.setVisibility(View.GONE);
-            weatherFrame.setVisibility(View.VISIBLE);
         }
-        City city = City.fromCityName(cityName);
-        if (city == null) {
-            weatherDesc.setText(getString(R.string.weather_unavailable, cityName));
+        weatherPanel.setVisibility(View.GONE);
+        weatherFrame.setVisibility(View.VISIBLE);
+        if (refresh != WeatherRefresh.FORCE) {
+            if (cached != null) {
+                showWeather(root, cached);
+            } else if (!NetworkServiceUtil.isConnected(requireContext())) {
+                // Hiç kayıtlı veri yok ve internet yok (ör. ilk açılış)
+                weatherDesc.setText(getString(R.string.weather_unavailable, weatherCity.getText()));
+            }
+            if (refresh == WeatherRefresh.IF_STALE) {
+                WeatherUpdateScheduler.refreshIfStale(requireContext(), location);
+            }
             return;
         }
-        weatherService.load(city.getLatitude(), city.getLongitude(), maxAgeMs, new WeatherService.WeatherCallback() {
+        weatherService.load(location.getLatitude(), location.getLongitude(), WeatherService.MAX_AGE_FORCE,
+                new WeatherService.WeatherCallback() {
             @Override
             public void onSuccess(WeatherData weatherData) {
                 // Yanıt geldiğinde ekran kapanmış olabilir
@@ -175,7 +244,7 @@ public class Dashboard extends Fragment {
                 // Hiç kayıtlı veri yok ve indirilemedi (ör. ilk açılış, internet yok)
                 Log.w("WeatherService", "Hava durumu alınamadı: " + error);
                 if (binding != null && isAdded()) {
-                    weatherDesc.setText(getString(R.string.weather_unavailable, cityName));
+                    weatherDesc.setText(getString(R.string.weather_unavailable, weatherCity.getText()));
                 }
             }
         });
@@ -401,7 +470,7 @@ public class Dashboard extends Fragment {
     }
 
     private void wheatherRefreshClick() {
-        initializeWeather(binding.getRoot(), getContext(), WeatherService.MAX_AGE_FORCE);
+        initializeWeather(binding.getRoot(), requireContext(), WeatherRefresh.FORCE);
     }
 
     private void kCardViewPopup() {

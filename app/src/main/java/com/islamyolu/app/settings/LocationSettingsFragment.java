@@ -14,18 +14,20 @@ import com.islamyolu.app.R;
 import com.islamyolu.app.Service.AddressResolver;
 import com.islamyolu.app.Service.LocationAccess;
 import com.islamyolu.app.Service.LocationService;
-import com.islamyolu.app.VakitApi.City;
 import com.islamyolu.app.prayertimes.PrayerCitySelection;
 import com.islamyolu.app.prayertimes.ui.CitySelectionActivity;
 import com.islamyolu.app.preferences.AppPreferences;
 import com.islamyolu.app.preferences.LocationPreferences;
+import com.islamyolu.app.weather.WeatherLocation;
+import com.islamyolu.app.weather.WeatherLocationResolver;
+import com.islamyolu.app.weather.WeatherUpdateScheduler;
 
 import java.util.Locale;
 
 /**
  * Diyanet vakit şehri ve hava durumu şehri.
- * Namaz vakitleri yalnızca Diyanet şehir seçiminden gelir; "Konumdan güncelle" yalnızca hava durumu
- * için kullanılan il adını yeniler (eski ekrandaki "Güncelle" ile aynı davranış).
+ * Namaz vakitleri yalnızca Diyanet şehir seçiminden gelir. Hava durumu varsayılan olarak seçili
+ * şehrin konumundan alınır; "Konumdan güncelle" onu cihazın bulunduğu noktaya çeker.
  */
 public class LocationSettingsFragment extends Fragment {
 
@@ -82,21 +84,31 @@ public class LocationSettingsFragment extends Fragment {
                 : getString(R.string.prayer_city_not_selected));
     }
 
-    /** Konumdan il adını bulur (hava durumu bu ili kullanır). */
+    /**
+     * Hava durumu cihazın bulunduğu noktadan alınır (yurt dışında da çalışır) ve hemen yenilenir.
+     * Konum seçili şehre bağlanır: şehir değişene kadar korunur. İl adı yalnızca gösterim içindir.
+     */
     private void onWeatherLocation(Location location) {
+        PrayerCitySelection selection = locationPrefs.getPrayerCitySelection();
+        int cityId = selection != null ? selection.getCityId() : WeatherLocation.NO_CITY;
+        locationPrefs.saveLastKnownLocation(location.getLatitude(), location.getLongitude());
+        WeatherLocationResolver.saveForCity(requireContext(), cityId, location.getLatitude(), location.getLongitude());
+        WeatherUpdateScheduler.onCityChanged(requireContext());
+
         new AddressResolver(requireContext()).resolveAsync(location.getLatitude(), location.getLongitude(),
                 Locale.forLanguageTag("tr"), address -> {
                     if (getView() == null) {
                         return; // ekran kapandı
                     }
-                    String cityName = address != null ? address.getAdminArea() : null;
-                    if (cityName == null || City.fromCityName(cityName) == null) {
+                    updateButton.setEnabled(true);
+                    String cityName = address == null ? null
+                            : address.getAdminArea() != null ? address.getAdminArea() : address.getLocality();
+                    if (cityName == null || cityName.isEmpty()) {
                         showCityNotFound();
                         return;
                     }
                     locationPrefs.setLegacyCityName(cityName);
                     showWeatherCity(cityName);
-                    updateButton.setEnabled(true);
                 });
     }
 

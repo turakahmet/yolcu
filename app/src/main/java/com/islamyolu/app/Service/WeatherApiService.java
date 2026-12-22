@@ -1,5 +1,6 @@
 package com.islamyolu.app.Service;
 
+import com.islamyolu.app.weather.GeocodingResponse;
 import com.islamyolu.app.weather.WeatherData;
 
 import retrofit2.Call;
@@ -23,5 +24,16 @@ public interface WeatherApiService {
             @Query("daily") String daily,
             @Query("forecast_days") int forecastDays,
             @Query("timezone") String timezone
+    );
+
+    /**
+     * Şehir adından koordinat (Open-Meteo Geocoding, ücretsiz, anahtarsız). Cihazda Geocoder
+     * yoksa veya sonuç vermezse kullanılır.
+     */
+    @GET("https://geocoding-api.open-meteo.com/v1/search")
+    Call<GeocodingResponse> searchPlace(
+            @Query("name") String name,
+            @Query("count") int count,
+            @Query("language") String language
     );
 }
