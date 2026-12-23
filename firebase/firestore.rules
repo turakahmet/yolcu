@@ -21,8 +21,21 @@ service cloud.firestore {
         && data.points is int
         && data.points >= 0 && data.points <= 10000000
         && data.pointsUpdatedAt is int
+        // Gelecek tarihli zaman damgası "en son güncellenen kazanır" kuralını kilitleyemesin
+        // (cihaz saati kayması için 10 dk pay)
+        && data.pointsUpdatedAt <= request.time.toMillis() + 600000
         && data.createdAt is timestamp
         && data.updatedAt == request.time;
+    }
+
+    // Puan artışı hız sınırı: son yazımdan bu yana saniyede en çok 100 puan + 10.000 pay.
+    // Oyunlarda kazanç soru başına en çok 150 puan olduğundan dürüst oyuncu bu sınıra ulaşmaz.
+    // Süre sunucu zamanından (updatedAt) hesaplanır; istemci saati etkilemez. Azalış serbesttir.
+    function pointsIncreaseAllowed() {
+      let before = resource.data.points;
+      let after = request.resource.data.points;
+      let elapsedSeconds = (request.time.toMillis() - resource.data.updatedAt.toMillis()) / 1000;
+      return after <= before || after - before <= 10000 + elapsedSeconds * 100;
     }
 
     match /users/{uid} {
@@ -37,7 +50,8 @@ service cloud.firestore {
 
       allow update: if isOwner(uid)
         && validFields(uid, request.resource.data)
-        && request.resource.data.createdAt == resource.data.createdAt;
+        && request.resource.data.createdAt == resource.data.createdAt
+        && pointsIncreaseAllowed();
     }
 
     // Diğer her şey kapalı

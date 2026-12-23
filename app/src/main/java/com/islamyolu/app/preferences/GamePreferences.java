@@ -10,7 +10,6 @@ import androidx.annotation.NonNull;
 public final class GamePreferences {
 
     private static final String KEY_GOLD = "userGold";
-    private static final int NO_GOLD = -1;
 
     private final SharedPreferences gold;
     private final SharedPreferences joins;
@@ -20,19 +19,12 @@ public final class GamePreferences {
         this.joins = joins;
     }
 
+    /**
+     * Eski sürümlerde SharedPreferences'ta tutulan altın; yalnızca Room'a tek seferlik geçişte okunur.
+     * Puan artık {@link com.islamyolu.app.points.PointsService} üzerinden yönetilir.
+     */
     public int getGold(int defaultValue) {
         return gold.getInt(KEY_GOLD, defaultValue);
-    }
-
-    public void setGold(int amount) {
-        gold.edit().putInt(KEY_GOLD, amount).apply();
-    }
-
-    /** Altın hiç kaydedilmemişse (ilk açılış) verilen değeri yazar. */
-    public void initGoldIfMissing(int initialAmount) {
-        if (gold.getInt(KEY_GOLD, NO_GOLD) == NO_GOLD) {
-            setGold(initialAmount);
-        }
     }
 
     /** Yarışmaya katılım sayısı. */

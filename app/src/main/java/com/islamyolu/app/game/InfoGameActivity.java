@@ -75,6 +75,8 @@ public class InfoGameActivity extends AppCompatActivity {
 
     /** Soru cevaplandı mı; aynı soruya ikinci kez puan verilmesini ve soru atlamayı engeller. */
     private boolean questionResolved = false;
+    /** Oyun sonu penceresi açıldı; arka plandan dönüşte süre yeniden başlamaz. */
+    private boolean gameEnded = false;
 
     private Dialog loadingDialog, mDialog, fDialog;
 
@@ -587,8 +589,10 @@ public class InfoGameActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        //sureyi baslat
-        startTimer();
+        // Oyun bittiyse veya devam penceresi açıksa süre yeniden başlamaz
+        if (!gameEnded && (fDialog == null || !fDialog.isShowing())) {
+            startTimer();
+        }
     }
 
     private void saveGoldAmountText() {
@@ -707,6 +711,7 @@ public class InfoGameActivity extends AppCompatActivity {
         }
         // Yeni bir Dialog oluştur
         stopTimer();
+        gameEnded = true;
         mDialog = new Dialog(InfoGameActivity.this);
         mDialog.setContentView(R.layout.end_game_popup);
         Objects.requireNonNull(mDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -850,6 +855,8 @@ public class InfoGameActivity extends AppCompatActivity {
     private void nextQuestionFailAnswer() {
         handler.postDelayed(() -> {
             resetButtonColors();
+            // Doğru cevap az önce gösterildi; aynı soru tekrar sorulmaz (GenericGame ile aynı)
+            currentQuestionIndex++;
             showQuestion();
         }, 500);
     }

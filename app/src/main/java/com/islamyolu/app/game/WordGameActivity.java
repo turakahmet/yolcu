@@ -215,6 +215,9 @@ public class WordGameActivity extends AppCompatActivity {
         }, 1000);
     }
 
+    /** Oyun sonu penceresi açıldı; arka plandan dönüşte süre yeniden başlamaz. */
+    private boolean gameEnded = false;
+
     private void stopTimer() {
         handler.removeCallbacksAndMessages(null);  // Tüm gecikmeli işlemleri iptal eder
     }
@@ -229,13 +232,16 @@ public class WordGameActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        //sureyi baslat
-        startTimer();
+        // Oyun bittiyse arka plandan dönüşte süre yeniden başlamaz
+        if (!gameEnded) {
+            startTimer();
+        }
     }
 
     @SuppressLint("SetTextI18n")
     private void endGamePopup(boolean sureDoldumu, boolean yarismaKazandiMi, boolean cikisYapildi) {
         stopTimer();
+        gameEnded = true;
         mDialog = new Dialog(WordGameActivity.this);
         mDialog.setContentView(R.layout.end_game_popup);
         Objects.requireNonNull(mDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));

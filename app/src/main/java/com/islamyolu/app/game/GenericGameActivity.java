@@ -77,6 +77,8 @@ public class GenericGameActivity extends AppCompatActivity {
 
     /** Soru cevaplandı mı; aynı soruya ikinci kez puan verilmesini ve soru atlamayı engeller. */
     private boolean questionResolved = false;
+    /** Oyun sonu penceresi açıldı; arka plandan dönüşte süre yeniden başlamaz. */
+    private boolean gameEnded = false;
 
 
     private Dialog loadingDialog, mDialog, fDialog;
@@ -611,8 +613,10 @@ public class GenericGameActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        //sureyi baslat
-        startTimer();
+        // Oyun bittiyse veya devam penceresi açıksa süre yeniden başlamaz
+        if (!gameEnded && (fDialog == null || !fDialog.isShowing())) {
+            startTimer();
+        }
     }
 
     private void saveGoldAmountText() {
@@ -731,6 +735,7 @@ public class GenericGameActivity extends AppCompatActivity {
     private void endGamePopup(Question currentQuestion, boolean sureDoldumu, boolean yarismaKazandiMi, boolean cikisYapildi, boolean yanlisCevapMi) {
         // Yeni bir Dialog oluştur
         stopTimer();
+        gameEnded = true;
         mDialog = new Dialog(GenericGameActivity.this);
         mDialog.setContentView(R.layout.end_game_popup);
         Objects.requireNonNull(mDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
