@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hesap ve Senkronizasyon: misafir/Google hesabÄ± durumu, puan, giriÅŸ-Ã§Ä±kÄ±ÅŸ ve hesap silme.
+     GÃ¶rÃ¼nÃ¼rlÃ¼kler AccountSettingsFragment'ta duruma gÃ¶re ayarlanÄ±r. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settingsScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/settings_screen_padding">
+
+        <TextView
+            style="@style/Widget.Yolcu.Settings.SectionTitle"
+            android:text="@string/account_section_status" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Yolcu.Settings.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.islamyolu.app.settings.SettingsRowView
+                    android:id="@+id/rowAccountStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:rowDivider="true"
+                    app:rowIcon="@drawable/ic_settings_account"
+                    app:rowTitle="@string/account_guest_title"
+                    app:rowType="info" />
+
+                <com.islamyolu.app.settings.SettingsRowView
+                    android:id="@+id/rowAccountPoints"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:rowIcon="@drawable/rounded_sync_24"
+                    app:rowTitle="@string/account_points_title"
+                    app:rowType="info" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/accountProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/settings_row_padding_horizontal"
+                    android:layout_marginEnd="@dimen/settings_row_padding_horizontal"
+                    android:contentDescription="@string/account_progress_description"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/accountInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/settings_row_padding_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="@dimen/settings_row_padding_horizontal"
+                    android:layout_marginBottom="12dp"
+                    android:textAppearance="@style/TextAppearance.Yolcu.Settings.RowSubtitle" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/accountSignInButton"
+                    style="@style/Widget.Yolcu.Settings.Button.Filled"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/settings_row_padding_horizontal"
+                    android:layout_marginEnd="@dimen/settings_row_padding_horizontal"
+                    android:layout_marginBottom="@dimen/settings_row_padding_horizontal"
+                    android:text="@string/account_sign_in" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/accountSyncButton"
+                    style="@style/Widget.Yolcu.Settings.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/settings_row_padding_horizontal"
+                    android:layout_marginEnd="@dimen/settings_row_padding_horizontal"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/account_sync_now" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/accountSignOutButton"
+                    style="@style/Widget.Yolcu.Settings.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/settings_row_padding_horizontal"
+                    android:layout_marginEnd="@dimen/settings_row_padding_horizontal"
+                    android:layout_marginBottom="@dimen/settings_row_padding_horizontal"
+                    android:text="@string/account_sign_out" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/accountDeleteButton"
+            style="@style/Widget.Yolcu.Settings.Button.Danger"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="@string/account_delete" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

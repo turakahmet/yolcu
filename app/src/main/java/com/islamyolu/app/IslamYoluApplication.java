@@ -5,7 +5,9 @@ import android.content.Context;
 
 import androidx.annotation.NonNull;
 
+import com.islamyolu.app.account.AccountService;
 import com.islamyolu.app.account.UserAccountRepository;
+import com.islamyolu.app.account.sync.AccountSyncScheduler;
 import com.islamyolu.app.data.AppDatabase;
 import com.islamyolu.app.preferences.AppPreferences;
 import com.islamyolu.app.prayertimes.PrayerTimesParser;
@@ -29,6 +31,7 @@ public class IslamYoluApplication extends Application {
     private volatile PrayerTimesRepository prayerTimesRepository;
     private volatile SoundManager soundManager;
     private volatile UserAccountRepository userAccountRepository;
+    private volatile AccountService accountService;
 
     @Override
     public void onCreate() {
@@ -39,6 +42,8 @@ public class IslamYoluApplication extends Application {
         PrayerTimesSyncScheduler.onAppStart(this);
         // Hava durumu saat başı arka planda yenilenir (internet varken)
         WeatherUpdateScheduler.onAppStart(this);
+        // Google hesabıyla giriş yapılmışsa puan bulutla eşitlenir (misafirde iş hemen biter)
+        AccountSyncScheduler.onAppStart(this);
     }
 
     @NonNull
@@ -88,8 +93,26 @@ public class IslamYoluApplication extends Application {
                     result = new UserAccountRepository(
                             getDatabase().userAccountDao(),
                             AppPreferences.from(this).game(),
-                            System::currentTimeMillis);
+                            System::currentTimeMillis,
+                            () -> AccountSyncScheduler.requestPush(this));
                     userAccountRepository = result;
+                }
+            }
+        }
+        return result;
+    }
+
+    /** Google ile giriş, çıkış, hesap silme ve eşitleme. */
+    @NonNull
+    public AccountService getAccountService() {
+        AccountService result = accountService;
+        if (result == null) {
+            synchronized (this) {
+                result = accountService;
+                if (result == null) {
+                    result = new AccountService(this, getUserAccountRepository(),
+                            AppPreferences.from(this).user());
+                    accountService = result;
                 }
             }
         }

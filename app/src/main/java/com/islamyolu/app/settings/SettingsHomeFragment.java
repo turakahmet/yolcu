@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.islamyolu.app.IslamYoluApplication;
 import com.islamyolu.app.R;
 import com.islamyolu.app.prayertimes.PrayerCitySelection;
 import com.islamyolu.app.preferences.AppPreferences;
@@ -49,8 +50,14 @@ public class SettingsHomeFragment extends Fragment {
         rowApp = view.findViewById(R.id.rowApp);
         navigateOnClick(rowApp, R.id.toApp);
 
-        // Sonraki görevlerde açılacak başlıklar
-        view.findViewById(R.id.rowAccount).setEnabled(false);
+        SettingsRowView rowAccount = view.findViewById(R.id.rowAccount);
+        navigateOnClick(rowAccount, R.id.toAccount);
+        IslamYoluApplication.from(requireContext()).getUserAccountRepository().observeAccount()
+                .observe(getViewLifecycleOwner(), account -> rowAccount.setSubtitle(account.isGuest()
+                        ? R.string.settings_account_summary_guest
+                        : R.string.settings_account_summary_signed_in));
+
+        // Sonraki görevlerde açılacak başlık
         view.findViewById(R.id.rowData).setEnabled(false);
 
         TextView footer = view.findViewById(R.id.settingsFooter);

@@ -29,7 +29,16 @@
         <action
             android:id="@+id/toApp"
             app:destination="@id/settingsApp" />
+        <action
+            android:id="@+id/toAccount"
+            app:destination="@id/settingsAccount" />
     </fragment>
+
+    <fragment
+        android:id="@+id/settingsAccount"
+        android:name="com.islamyolu.app.settings.AccountSettingsFragment"
+        android:label="@string/settings_account_title"
+        tools:layout="@layout/fragment_settings_account" />
 
     <fragment
         android:id="@+id/settingsApp"

@@ -23,7 +23,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:rowIcon="@drawable/ic_settings_account"
-                app:rowSubtitle="@string/settings_coming_soon"
                 app:rowTitle="@string/settings_account_title" />
         </com.google.android.material.card.MaterialCardView>
 

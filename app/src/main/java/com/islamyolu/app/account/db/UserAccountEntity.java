@@ -47,6 +47,37 @@ public class UserAccountEntity {
         return new UserAccountEntity(SINGLE_ROW_ID, null, points, now, false, now);
     }
 
+    /**
+     * Google ile giriş yapmış kullanıcı. Puan ve zamanı buluttaki kayıttan gelir; buluta
+     * gönderilecek bir şeyi yoktur.
+     */
+    @NonNull
+    public static UserAccountEntity signedIn(@NonNull String firebaseUid, int points,
+                                             long pointsUpdatedAt, long now) {
+        return new UserAccountEntity(SINGLE_ROW_ID, firebaseUid, points, pointsUpdatedAt, false, now);
+    }
+
+    /** Buluta başarıyla gönderilmiş kopya. */
+    @NonNull
+    public UserAccountEntity withSynced() {
+        return new UserAccountEntity(id, firebaseUid, points, pointsUpdatedAt, false, createdAt);
+    }
+
+    /** Buluttaki daha yeni puanla güncellenmiş kopya (başka cihazda yapılan değişiklik). */
+    @NonNull
+    public UserAccountEntity withRemotePoints(int remotePoints, long remoteUpdatedAt) {
+        return new UserAccountEntity(id, firebaseUid, remotePoints, remoteUpdatedAt, false, createdAt);
+    }
+
+    /** İki kopya aynı durumu mu gösteriyor (eşitleme sırasında araya değişiklik girmiş mi). */
+    public boolean sameStateAs(@Nullable UserAccountEntity other) {
+        return other != null
+                && points == other.points
+                && pointsUpdatedAt == other.pointsUpdatedAt
+                && pendingSync == other.pendingSync
+                && java.util.Objects.equals(firebaseUid, other.firebaseUid);
+    }
+
     /** Puanı değişmiş kopya; hesaplı kullanıcıda eşitleme bekler olarak işaretlenir. */
     @NonNull
     public UserAccountEntity withPoints(int newPoints, long now) {

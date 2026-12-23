@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// İslam Yolu — Firestore güvenlik kuralları (Spark, ücretsiz plan)
+// Kullanıcı yalnızca kendi users/{uid} belgesine erişir. Belge kimliği ve "uid" alanı
+// Firebase Authentication kullanıcı kimliğiyle (User UID) aynı olmak zorundadır.
+// Belgede yalnızca uygulama içi kullanıcı adı ve puan bulunur; Google adı/e-postası tutulmaz.
+// Alan adları CloudUser.java ile aynı olmalıdır.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Puan için makul üst sınır (hile ile aşırı değer yazılmasını engeller)
+    function validFields(uid, data) {
+      return data.keys().hasOnly(['uid', 'username', 'points', 'pointsUpdatedAt', 'createdAt', 'updatedAt'])
+        && data.uid == uid
+        && data.username is string
+        && data.username.size() >= 1 && data.username.size() <= 50
+        && data.points is int
+        && data.points >= 0 && data.points <= 10000000
+        && data.pointsUpdatedAt is int
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+
+      // Yeni hesap her zaman 1000 puanla başlar (misafir puanı taşınmaz)
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasAll(['uid', 'username', 'points', 'pointsUpdatedAt', 'createdAt', 'updatedAt'])
+        && validFields(uid, request.resource.data)
+        && request.resource.data.points == 1000
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isOwner(uid)
+        && validFields(uid, request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // Diğer her şey kapalı
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

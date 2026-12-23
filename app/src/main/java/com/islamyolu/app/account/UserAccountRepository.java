@@ -3,6 +3,8 @@ package com.islamyolu.app.account;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.WorkerThread;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -40,9 +42,12 @@ public final class UserAccountRepository {
     private final UserAccountDao dao;
     private final GamePreferences legacyGame;
     private final LongSupplier clock;
+    /** Hesaplı kullanıcının puanı değişince çağrılır (buluta eşitleme isteği); misafirde çağrılmaz. */
+    @Nullable private final Runnable onPendingChange;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private final CountDownLatch loaded = new CountDownLatch(1);
     private final MutableLiveData<Integer> points = new MutableLiveData<>();
+    private final MutableLiveData<UserAccountEntity> account = new MutableLiveData<>();
     private final Object lock = new Object();
 
     /** Bellekteki güncel satır; {@link #lock} ile korunur. */
@@ -54,10 +59,12 @@ public final class UserAccountRepository {
 
     public UserAccountRepository(@NonNull UserAccountDao dao,
                                  @NonNull GamePreferences legacyGame,
-                                 @NonNull LongSupplier clock) {
+                                 @NonNull LongSupplier clock,
+                                 @Nullable Runnable onPendingChange) {
         this.dao = dao;
         this.legacyGame = legacyGame;
         this.clock = clock;
+        this.onPendingChange = onPendingChange;
         io.execute(this::load);
     }
 
@@ -65,6 +72,66 @@ public final class UserAccountRepository {
     @NonNull
     public LiveData<Integer> observePoints() {
         return points;
+    }
+
+    /** Güncel kullanıcı kaydı (misafir/hesap, puan, eşitleme durumu); hesap ekranı gözlemler. */
+    @NonNull
+    public LiveData<UserAccountEntity> observeAccount() {
+        return account;
+    }
+
+    /** Güncel kayıt; yükleme bitene kadar bekler. Yalnızca arka plan thread'inde çağrılır. */
+    @WorkerThread
+    @NonNull
+    public UserAccountEntity current() {
+        awaitLoadedFully();
+        return snapshot();
+    }
+
+    /**
+     * Kaydı tümüyle değiştirir (girişte hesaba bağlama, çıkışta/silmede yeni misafir).
+     * Yazma sırayla arka planda yapılır.
+     */
+    @WorkerThread
+    public void replace(@NonNull UserAccountEntity next) {
+        awaitLoadedFully();
+        synchronized (lock) {
+            current = next;
+            usingFallback = false;
+            fallbackDelta = 0;
+        }
+        publish(next);
+        persist(next);
+    }
+
+    /**
+     * Kayıt eşitleme başladığından beri değişmediyse yenisiyle değiştirir. Eşitleme sırasında
+     * oyunda puan değiştiyse hiçbir şey yapmaz ve false döner (sonraki eşitleme ele alır).
+     */
+    @WorkerThread
+    public boolean replaceIfUnchanged(@NonNull UserAccountEntity expected,
+                                      @NonNull UserAccountEntity next) {
+        awaitLoadedFully();
+        synchronized (lock) {
+            if (!expected.sameStateAs(current)) {
+                return false;
+            }
+            current = next;
+        }
+        publish(next);
+        persist(next);
+        return true;
+    }
+
+    /** Yeni misafir: hesaptan çıkışta ve hesap silindiğinde puan varsayılandan başlar. */
+    @WorkerThread
+    public void resetToGuest() {
+        replace(UserAccountEntity.newGuest(PointsMath.DEFAULT_POINTS, clock.getAsLong()));
+    }
+
+    private void publish(@NonNull UserAccountEntity entity) {
+        points.postValue(entity.getPoints());
+        account.postValue(entity);
     }
 
     /** Güncel puan (bellekten, anlık). */
@@ -93,10 +160,13 @@ public final class UserAccountRepository {
                 fallbackDelta += delta;
             }
         }
-        points.postValue(updated.getPoints());
+        publish(updated);
         if (!fallback) {
             // Geçici değer yazılmaz; yükleme bitince gerçek puanla birleştirilip kaydedilir
             persist(updated);
+            if (updated.isPendingSync() && onPendingChange != null) {
+                onPendingChange.run();
+            }
         }
     }
 
@@ -105,6 +175,20 @@ public final class UserAccountRepository {
         awaitLoaded();
         synchronized (lock) {
             return currentOrFallbackLocked();
+        }
+    }
+
+    /**
+     * Arka plan işleri (giriş, eşitleme) için: yükleme bitene kadar süre sınırı olmadan bekler.
+     * Böylece geç biten yükleme, yeni yazılan kaydın (ör. girişin) üzerine eski satırı yazamaz.
+     */
+    @WorkerThread
+    private void awaitLoadedFully() {
+        try {
+            loaded.await();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            Log.w(TAG, "Kullanıcı kaydı beklenirken kesildi", e);
         }
     }
 
@@ -170,9 +254,12 @@ public final class UserAccountRepository {
             usingFallback = false;
         }
         loaded.countDown();
-        points.postValue(effective.getPoints());
+        publish(effective);
         if (mergeNeeded) {
             persist(effective);
+            if (effective.isPendingSync() && onPendingChange != null) {
+                onPendingChange.run();
+            }
         }
     }
 

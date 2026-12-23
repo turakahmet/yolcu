@@ -119,7 +119,21 @@
         <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
     </style>
 
-    <!-- İkincil eylem butonu (çerçeveli); dolu ana buton ilk kullanıldığı görevde eklenecek -->
+    <!-- Ana eylem butonu (dolu) -->
+    <style name="Widget.Yolcu.Settings.Button.Filled" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/color_secondary</item>
+        <item name="android:textColor">@color/color_on_secondary</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+
+    <!-- Geri alınamaz eylem (ör. hesabı silme): yazı butonu, hata rengi -->
+    <style name="Widget.Yolcu.Settings.Button.Danger" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/color_error</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <!-- İkincil eylem butonu (çerçeveli) -->
     <style name="Widget.Yolcu.Settings.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="strokeColor">@color/color_secondary</item>
         <item name="android:textColor">@color/color_secondary</item>

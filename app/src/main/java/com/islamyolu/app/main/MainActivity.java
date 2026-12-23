@@ -40,6 +40,7 @@ import androidx.navigation.ui.NavigationUI;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.navigation.NavigationView;
 import com.islamyolu.app.R;
+import com.islamyolu.app.account.sync.AccountSyncScheduler;
 import com.islamyolu.app.theme.SystemBars;
 import com.islamyolu.app.Service.AddressResolver;
 import com.islamyolu.app.Service.BadgeService;
@@ -518,6 +519,8 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
                         usernameTextView.setText(newUsername);
 
                         userPrefs.setUsername(newUsername);
+                        // Hesaplı kullanıcıda yeni ad buluta da yazılır (misafirde iş hemen biter)
+                        AccountSyncScheduler.requestPush(this);
 
                         // Kullanıcıya bilgi ver
                         Toast.makeText(MainActivity.this, getString(R.string.valid_username_1) + " " + newUsername, Toast.LENGTH_SHORT).show();
