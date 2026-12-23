@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -107,6 +108,14 @@ dependencies {
     // --- Google Servisleri ---
     implementation libs.play.services.location
     implementation libs.play.review
+
+    // --- Hesap ve Senkronizasyon (Firebase Spark - ücretsiz) ---
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.auth
+    implementation libs.firebase.firestore
+    implementation libs.credentials
+    implementation libs.credentials.play.services.auth
+    implementation libs.googleid
 
     // --- Üçüncü Parti Görsel Bileşenler ---
     implementation libs.stepview

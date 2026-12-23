@@ -9,6 +9,7 @@
 [versions]
 # --- Gradle Eklentileri ---
 agp = "9.5.3"                     # Android Gradle Plugin
+google-services = "4.6.0"         # google-services.json okuyucu (Firebase)
 
 # --- Temel ve Arayüz (Core & UI) ---
 appcompat = "1.8.0"
@@ -31,6 +32,11 @@ okhttp = "5.5.1"
 # --- Google Servisleri (Services & Utilities) ---
 play-services-location = "21.4.0"
 play-review = "2.0.2"
+
+# --- Hesap ve Senkronizasyon (Firebase Spark - ücretsiz) ---
+firebase-bom = "35.3.0"           # Auth ve Firestore sürümlerini BoM belirler
+credentials = "1.6.0"             # Credential Manager (Google ile giriş)
+googleid = "1.2.1"                # Google kimlik seçeneği (Credential Manager için)
 
 # --- Üçüncü Parti Görsel Bileşenler (Third Party UI) ---
 stepview = "1.5.1"
@@ -90,6 +96,20 @@ play-services-location = { group = "com.google.android.gms", name = "play-servic
 # In-App Review: Uygulama içi puanlama penceresi
 play-review = { group = "com.google.android.play", name = "review", version.ref = "play-review" }
 
+# --- Hesap ve Senkronizasyon (Firebase Spark - ücretsiz) ---
+# Firebase BoM: Firebase kütüphanelerinin birbiriyle uyumlu sürümlerini tek yerden belirler
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebase-bom" }
+# Firebase Auth: Google hesabıyla oturum (sürüm BoM'dan)
+firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
+# Cloud Firestore: Kullanıcı puanının bulutta saklanması (sürüm BoM'dan)
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
+# Credential Manager: Android'in güncel oturum açma API'si (eski GoogleSignIn yerine)
+credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
+# Credential Manager'ın Google Play Hizmetleri sağlayıcısı (Android 13 ve altı için gerekli)
+credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
+# Google ID: "Google ile giriş yap" kimlik isteği ve yanıtı
+googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
+
 # --- Üçüncü Parti Görsel Bileşenler (Third Party UI) ---
 # StepView: Soruların / aşamaların adım adım gösterimi
 stepview = { group = "com.github.shuhart", name = "stepview", version.ref = "stepview" }
@@ -114,3 +134,5 @@ androidx-test-espresso = { group = "androidx.test.espresso", name = "espresso-co
 [plugins]
 # Android uygulama eklentisi
 android-application = { id = "com.android.application", version.ref = "agp" }
+# Google Services: app/google-services.json dosyasını derlemeye işler
+google-services = { id = "com.google.gms.google-services", version.ref = "google-services" }
