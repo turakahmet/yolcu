@@ -39,7 +39,10 @@ import com.islamyolu.app.R;
 import com.islamyolu.app.Rozet.BadgeType;
 import com.islamyolu.app.Service.APIService;
 import com.islamyolu.app.Service.BadgeService;
-import com.islamyolu.app.Service.GoldService;
+import com.islamyolu.app.points.InsufficientPointsDialog;
+import com.islamyolu.app.points.PointsFormat;
+import com.islamyolu.app.points.PointsRule;
+import com.islamyolu.app.points.PointsService;
 import com.islamyolu.app.sound.AppSound;
 import com.islamyolu.app.sound.SoundManager;
 import com.islamyolu.app.Utils.APIClient;
@@ -71,10 +74,8 @@ public class WordGameActivity extends AppCompatActivity {
     private TextView goldAmountText;
     private List<Question> finalQuestions;
     private StepView stepView;
-    private final int JOKER_LETTER = 100;
-    private final int ADD_COIN = 30;
     private ConstraintLayout costCoinLayout, confirmButtonLayout;
-    private GoldService goldService;
+    private PointsService pointsService;
     private SoundManager sounds;
     private BadgeService badgeService;
     private ImageView gifImageView;
@@ -146,12 +147,14 @@ public class WordGameActivity extends AppCompatActivity {
 
 
     private void initializeUserGold() {
-        goldService = new GoldService(this);
+        pointsService = PointsService.from(this);
+        // Bakiye her değiştiğinde (oyun, buluttan eşitleme) üst panel kendiliğinden güncellenir
+        pointsService.observeBalance().observe(this, balance -> saveGoldAmountText());
         saveGoldAmountText();
     }
 
     private void saveGoldAmountText() {
-        goldAmountText.setText(String.format(Locale.getDefault(), "%d", goldService.getGoldAmount()));
+        goldAmountText.setText(PointsFormat.format(pointsService.balance()));
     }
 
     private void fetchQuestions() {
@@ -191,7 +194,7 @@ public class WordGameActivity extends AppCompatActivity {
         confirmButtonLayout = findViewById(R.id.confirmButtonLayout);
         gifImageSuccessViewLabel = findViewById(R.id.gifImageSuccessViewLabel);
 
-        costCoinLabel.setText(String.valueOf(JOKER_LETTER));
+        costCoinLabel.setText(PointsFormat.format(PointsRule.WORD_JOKER_LETTER.amount()));
 
 
     }
@@ -500,8 +503,7 @@ public class WordGameActivity extends AppCompatActivity {
         }
         if (turkishEqualsIgnoreCase(userAnswer.toString(), currentAnswer)) {
             int kalanHarfSayisi = currentAnswer.length() - toplamAcilanHarfSayisi;
-            sorudanAlinanPuan = ADD_COIN * kalanHarfSayisi;
-            goldService.addGoldAmount(sorudanAlinanPuan);
+            sorudanAlinanPuan = pointsService.earn(PointsRule.WORD_CORRECT_PER_LETTER, Math.max(0, kalanHarfSayisi));
             showAnimation(true);
             sounds.play(AppSound.SUCCESS);
             saveGoldAmountText();
@@ -660,20 +662,6 @@ public class WordGameActivity extends AppCompatActivity {
             return;
         }
 
-        if (goldService.getGoldAmount() < JOKER_LETTER) {
-            sounds.play(AppSound.NO_JOKER);
-            letterJokerButton.setEnabled(false);
-            costCoinLayout.setEnabled(false);
-            goldService.yetersizKaynakDialog(this);
-            return;
-        }
-
-        goldService.minusGoldAmount(JOKER_LETTER);
-        saveGoldAmountText();
-        sounds.play(AppSound.HINT_JOKER);
-        harfAlindimiRozet = true;
-        jokerKullanmamaRozet = false;
-
         Random random = new Random();
         EditText hintEditText = null;
 
@@ -687,12 +675,25 @@ public class WordGameActivity extends AppCompatActivity {
         }
 
         if (availableIndices.isEmpty()) {
-            // Tüm harfler zaten açılmış
+            // Tüm harfler zaten açılmış; açılacak harf yokken ücret alınmaz
             costCoinLayout.setAlpha(0.0f);
             letterJokerButton.setEnabled(false);
             costCoinLayout.setEnabled(false);
             return;
         }
+
+        if (!pointsService.trySpend(PointsRule.WORD_JOKER_LETTER)) {
+            sounds.play(AppSound.NO_JOKER);
+            letterJokerButton.setEnabled(false);
+            costCoinLayout.setEnabled(false);
+            InsufficientPointsDialog.show(this);
+            return;
+        }
+
+        saveGoldAmountText();
+        sounds.play(AppSound.HINT_JOKER);
+        harfAlindimiRozet = true;
+        jokerKullanmamaRozet = false;
 
         // Rasgele bir açık EditText seç
         int randomIdx = availableIndices.get(random.nextInt(availableIndices.size()));

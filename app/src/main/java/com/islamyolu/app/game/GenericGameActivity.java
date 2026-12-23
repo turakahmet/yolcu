@@ -38,7 +38,10 @@ import com.islamyolu.app.R;
 import com.islamyolu.app.Rozet.BadgeType;
 import com.islamyolu.app.Service.APIService;
 import com.islamyolu.app.Service.BadgeService;
-import com.islamyolu.app.Service.GoldService;
+import com.islamyolu.app.points.InsufficientPointsDialog;
+import com.islamyolu.app.points.PointsFormat;
+import com.islamyolu.app.points.PointsRule;
+import com.islamyolu.app.points.PointsService;
 import com.islamyolu.app.sound.AppSound;
 import com.islamyolu.app.sound.SoundManager;
 import com.islamyolu.app.Utils.APIClient;
@@ -47,7 +50,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 
 import retrofit2.Call;
@@ -71,16 +73,10 @@ public class GenericGameActivity extends AppCompatActivity {
     private boolean jokerHintUsed = false;
     private boolean jokerDoubleUsed = false;
     private boolean firstAnswerSelected = false;
-    private boolean ciftCevapKullanildi = false;
 
 
-    private final int JOKER_YUZDE_50 = 120;
-    private final int JOKER_IPUCU = 180;
-    private final int JOKER_CIFT_CEVAP = 200;
-    private final int ADD_COIN_EASY_Q = 80;
-    private final int ADD_COIN_MEDIUM_Q = 100;
-    private final int ADD_COIN_HARD_Q = 150;
-    private final int HATALI_YANIT_DEVAM = 1000;
+    /** Soru cevaplandı mı; aynı soruya ikinci kez puan verilmesini ve soru atlamayı engeller. */
+    private boolean questionResolved = false;
 
 
     private Dialog loadingDialog, mDialog, fDialog;
@@ -90,7 +86,7 @@ public class GenericGameActivity extends AppCompatActivity {
     private ConstraintLayout costCoinLayout, costCoinLayout_2, costCoinLayout_3;
     private List<Question> finalQuestions;
     private Animation buttonClickAnim;
-    private GoldService goldService;
+    private PointsService pointsService;
     private SoundManager sounds;
     private BadgeService badgeService;
     private boolean jokerKullanmamaRozet = true;
@@ -182,9 +178,9 @@ public class GenericGameActivity extends AppCompatActivity {
         costCoinLabel = findViewById(R.id.costCoinLabel);
         costCoinLabel_2 = findViewById(R.id.costCoinLabel_2);
         costCoinLabel_3 = findViewById(R.id.costCoinLabel_3);
-        costCoinLabel.setText(String.valueOf(JOKER_YUZDE_50));
-        costCoinLabel_2.setText(String.valueOf(JOKER_IPUCU));
-        costCoinLabel_3.setText(String.valueOf(JOKER_CIFT_CEVAP));
+        costCoinLabel.setText(PointsFormat.format(PointsRule.QUIZ_JOKER_FIFTY.amount()));
+        costCoinLabel_2.setText(PointsFormat.format(PointsRule.QUIZ_JOKER_HINT.amount()));
+        costCoinLabel_3.setText(PointsFormat.format(PointsRule.QUIZ_JOKER_DOUBLE.amount()));
 
         costCoinLayout = findViewById(R.id.costCoinLayout);
         costCoinLayout_2 = findViewById(R.id.costCoinLayout_2);
@@ -198,7 +194,9 @@ public class GenericGameActivity extends AppCompatActivity {
 
 
     private void initializeUserGold() {
-        goldService = new GoldService(this);
+        pointsService = PointsService.from(this);
+        // Bakiye her değiştiğinde (oyun, buluttan eşitleme) üst panel kendiliğinden güncellenir
+        pointsService.observeBalance().observe(this, balance -> saveGoldAmountText());
         saveGoldAmountText();
     }
 
@@ -263,6 +261,7 @@ public class GenericGameActivity extends AppCompatActivity {
     private void showQuestion() {
         if (currentQuestionIndex < finalQuestions.size()) {
             currentQuestion = finalQuestions.get(currentQuestionIndex);
+            questionResolved = false;
             updateTextSize(currentQuestion.getSoruMetni());
 
             // Şıkları bir listeye koy ve karıştır
@@ -301,13 +300,14 @@ public class GenericGameActivity extends AppCompatActivity {
 
     private void setupOptionClickListeners(Question currentQuestion) {
         View.OnClickListener optionClickListener = view -> {
+            if (questionResolved) {
+                return; // Aynı soruya ikinci dokunuş puan vermez
+            }
+            questionResolved = true;
             Button selectedButton = (Button) view;
             String selectedAnswer = selectedButton.getText().toString();
             selectedButton.startAnimation(buttonClickAnim);
-//            // Eğer kullanıcı daha önce çift cevap kullanmadıysa, diğer butonları devre dışı bırak
-            if (!ciftCevapKullanildi) {
-                disableAllJokerOptions(); // Diğer tüm butonları devre dışı bırak
-            }
+            disableAllJokerOptions(); // Diğer tüm butonları devre dışı bırak
             // Seçilen yanıt kontrol edilir
             if (selectedAnswer.equals(currentQuestion.getDogruCevap())) {
                 handleCorrectAnswer(selectedButton);
@@ -347,19 +347,11 @@ public class GenericGameActivity extends AppCompatActivity {
         sounds.play(AppSound.SUCCESS);
         selectedButton.setBackgroundColor(ContextCompat.getColor(this, R.color.correctAnswer)); // Doğru cevap
         gold_status.setTextColor(ContextCompat.getColor(this, R.color.correctAnswer));
-        if (currentQuestion.getZorlukSeviyesi() == 1) {
-            goldService.addGoldAmount(ADD_COIN_EASY_Q); // Doğru cevapta 100 altın ekle
-            profit += ADD_COIN_EASY_Q;
-            gold_status.setText(getString(R.string.gold_status_text, ADD_COIN_EASY_Q));
-        } else if (currentQuestion.getZorlukSeviyesi() == 2) {
-            goldService.addGoldAmount(ADD_COIN_MEDIUM_Q);
-            profit += ADD_COIN_MEDIUM_Q;
-            gold_status.setText(getString(R.string.gold_status_text, ADD_COIN_MEDIUM_Q));
-
-        } else if (currentQuestion.getZorlukSeviyesi() == 3) {
-            goldService.addGoldAmount(ADD_COIN_HARD_Q);
-            profit += ADD_COIN_HARD_Q;
-            gold_status.setText(getString(R.string.gold_status_text, ADD_COIN_HARD_Q));
+        PointsRule reward = PointsRule.quizCorrect(currentQuestion.getZorlukSeviyesi());
+        if (reward != null) {
+            int earned = pointsService.earn(reward);
+            profit += earned;
+            gold_status.setText(getString(R.string.gold_status_text, earned));
         }
         goldAnimation();
         saveGoldAmountText();
@@ -477,7 +469,7 @@ public class GenericGameActivity extends AppCompatActivity {
         fDialog.setContentView(R.layout.hatali_yanit_pop_up);
         fDialog.setCancelable(false);
         Objects.requireNonNull(fDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        int hataliYanitDeger = Math.multiplyExact(HATALI_YANIT_DEVAM, hataliYanitSayisiCarpani);
+        int hataliYanitDeger = PointsRule.QUIZ_CONTINUE_AFTER_WRONG.amount(hataliYanitSayisiCarpani);
 
         TextView correctAnswerCount = fDialog.findViewById(R.id.correctAnswerCount);
         correctAnswerCount.setText(getString((R.string.hataliYanitMesaj), hataliYanitDeger));
@@ -488,7 +480,7 @@ public class GenericGameActivity extends AppCompatActivity {
         countdownText = fDialog.findViewById(R.id.countdownText);
         countdownText.setText(String.valueOf(timeLeft));
         totalProfitLabel = fDialog.findViewById(R.id.totalProfitLabel);
-        totalProfitLabel.setText(String.valueOf(goldService.getGoldAmount()));
+        totalProfitLabel.setText(PointsFormat.format(pointsService.balance()));
 
 
         // 7 saniye boyunca geri sayım yapacak bir CountDownTimer
@@ -520,9 +512,11 @@ public class GenericGameActivity extends AppCompatActivity {
         countDownTimer.start(); // Geri sayımı başlat
 
         kabulEtButtonEndGame.setOnClickListener(v -> {
-            if (goldService.getGoldAmount() >= hataliYanitDeger) {
+            if (!fDialog.isShowing()) {
+                return; // Hızlı çift dokunuşta ücret iki kez alınmasın
+            }
+            if (pointsService.trySpend(PointsRule.QUIZ_CONTINUE_AFTER_WRONG, hataliYanitSayisiCarpani)) {
                 countDownTimer.cancel();
-                goldService.minusGoldAmount(hataliYanitDeger);
                 saveGoldAmountText();
                 goldAnimationMinus(hataliYanitDeger);
                 hataliYanitSayisiCarpani++;
@@ -622,7 +616,7 @@ public class GenericGameActivity extends AppCompatActivity {
     }
 
     private void saveGoldAmountText() {
-        goldAmountText.setText(String.format(Locale.getDefault(), "%d", goldService.getGoldAmount()));
+        goldAmountText.setText(PointsFormat.format(pointsService.balance()));
     }
 
     private void setupJokerClickListeners() {
@@ -640,57 +634,53 @@ public class GenericGameActivity extends AppCompatActivity {
         goldAnimation();
     }
 
+    /**
+     * Jokeri satın alır: joker kullanılmış ya da soru cevaplanmışsa hiçbir şey yapmaz,
+     * puan yetmezse uyarı gösterir. Kontrol ve düşme tek adımda yapılır.
+     */
+    private boolean buyJoker(boolean alreadyUsed, PointsRule rule) {
+        if (alreadyUsed || questionResolved) {
+            return false;
+        }
+        if (!pointsService.trySpend(rule)) {
+            sounds.play(AppSound.NO_JOKER);
+            InsufficientPointsDialog.show(this);
+            return false;
+        }
+        sounds.play(AppSound.JOKER);
+        jokerKullanmamaRozet = false;
+        saveGoldAmountText();
+        goldAnimationMinus(rule.amount());
+        return true;
+    }
+
     private void handleJoker50() {
-        if (!joker50Used && goldService.getGoldAmount() >= JOKER_YUZDE_50) {
-            sounds.play(AppSound.JOKER);
-            jokerKullanmamaRozet = false;
+        if (buyJoker(joker50Used, PointsRule.QUIZ_JOKER_FIFTY)) {
             joker50Used = true;
             joker50.setEnabled(false);
             costCoinLayout.setAlpha(0.0f);
-            goldService.minusGoldAmount(JOKER_YUZDE_50);
-            saveGoldAmountText();
-            goldAnimationMinus(JOKER_YUZDE_50);
             // Doğru cevabın indeksini kullanarak yanlış seçenekleri devre dışı bırak
             disableTwoWrongOptions(correctAnswerIndex);
-        } else {
-            sounds.play(AppSound.NO_JOKER);
-            goldService.yetersizKaynakDialog(this);
         }
     }
 
 
     private void handleJokerHint() {
-        if (!jokerHintUsed && goldService.getGoldAmount() >= JOKER_IPUCU) {
-            sounds.play(AppSound.JOKER);
-            jokerKullanmamaRozet = false;
+        if (buyJoker(jokerHintUsed, PointsRule.QUIZ_JOKER_HINT)) {
             jokerHintUsed = true;
             jokerHint.setEnabled(false);
             costCoinLayout_2.setAlpha(0.0f);
-            goldService.minusGoldAmount(JOKER_IPUCU);
-            saveGoldAmountText();
-            goldAnimationMinus(JOKER_IPUCU);
             showHintPopup();
-        } else {
-            sounds.play(AppSound.NO_JOKER);
-            goldService.yetersizKaynakDialog(this);
         }
     }
 
     private void handleJokerDouble() {
-        if (!jokerDoubleUsed && goldService.getGoldAmount() >= JOKER_CIFT_CEVAP) {
-            sounds.play(AppSound.JOKER);
-            jokerKullanmamaRozet = false;
+        if (buyJoker(jokerDoubleUsed, PointsRule.QUIZ_JOKER_DOUBLE)) {
             jokerDoubleUsed = true;
             jokerDouble.setEnabled(false);
             joker50.setEnabled(false);
             costCoinLayout_3.setAlpha(0.0f);
-            goldService.minusGoldAmount(JOKER_CIFT_CEVAP);
-            saveGoldAmountText();
-            goldAnimationMinus(JOKER_CIFT_CEVAP);
             enableDoubleAnswer();
-        } else {
-            sounds.play(AppSound.NO_JOKER);
-            goldService.yetersizKaynakDialog(this);
         }
     }
 
@@ -846,29 +836,24 @@ public class GenericGameActivity extends AppCompatActivity {
     }
 
     private void handleDoubleAnswer(int selectedIndex, Button selectedButton) {
-        if (!firstAnswerSelected) {
-            // İlk cevap hakkı
+        if (questionResolved) {
+            return; // Soru sonuçlandı; tekrar dokunuş puan vermez, soru atlatmaz
+        }
+        if (!firstAnswerSelected && selectedIndex != correctAnswerIndex) {
+            // İlk hak yanlış: şık işaretlenir, ikinci hak kalır
             firstAnswerSelected = true;
-
-            if (selectedIndex == correctAnswerIndex) {
-                // Doğru cevap ise
-                handleCorrectAnswer(selectedButton);
-                nextQuestionWithDelay(); // Sonraki soruya geç
-            } else {
-                // Yanlış cevap ise
-                selectedButton.setEnabled(false);
-                selectedButton.setBackgroundColor(ContextCompat.getColor(this, R.color.firstAnswer)); // Sarı yap
-            }
-        } else {
-            // İkinci cevap hakkı
-            if (selectedIndex == correctAnswerIndex) {
-                // Doğru cevap ise
-                handleCorrectAnswer(selectedButton);
-            } else {
-                // Yanlış cevap ise
-                handleIncorrectAnswer(selectedButton, currentQuestion);
-            }
+            selectedButton.setEnabled(false);
+            selectedButton.setBackgroundColor(ContextCompat.getColor(this, R.color.firstAnswer)); // Sarı yap
+            return;
+        }
+        questionResolved = true;
+        disableAllJokerOptions();
+        if (selectedIndex == correctAnswerIndex) {
+            handleCorrectAnswer(selectedButton);
             nextQuestionWithDelay(); // Sonraki soruya geç
+        } else {
+            // İkinci hak da yanlış: normal yanlış cevap akışı (devam teklifi veya oyun sonu)
+            handleIncorrectAnswer(selectedButton, currentQuestion);
         }
     }
 
@@ -877,6 +862,7 @@ public class GenericGameActivity extends AppCompatActivity {
         handler.postDelayed(() -> {
             resetButtonColors();
             currentQuestionIndex++;
+            dogruCevapSayisi.setText(String.valueOf(dogruYanit));
             showQuestion();
         }, 2000);
     }

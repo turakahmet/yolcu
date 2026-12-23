@@ -160,6 +160,42 @@ public final class UserAccountRepository {
                 fallbackDelta += delta;
             }
         }
+        afterPointsChange(updated, fallback);
+    }
+
+    /**
+     * Bakiye yeterliyse puanı tek adımda (kontrol + düşme birlikte, kilit altında) düşer.
+     * Yetmezse hiçbir şey değişmez; böylece bakiye hiçbir zaman eksiye düşmez ve
+     * "önce oku sonra düş" arasındaki yarış durumu oluşmaz.
+     *
+     * @param amount düşülecek pozitif miktar
+     * @return puan düşüldüyse true
+     */
+    public boolean trySpend(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Harcama miktarı pozitif olmalı: " + amount);
+        }
+        // Bakiye kontrolü gerçek (yüklenmiş) puanla yapılsın
+        awaitLoaded();
+        UserAccountEntity updated;
+        boolean fallback;
+        synchronized (lock) {
+            UserAccountEntity base = currentOrFallbackLocked();
+            if (base.getPoints() < amount) {
+                return false;
+            }
+            updated = base.withPoints(base.getPoints() - amount, clock.getAsLong());
+            current = updated;
+            fallback = usingFallback;
+            if (fallback) {
+                fallbackDelta -= amount;
+            }
+        }
+        afterPointsChange(updated, fallback);
+        return true;
+    }
+
+    private void afterPointsChange(@NonNull UserAccountEntity updated, boolean fallback) {
         publish(updated);
         if (!fallback) {
             // Geçici değer yazılmaz; yükleme bitince gerçek puanla birleştirilip kaydedilir

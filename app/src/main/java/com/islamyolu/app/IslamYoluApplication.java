@@ -9,6 +9,7 @@ import com.islamyolu.app.account.AccountService;
 import com.islamyolu.app.account.UserAccountRepository;
 import com.islamyolu.app.account.sync.AccountSyncScheduler;
 import com.islamyolu.app.data.AppDatabase;
+import com.islamyolu.app.points.PointsService;
 import com.islamyolu.app.preferences.AppPreferences;
 import com.islamyolu.app.prayertimes.PrayerTimesParser;
 import com.islamyolu.app.prayertimes.PrayerTimesRepository;
@@ -32,6 +33,7 @@ public class IslamYoluApplication extends Application {
     private volatile SoundManager soundManager;
     private volatile UserAccountRepository userAccountRepository;
     private volatile AccountService accountService;
+    private volatile PointsService pointsService;
 
     @Override
     public void onCreate() {
@@ -96,6 +98,22 @@ public class IslamYoluApplication extends Application {
                             System::currentTimeMillis,
                             () -> AccountSyncScheduler.requestPush(this));
                     userAccountRepository = result;
+                }
+            }
+        }
+        return result;
+    }
+
+    /** Puan kazanma/harcama işlemlerinin tek giriş noktası. */
+    @NonNull
+    public PointsService getPointsService() {
+        PointsService result = pointsService;
+        if (result == null) {
+            synchronized (this) {
+                result = pointsService;
+                if (result == null) {
+                    result = new PointsService(getUserAccountRepository());
+                    pointsService = result;
                 }
             }
         }

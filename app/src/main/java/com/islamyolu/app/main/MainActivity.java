@@ -44,7 +44,8 @@ import com.islamyolu.app.account.sync.AccountSyncScheduler;
 import com.islamyolu.app.theme.SystemBars;
 import com.islamyolu.app.Service.AddressResolver;
 import com.islamyolu.app.Service.BadgeService;
-import com.islamyolu.app.Service.GoldService;
+import com.islamyolu.app.points.PointsFormat;
+import com.islamyolu.app.points.PointsService;
 import com.islamyolu.app.Service.LocationAccess;
 import com.islamyolu.app.Service.LocationService;
 import com.islamyolu.app.preferences.AppPreferences;
@@ -104,7 +105,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     private ShapeableImageView userAvatar;
     private SoundManager sounds;
     private BadgeService badgeService;
-    private GoldService goldService;
+    private PointsService pointsService;
 
     /** Ana ekran: bugün + yarının imsakı için yeterli gün */
     private static final int MAIN_SCREEN_DAYS_AHEAD = 2;
@@ -136,8 +137,9 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
         initializeViews();
         initializeServices();
-        initializeHeaderView();
+        // Puan servisi menü başlığından önce alınır (başlık bakiyeyi gözlemler)
         initialGoldAmount();
+        initializeHeaderView();
 
         // Namaz vakitleri Room'dan LiveData ile gelir (§5); şehir seçilmemiş/veri bitmişse durum mesajı gösterilir (§6)
         prayerTimesViewModel = new ViewModelProvider(this).get(PrayerTimesViewModel.class);
@@ -248,6 +250,9 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         editIcon = headerView.findViewById(R.id.editIcon);
         userAvatar = headerView.findViewById(R.id.user_avatar);
         total_user_gold = headerView.findViewById(R.id.total_user_gold);
+        // Menüdeki puan, bakiye her değiştiğinde (oyun, eşitleme, giriş/çıkış) güncellenir
+        pointsService.observeBalance().observe(this, balance ->
+                total_user_gold.setText(PointsFormat.format(balance != null ? balance : pointsService.balance())));
         total_rozet = headerView.findViewById(R.id.total_rozet);
 
 
@@ -283,7 +288,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
             @Override
             public void onDrawerOpened(@NonNull View drawerView) {
-                total_user_gold.setText(String.valueOf(goldService.getGoldAmount()));
+                total_user_gold.setText(PointsFormat.format(pointsService.balance()));
                 ValueAnimator animator = ValueAnimator.ofInt(0, badgeService.getEnabledBadgeCount());
                 animator.setDuration(1000); //
                 animator.addUpdateListener(animation -> {
@@ -361,9 +366,8 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
 
     private void initialGoldAmount() {
-        goldService = new GoldService(this);
-        goldService.setInitialGoldAmount(); // Başlangıç altın miktarını ayarla
-//        total_user_gold.setText(String.valueOf(goldService.getGoldAmount()));
+        // Kullanıcı kaydı depo oluşturulurken arka planda yüklenir; burada yalnızca servis alınır
+        pointsService = PointsService.from(this);
     }
 
 

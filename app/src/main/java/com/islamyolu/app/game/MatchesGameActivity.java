@@ -28,7 +28,9 @@ import com.islamyolu.app.Entity.EsmaHusna;
 import com.islamyolu.app.R;
 import com.islamyolu.app.Rozet.BadgeType;
 import com.islamyolu.app.Service.BadgeService;
-import com.islamyolu.app.Service.GoldService;
+import com.islamyolu.app.points.PointsFormat;
+import com.islamyolu.app.points.PointsRule;
+import com.islamyolu.app.points.PointsService;
 import com.islamyolu.app.sound.AppSound;
 import com.islamyolu.app.sound.SoundManager;
 
@@ -37,7 +39,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 
 public class MatchesGameActivity extends AppCompatActivity {
@@ -49,7 +50,7 @@ public class MatchesGameActivity extends AppCompatActivity {
     private HashSet<EsmaHusna> answeredEsmas;
     private EsmaHusna currentEsma = new EsmaHusna();
     private Dialog loadingDialog, mDialog;
-    private GoldService goldService;
+    private PointsService pointsService;
     private SoundManager sounds;
     private BadgeService badgeService;
     private TextView goldAmountText, timerText, gold_status;
@@ -62,8 +63,6 @@ public class MatchesGameActivity extends AppCompatActivity {
     private List<Button> mEsmaButtons;
     private List<Button> mAnswerButtons;
     private Animation buttonClickAnim;
-    private final int ADD_COIN = 50;
-    private final int MINUS_COIN = 20;
     private boolean isAnimationRunning = false;
     private int dogruBilinenSoruAdet = 0, profit = 0;
     private boolean yanlisYanitVerildiMi = false;
@@ -126,12 +125,14 @@ public class MatchesGameActivity extends AppCompatActivity {
     }
 
     private void initializeUserGold() {
-        goldService = new GoldService(this);
+        pointsService = PointsService.from(this);
+        // Bakiye her değiştiğinde (oyun, buluttan eşitleme) üst panel kendiliğinden güncellenir
+        pointsService.observeBalance().observe(this, balance -> saveGoldAmountText());
         saveGoldAmountText();
     }
 
     private void saveGoldAmountText() {
-        goldAmountText.setText(String.format(Locale.getDefault(), "%d", goldService.getGoldAmount()));
+        goldAmountText.setText(PointsFormat.format(pointsService.balance()));
     }
 
     private void initializeViews() {
@@ -342,9 +343,11 @@ public class MatchesGameActivity extends AppCompatActivity {
             selectedAnswerButton.setAlpha(0.5f);
             selectedAnswerButton.setEnabled(false);
             enableOtherButtons();
-            showAnimation(true);
             dogruBilinenSoruAdet += 1;
-            goldService.addGoldAmount(ADD_COIN);
+            int earned = pointsService.earn(PointsRule.MATCH_CORRECT);
+            // Oyun sonu kazancı animasyondan bağımsız sayılır (eskiden animasyon sürerken atlanıyordu)
+            profit += earned;
+            showAnimation(true, earned);
             saveGoldAmountText();
 
             // 4 soruyu doğru cevapladıysak, yeni 4 soruya geç
@@ -360,11 +363,10 @@ public class MatchesGameActivity extends AppCompatActivity {
             selectedAnswerButton.setAlpha(1.0f);
             enableOtherButtons();
             yanlisYanitVerildiMi = true;
-            showAnimation(false);
-            if (goldService.getGoldAmount() > MINUS_COIN) {
-                goldService.minusGoldAmount(MINUS_COIN);
-                saveGoldAmountText();
-            }
+            // Ceza yalnızca bakiye yetiyorsa düşülür; ekranda gerçekten düşülen miktar gösterilir
+            boolean penalized = pointsService.trySpend(PointsRule.MATCH_WRONG);
+            showAnimation(false, penalized ? PointsRule.MATCH_WRONG.amount() : 0);
+            saveGoldAmountText();
         }
 
         // Cevap seçildikten sonra Esma ve anlam butonlarının durumunu sıfırla
@@ -373,9 +375,9 @@ public class MatchesGameActivity extends AppCompatActivity {
     }
 
     @SuppressLint("SetTextI18n")
-    private void showAnimation(boolean dogruYanit) {
-        if (isAnimationRunning) {
-            // Animasyon zaten çalışıyor, yeni bir animasyon başlatma
+    private void showAnimation(boolean dogruYanit, int amount) {
+        if (isAnimationRunning || amount <= 0) {
+            // Animasyon zaten çalışıyor ya da puan değişmedi; yeni bir animasyon başlatma
             return;
         }
 
@@ -383,11 +385,10 @@ public class MatchesGameActivity extends AppCompatActivity {
 
         // Doğru veya yanlış yanıt duruma göre ayarla
         if (dogruYanit) {
-            gold_status.setText("+" + ADD_COIN);
+            gold_status.setText(PointsFormat.signedGain(amount));
             gold_status.setTextColor(ContextCompat.getColor(this, R.color.correctAnswer));
-            profit += ADD_COIN;
         } else {
-            gold_status.setText("-" + MINUS_COIN);
+            gold_status.setText(PointsFormat.signedLoss(amount));
             gold_status.setTextColor(ContextCompat.getColor(this, R.color.wrongAnswer));
         }
         // Görünür yap
