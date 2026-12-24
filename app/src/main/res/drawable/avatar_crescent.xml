@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profil resmi (uygulama için çizildi); yuvarlak kırpmayı gösteren görünüm yapar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path android:pathData="M0,0H120V120H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#141F42"
+                android:endX="0"
+                android:endY="120"
+                android:startColor="#2B3F73"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FBC02D"
+        android:pathData="M74 88C56 94 34 82 32 60C30 40 46 24 66 26C52 32 46 46 50 60C54 74 64 84 74 88Z" />
+    <path
+        android:fillColor="#FFE38A"
+        android:pathData="M78 38L81.8 47.5L92 48.2L84.2 54.8L86.7 64.7L78 59.3L69.3 64.7L71.8 54.8L64 48.2L74.2 47.5Z" />
+    <path
+        android:fillAlpha="0.8"
+        android:fillColor="#FFFFFF"
+        android:pathData="M26.3,30a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0Z" />
+    <path
+        android:fillAlpha="0.8"
+        android:fillColor="#FFFFFF"
+        android:pathData="M96.3,82a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0Z" />
+    <path
+        android:fillAlpha="0.8"
+        android:fillColor="#FFFFFF"
+        android:pathData="M88.3,26a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0Z" />
+    <path
+        android:fillAlpha="0.8"
+        android:fillColor="#FFFFFF"
+        android:pathData="M22.3,88a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0Z" />
+    <path
+        android:fillAlpha="0.8"
+        android:fillColor="#FFFFFF"
+        android:pathData="M58.3,104a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0Z" />
+</vector>

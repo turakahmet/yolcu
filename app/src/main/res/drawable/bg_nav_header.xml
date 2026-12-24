@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yan panel başlığında cami fotoğrafının üstündeki yeşil geçiş; sağa doğru açılır -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:centerColor="@color/color_nav_scrim_mid"
+        android:endColor="@color/color_nav_scrim_end"
+        android:startColor="@color/color_nav_scrim_start" />
+    <corners
+        android:bottomLeftRadius="24dp"
+        android:bottomRightRadius="24dp" />
+</shape>

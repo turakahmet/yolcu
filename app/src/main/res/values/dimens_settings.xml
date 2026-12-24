@@ -72,4 +72,7 @@
     <dimen name="home_countdown_progress_width">150dp</dimen>
     <dimen name="home_card_spacing">14dp</dimen>
     <dimen name="home_card_radius">22dp</dimen>
+    <!-- Yan panel: satır zemininin ve içeriğinin kenara uzaklığı -->
+    <dimen name="nav_item_inset">12dp</dimen>
+    <dimen name="nav_text_inset">24dp</dimen>
 </resources>

@@ -496,4 +496,35 @@
     <string name="home_contest_button">Go to quizzes</string>
     <string name="home_badge_next">Your next badge</string>
     <string name="home_badge_progress">%1$d / %2$d badges</string>
+
+    <!-- Yan panel ve profil resmi -->
+    <string name="nav_section_worship">Worship</string>
+    <string name="nav_section_explore">Explore</string>
+    <string name="nav_name_empty">Enter your name</string>
+    <string name="nav_edit_name_hint">Tap to edit your name</string>
+    <string name="nav_points_label">Points</string>
+    <string name="nav_badges_label">Badges</string>
+    <string name="nav_badge_count">%1$d / %2$d</string>
+    <string name="avatar_change_hint">You can change it anytime</string>
+    <string name="avatar_group_men">Men</string>
+    <string name="avatar_group_women">Women</string>
+    <string name="avatar_group_symbols">Symbols</string>
+    <string name="avatar_man_1">Young man in a green shirt</string>
+    <string name="avatar_man_2">Bearded man with a white cap</string>
+    <string name="avatar_man_3">White-bearded man with a turban</string>
+    <string name="avatar_man_4">Young man with glasses</string>
+    <string name="avatar_man_5">Bearded man with a green cap</string>
+    <string name="avatar_man_6">Man with a keffiyeh</string>
+    <string name="avatar_woman_1">Woman with a green headscarf</string>
+    <string name="avatar_woman_2">Woman with a pink headscarf</string>
+    <string name="avatar_woman_3">Woman with a navy headscarf and glasses</string>
+    <string name="avatar_woman_4">Woman with a purple patterned headscarf</string>
+    <string name="avatar_woman_5">Woman with an orange headscarf</string>
+    <string name="avatar_woman_6">Woman with a turquoise headscarf</string>
+    <string name="avatar_mosque">Mosque</string>
+    <string name="avatar_crescent">Crescent and star</string>
+    <string name="avatar_tulip">Tulip</string>
+    <string name="avatar_tasbih">Prayer beads</string>
+    <string name="avatar_lantern">Lantern</string>
+    <string name="avatar_quran">Quran on a stand</string>
 </resources>

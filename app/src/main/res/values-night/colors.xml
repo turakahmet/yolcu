@@ -64,4 +64,9 @@
     <color name="color_name_girl_end">#2B2429</color>
     <color name="color_name_girl_stroke">#5E384D</color>
     <color name="color_name_girl_text">#F4A3CB</color>
+
+    <!-- ===== Yan panel ===== -->
+    <color name="color_nav_scrim_start">#F20B2A1F</color>
+    <color name="color_nav_scrim_mid">#E0143C28</color>
+    <color name="color_nav_scrim_end">#BF1E4D2E</color>
 </resources>

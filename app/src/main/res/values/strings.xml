@@ -28,7 +28,7 @@
     <string name="username_edit">Kullanıcı adını gir</string>
     <string name="save">Kaydet</string>
     <string name="cancel">İptal</string>
-    <string name="choose_avatar">Profil resmi seçiniz</string>
+    <string name="choose_avatar">Profil resmini seç</string>
     <string name="gunes_kalan">Güneş doğmasına kalan</string>
     <string name="ogle_kalan">Öğle vaktine kalan</string>
     <string name="ikindi_kalan">İkindi vaktine kalan</string>
@@ -1414,4 +1414,35 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="home_contest_button">Yarışmaya git</string>
     <string name="home_badge_next">Sıradaki rozetin</string>
     <string name="home_badge_progress">%1$d / %2$d rozet</string>
+
+    <!-- Yan panel ve profil resmi -->
+    <string name="nav_section_worship">İbadet</string>
+    <string name="nav_section_explore">Keşfet</string>
+    <string name="nav_name_empty">Adını gir</string>
+    <string name="nav_edit_name_hint">Adını düzenlemek için dokun</string>
+    <string name="nav_points_label">Puan</string>
+    <string name="nav_badges_label">Rozet</string>
+    <string name="nav_badge_count">%1$d / %2$d</string>
+    <string name="avatar_change_hint">Dilediğin zaman değiştirebilirsin</string>
+    <string name="avatar_group_men">Erkek</string>
+    <string name="avatar_group_women">Kadın</string>
+    <string name="avatar_group_symbols">Simgeler</string>
+    <string name="avatar_man_1">Yeşil gömlekli genç</string>
+    <string name="avatar_man_2">Beyaz takkeli, sakallı adam</string>
+    <string name="avatar_man_3">Sarıklı, ak sakallı adam</string>
+    <string name="avatar_man_4">Gözlüklü genç</string>
+    <string name="avatar_man_5">Yeşil takkeli, sakallı adam</string>
+    <string name="avatar_man_6">Kefiyeli adam</string>
+    <string name="avatar_woman_1">Yeşil başörtülü kadın</string>
+    <string name="avatar_woman_2">Pembe başörtülü kadın</string>
+    <string name="avatar_woman_3">Lacivert başörtülü, gözlüklü kadın</string>
+    <string name="avatar_woman_4">Mor desenli başörtülü kadın</string>
+    <string name="avatar_woman_5">Turuncu başörtülü kadın</string>
+    <string name="avatar_woman_6">Turkuaz başörtülü kadın</string>
+    <string name="avatar_mosque">Cami</string>
+    <string name="avatar_crescent">Hilal ve yıldız</string>
+    <string name="avatar_tulip">Lale</string>
+    <string name="avatar_tasbih">Tesbih</string>
+    <string name="avatar_lantern">Kandil</string>
+    <string name="avatar_quran">Rahlede Kur\'ân-ı Kerîm</string>
 </resources>

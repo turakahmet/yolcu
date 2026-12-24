@@ -16,7 +16,6 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -37,7 +36,6 @@ import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
-import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.navigation.NavigationView;
 import com.islamyolu.app.R;
 import com.islamyolu.app.account.sync.AccountSyncScheduler;
@@ -76,7 +74,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     /** Ana Sayfa'da büyük, diğer ekranlarda ince başlık */
     private HomeHeader homeHeader;
     private ActivityMainBinding binding;
-    private TextView imsakTime, gunesTime, ogleTime, ikindiTime, aksamTime, yatsiTime, usernameTextView, kalanSureTextView, toolbarKalanSureLabel, total_user_gold, total_rozet;
+    private TextView imsakTime, gunesTime, ogleTime, ikindiTime, aksamTime, yatsiTime, kalanSureTextView, toolbarKalanSureLabel;
     private LinearLayout imsakTimeLayout, gunesTimeLayout, ogleTimeLayout, ikindiTimeLayout, aksamTimeLayout, yatsiTimeLayout, locationRefreshLayout;
     /** Geri sayım alanı: dokununca aylık vakit takvimi */
     private View remain_time_layout;
@@ -100,9 +98,10 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     private LocationPreferences locationPrefs;
     private UserPreferences userPrefs;
     private ImageButton refreshButton;
-    private ImageView editIcon;
+    private static final String PROFILE_PICTURE_DIALOG = "profilePictureDialog";
     private static final int REQUEST_NOTIFICATION_PERMISSION = 123;
-    private ShapeableImageView userAvatar;
+    /** Yan panelin başlığı: profil, puan, rozet */
+    private DrawerHeader drawerHeader;
     private SoundManager sounds;
     private BadgeService badgeService;
     private PointsService pointsService;
@@ -241,47 +240,41 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+        // NavigationUI, ayrı pencere açan satırlarda (Takvim, Dini Günler, Ayarlar) paneli açık bırakır
+        navigationView.setNavigationItemSelectedListener(item -> {
+            boolean selected = NavigationUI.onNavDestinationSelected(item, navController);
+            drawer.closeDrawer(GravityCompat.START);
+            return selected;
+        });
 
         // Büyük başlık yalnızca Ana Sayfa'da; diğer ekranlarda ince çubuk
         homeHeader = new HomeHeader(this, binding.appBarMain.toolbar, prayerTimesPanel::setOnHeader);
-        navController.addOnDestinationChangedListener((controller, destination, arguments) ->
-                homeHeader.setExpanded(destination.getId() == R.id.nav_dashboard));
+        navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
+            homeHeader.setExpanded(destination.getId() == R.id.nav_dashboard);
+            // NavigationUI yalnızca üst düzey satırları işaretler; gruplar içindekiler burada
+            if (navigationView.getMenu().findItem(destination.getId()) != null) {
+                navigationView.setCheckedItem(destination.getId());
+            }
+        });
 
+        drawerHeader = new DrawerHeader(navigationView, userPrefs, new DrawerHeader.Listener() {
+            @Override
+            public void onEditAvatar() {
+                sounds.play(AppSound.COMMON_BUTTON);
+                if (getSupportFragmentManager().findFragmentByTag(PROFILE_PICTURE_DIALOG) == null) {
+                    new ProfilePictureDialogFragment().show(getSupportFragmentManager(), PROFILE_PICTURE_DIALOG);
+                }
+            }
 
-        // NavigationView'in header'ından View'leri bulma
-        View headerView = navigationView.getHeaderView(0); // Header layout'a erişim
-        usernameTextView = headerView.findViewById(R.id.username); // Username TextView
-        editIcon = headerView.findViewById(R.id.editIcon);
-        userAvatar = headerView.findViewById(R.id.user_avatar);
-        total_user_gold = headerView.findViewById(R.id.total_user_gold);
+            @Override
+            public void onEditName() {
+                showEditDialog();
+            }
+        });
         // Menüdeki puan, bakiye her değiştiğinde (oyun, eşitleme, giriş/çıkış) güncellenir
         pointsService.observeBalance().observe(this, balance ->
-                total_user_gold.setText(PointsFormat.format(balance != null ? balance : pointsService.balance())));
-        total_rozet = headerView.findViewById(R.id.total_rozet);
-
-
-        // Edit icon click listener
-        String savedUsername = userPrefs.getUsername(getString(R.string.defaultUserName));
-        // Kaydedilen kullanıcı adını TextView'e ata
-        usernameTextView.setText(savedUsername);
-        // Daha önce kaydedilmiş avatarı yükleme
-        String savedName = userPrefs.getAvatarName(Avatar.MAN_1.name());
-        Avatar savedAvatar = Avatar.fromName(savedName);
-        userAvatar.setImageResource(savedAvatar.getResId());
-
-        editIcon.setOnClickListener(v -> {
-            if (savedUsername.equals(getString(R.string.defaultUserName))) {
-                usernameTextView.setText("");
-            }
-            showEditDialog();
-        });
-
-        userAvatar.setOnClickListener(v -> {
-            sounds.play(AppSound.COMMON_BUTTON);
-            ProfilePictureDialogFragment dialogFragment = new ProfilePictureDialogFragment();
-            dialogFragment.show(getSupportFragmentManager(), "profilePictureDialog");
-            dialogFragment.setCancelable(false);
-        });
+                drawerHeader.setPoints(PointsFormat.format(balance != null ? balance : pointsService.balance())));
+        drawerHeader.setBadges(0, badgeService.getBadges().size());
 
         // DrawerLayout'a DrawerListener ekleyin
         drawer.addDrawerListener(new DrawerLayout.DrawerListener() {
@@ -292,12 +285,14 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
             @Override
             public void onDrawerOpened(@NonNull View drawerView) {
-                total_user_gold.setText(PointsFormat.format(pointsService.balance()));
+                drawerHeader.refreshProfile();
+                drawerHeader.setPoints(PointsFormat.format(pointsService.balance()));
+                int badgeTotal = badgeService.getBadges().size();
                 ValueAnimator animator = ValueAnimator.ofInt(0, badgeService.getEnabledBadgeCount());
-                animator.setDuration(1000); //
+                animator.setDuration(1000);
                 animator.addUpdateListener(animation -> {
                     // TextView'de sayıyı yavaş yavaş artırarak göster
-                    total_rozet.setText(animation.getAnimatedValue().toString());
+                    drawerHeader.setBadges((int) animation.getAnimatedValue(), badgeTotal);
                 });
                 animator.start();
             }
@@ -306,7 +301,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
             public void onDrawerClosed(@NonNull View drawerView) {
                 // NavigationView kapandığında yapılacak işlemler
                 Log.d("MainActivity", "Navigation kapandı");
-                total_rozet.setText("0");
+                drawerHeader.setBadges(0, badgeService.getBadges().size());
             }
 
             @Override
@@ -511,7 +506,8 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
     private void showEditDialog() {
         final EditText editText = new EditText(this);
-        editText.setText(usernameTextView.getText().toString());
+        // Ad girilmemişse kutu boş açılır (varsayılan metin ad gibi yazılmaz)
+        editText.setText(userPrefs.getUsername(""));
 
         // Tek satırda yazma ve maksimum karakter sayısını ayarlama
         editText.setSingleLine(true); // Tek satırda yazılmasını sağlar
@@ -526,9 +522,8 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
                     if (newUsername.isEmpty()) {
                         Toast.makeText(MainActivity.this, R.string.unvalid_username, Toast.LENGTH_SHORT).show();
                     } else {
-                        usernameTextView.setText(newUsername);
-
                         userPrefs.setUsername(newUsername);
+                        drawerHeader.refreshProfile();
                         // Hesaplı kullanıcıda yeni ad buluta da yazılır (misafirde iş hemen biter)
                         AccountSyncScheduler.requestPush(this);
 
@@ -575,9 +570,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         sounds.play(AppSound.COMMON_BUTTON);
 
         userPrefs.setAvatarName(avatar.name());
-
-        // Avatar göster
-        userAvatar.setImageResource(avatar.getResId());
+        drawerHeader.refreshProfile();
     }
 
     @Override

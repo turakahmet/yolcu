@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profil resmi (uygulama için çizildi); yuvarlak kırpmayı gösteren görünüm yapar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path android:pathData="M0,0H120V120H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#9CCFB9"
+                android:endX="0"
+                android:endY="120"
+                android:startColor="#D9EFE6"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#7A4A2A"
+        android:pathData="M26 104L60 78L94 104L86 108L60 88L34 108Z" />
+    <path
+        android:fillColor="#9A6238"
+        android:pathData="M34 74L60 94L86 74L92 78L60 103L28 78Z" />
+    <path
+        android:fillColor="#FFFDF6"
+        android:pathData="M60 46C48 36 32 35 18 40V76C32 71 48 73 60 83Z" />
+    <path
+        android:fillColor="#F6EED6"
+        android:pathData="M60 46C72 36 88 35 102 40V76C88 71 72 73 60 83Z" />
+    <path
+        android:pathData="M60 46V83"
+        android:strokeColor="#D9B45F"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M26 48C36 46 46 48 53 53M26 56C36 54 46 56 53 61M26 64C36 62 46 64 53 69M94 48C84 46 74 48 67 53M94 56C84 54 74 56 67 61M94 64C84 62 74 64 67 69"
+        android:strokeAlpha="0.7"
+        android:strokeColor="#2E7D32"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FBC02D"
+        android:pathData="M60 14L63 21.5L71 22L65 27L67 35L60 30.5L53 35L55 27L49 22L57 21.5Z" />
+</vector>

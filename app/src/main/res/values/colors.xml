@@ -164,4 +164,10 @@
     <!-- Rozet kartı -->
     <color name="color_badge_glow">#26FBC02D</color>
     <color name="color_badge_caption">#FFD866</color>
+
+    <!-- ===== Yan panel ===== -->
+    <color name="color_nav_scrim_start">#F20F3D2E</color>
+    <color name="color_nav_scrim_mid">#D91C5636</color>
+    <color name="color_nav_scrim_end">#B32E7D32</color>
+    <color name="color_nav_stat">#4D0B2F24</color>
 </resources>

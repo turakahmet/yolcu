@@ -176,13 +176,83 @@
         <item name="android:shadowDy">2</item>
         <item name="android:shadowRadius">6</item>
     </style>
+    <!-- ===== Yan panel ve profil resmi ===== -->
+    <style name="ShapeAppearance.Yolcu.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="ShapeAppearance.Yolcu.NavHeader" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">0dp</item>
+        <item name="cornerSizeTopRight">0dp</item>
+        <item name="cornerSizeBottomLeft">24dp</item>
+        <item name="cornerSizeBottomRight">24dp</item>
+    </style>
+    <style name="ShapeAppearance.Yolcu.NavItem" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">15dp</item>
+    </style>
+    <style name="ShapeAppearance.Yolcu.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">26dp</item>
+        <item name="cornerSizeTopRight">26dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+    <style name="TextAppearance.Yolcu.NavItem" parent="TextAppearance.MaterialComponents.Subtitle2">
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.Yolcu.NavSection" parent="TextAppearance.MaterialComponents.Subtitle2">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.03</item>
+    </style>
+    <style name="NavHeaderStat">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_nav_stat</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+    </style>
+    <style name="NavHeaderStatTexts">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="NavHeaderStatValue">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/color_on_header</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="NavHeaderStatLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/color_on_header</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Widget.Yolcu.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">@color/color_background</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Yolcu.Sheet</item>
+    </style>
+    <style name="ThemeOverlay.Yolcu.BottomSheet" parent="ThemeOverlay.MaterialComponents.DayNight.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Yolcu.BottomSheet</item>
+    </style>
     <style name="HomeWeatherDayDivider">
         <item name="android:layout_width">1dp</item>
         <item name="android:layout_height">36dp</item>
         <item name="android:background">@color/color_header_glass_stroke</item>
     </style>
-    <!-- Yeşil cam panel (tarih, hava, hadis): dolgu bg_glass_panel içteki FrameLayout'ta; köşe motifi
-         yalnızca tarih ve hadis kartlarında. Vakit şeridi aynı görünümü bg_home_glass ile alır. -->
+    <!-- Ana Sayfa kart stilleri; HomeGlassCorner hadis kartının altın köşe motifidir -->
     <style name="HomeGlassPanel">
         <item name="cardBackgroundColor">@android:color/transparent</item>
         <item name="cardCornerRadius">18dp</item>

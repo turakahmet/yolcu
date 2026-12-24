@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profil resmi (uygulama için çizildi); yuvarlak kırpmayı gösteren görünüm yapar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path android:pathData="M0,0H120V120H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#A9C9E4"
+                android:endX="0"
+                android:endY="120"
+                android:startColor="#D9E8F5"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#EFC3A3"
+        android:pathData="M50 68H70V88C70 97 50 97 50 88Z" />
+    <path
+        android:fillColor="#4A6078"
+        android:pathData="M12 124C12 98 34 88 60 88C86 88 108 98 108 124Z" />
+    <path
+        android:fillColor="#33475C"
+        android:pathData="M46 89.5C48 100 72 100 74 89.5L80 91C76 108 44 108 40 91Z" />
+    <path
+        android:fillColor="#EFC3A3"
+        android:pathData="M34,55a4.5,4.5 0 1,0 9,0a4.5,4.5 0 1,0 -9,0Z" />
+    <path
+        android:fillColor="#EFC3A3"
+        android:pathData="M77,55a4.5,4.5 0 1,0 9,0a4.5,4.5 0 1,0 -9,0Z" />
+    <path
+        android:fillColor="#FADCC4"
+        android:pathData="M39 46C39 30 48 24 60 24C72 24 81 30 81 46V56C81 70 71 79 60 79C49 79 39 70 39 56Z" />
+    <path
+        android:fillColor="#E9E7E3"
+        android:pathData="M39 53C39.5 60 43 63.5 48 63.5C52 63.5 56 62.5 60 62.5C64 62.5 68 63.5 72 63.5C77 63.5 80.5 60 81 53C83 72 74 85 60 85C46 85 37 72 39 53Z" />
+    <path
+        android:fillColor="#B0604F"
+        android:pathData="M53.5 67.5Q60 65.5 66.5 67.5Q60 73.5 53.5 67.5Z" />
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M43 27C43 15 50 10 60 10C70 10 77 15 77 27Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35 41C29 31 38 21 60 21C82 21 91 31 85 41C74 35.5 46 35.5 35 41Z" />
+    <path
+        android:pathData="M37 33C50 23.5 68 26 84 35"
+        android:strokeColor="#CFD6DC"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M42 27C54 24 72 28 83 38"
+        android:strokeColor="#CFD6DC"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M47.5 47.5Q51.5 45 55.5 47"
+        android:strokeColor="#D7D3CC"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M64.5 47Q68.5 45 72.5 47.5"
+        android:strokeColor="#D7D3CC"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#2E241E"
+        android:pathData="M49.5,54a2.3,2.8 0 1,0 4.6,0a2.3,2.8 0 1,0 -4.6,0Z" />
+    <path
+        android:fillColor="#2E241E"
+        android:pathData="M65.9,54a2.3,2.8 0 1,0 4.6,0a2.3,2.8 0 1,0 -4.6,0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51.8,53a0.8,0.8 0 1,0 1.6,0a0.8,0.8 0 1,0 -1.6,0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M68.2,53a0.8,0.8 0 1,0 1.6,0a0.8,0.8 0 1,0 -1.6,0Z" />
+    <path
+        android:pathData="M60 56.5Q58.2 61 60.8 61.5"
+        android:strokeColor="#DDAA8A"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillAlpha="0.5"
+        android:fillColor="#F0A08A"
+        android:pathData="M43.4,61.5a3.6,2.4 0 1,0 7.2,0a3.6,2.4 0 1,0 -7.2,0Z" />
+    <path
+        android:fillAlpha="0.5"
+        android:fillColor="#F0A08A"
+        android:pathData="M69.4,61.5a3.6,2.4 0 1,0 7.2,0a3.6,2.4 0 1,0 -7.2,0Z" />
+</vector>

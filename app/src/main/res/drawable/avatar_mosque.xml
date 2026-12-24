@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profil resmi (uygulama için çizildi); yuvarlak kırpmayı gösteren görünüm yapar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path android:pathData="M0,0H120V120H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#0F3D2E"
+                android:endX="0"
+                android:endY="120"
+                android:startColor="#1E5A46"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FBC02D"
+        android:pathData="M83,28a9,9 0 1,0 18,0a9,9 0 1,0 -18,0Z" />
+    <path
+        android:fillColor="#1A5341"
+        android:pathData="M88,25a8,8 0 1,0 16,0a8,8 0 1,0 -16,0Z" />
+    <path
+        android:fillColor="#0A2C21"
+        android:pathData="M0 96H120V120H0Z" />
+    <path
+        android:fillColor="#F6F2E4"
+        android:pathData="M36 96V70H84V96Z" />
+    <path
+        android:fillColor="#4FA585"
+        android:pathData="M34 70C34 52 50 48 60 36C70 48 86 52 86 70Z" />
+    <path
+        android:pathData="M60 36V28"
+        android:strokeColor="#FBC02D"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FBC02D"
+        android:pathData="M57.5,26a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0Z" />
+    <path
+        android:fillColor="#F6F2E4"
+        android:pathData="M20 96V50L25 40L30 50V96ZM90 96V50L95 40L100 50V96Z" />
+    <path
+        android:fillColor="#D9B45F"
+        android:pathData="M18 58H32V61H18ZM88 58H102V61H88Z" />
+    <path
+        android:fillColor="#1E5A46"
+        android:pathData="M53 96V84C53 78 57 75 60 72C63 75 67 78 67 84V96Z" />
+    <path
+        android:fillColor="#1E5A46"
+        android:pathData="M41 88V80C41 76 44 75 45 73C46 75 49 76 49 80V88ZM71 88V80C71 76 74 75 75 73C76 75 79 76 79 80V88Z" />
+</vector>
