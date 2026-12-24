@@ -81,7 +81,11 @@
             android:name=".prayertimes.ui.CitySelectionActivity"
             android:label="@string/city_selection_title" />
         <activity android:name=".game.InfoGameActivity" />
-        <activity android:name=".game.WordGameActivity" />
+        <!-- adjustResize: klavye Onayla düğmesini örtmesin -->
+        <activity
+            android:name=".game.WordGameActivity"
+            android:theme="@style/Theme.Yolcu.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".game.MatchesGameActivity" />
         <activity android:name=".game.GenericGameActivity" />
         <activity android:name=".ibadet.KirkHadisActivity" />

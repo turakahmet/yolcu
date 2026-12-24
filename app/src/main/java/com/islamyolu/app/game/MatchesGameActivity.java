@@ -31,6 +31,7 @@ import com.islamyolu.app.Service.BadgeService;
 import com.islamyolu.app.points.PointsFormat;
 import com.islamyolu.app.points.PointsRule;
 import com.islamyolu.app.points.PointsService;
+import com.islamyolu.app.theme.SystemBars;
 import com.islamyolu.app.sound.AppSound;
 import com.islamyolu.app.sound.SoundManager;
 
@@ -70,6 +71,7 @@ public class MatchesGameActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SystemBars.enablePlainScreen(this);
         setContentView(R.layout.activity_matches_game);
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
@@ -182,6 +184,7 @@ public class MatchesGameActivity extends AppCompatActivity {
     }
 
     private void startTimer() {
+        stopTimer(); // İki kez başlatılırsa süre çift hızda akmasın
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {

@@ -21,6 +21,7 @@ import android.util.Log;
 import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.GridLayout;
@@ -43,6 +44,7 @@ import com.islamyolu.app.points.InsufficientPointsDialog;
 import com.islamyolu.app.points.PointsFormat;
 import com.islamyolu.app.points.PointsRule;
 import com.islamyolu.app.points.PointsService;
+import com.islamyolu.app.theme.SystemBars;
 import com.islamyolu.app.sound.AppSound;
 import com.islamyolu.app.sound.SoundManager;
 import com.islamyolu.app.Utils.APIClient;
@@ -81,6 +83,8 @@ public class WordGameActivity extends AppCompatActivity {
     private ImageView gifImageView;
     private TextView gifImageSuccessViewLabel;
     private int profit = 0;
+    /** Gecikmeli oyun adımları; arka plana geçince kaybolmaz. */
+    private final GameStepScheduler steps = new GameStepScheduler();
     private boolean harfAlindimiRozet = false;
     private boolean jokerKullanmamaRozet = true;
     private int toplamAcilanHarfSayisi = 0;
@@ -90,7 +94,10 @@ public class WordGameActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SystemBars.enablePlainScreen(this);
         setContentView(R.layout.activity_word_game);
+        // Klavye açılınca içerik yukarı sığar; Onayla ve harf jokeri klavyenin üstünde kalır
+        SystemBars.padScreenWithKeyboard(findViewById(R.id.wordGameRoot));
         // ActionBar'ı gizle
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
@@ -162,6 +169,9 @@ public class WordGameActivity extends AppCompatActivity {
         apiService.getAllQuestionList().enqueue(new Callback<List<Question>>() {
             @Override
             public void onResponse(@NonNull Call<List<Question>> call, @NonNull Response<List<Question>> response) {
+                if (isFinishing() || isDestroyed()) {
+                    return; // Yanıt gelmeden ekran kapandı
+                }
                 if (response.isSuccessful() && response.body() != null) {
                     questionList = response.body();
                     prepareQuestions();
@@ -173,6 +183,9 @@ public class WordGameActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(@NonNull Call<List<Question>> call, @NonNull Throwable t) {
+                if (isFinishing() || isDestroyed()) {
+                    return; // Yanıt gelmeden ekran kapandı
+                }
                 Log.d("servis hata", Objects.requireNonNull(t.getMessage()));
                 loadingDialog.dismiss();
             }
@@ -199,7 +212,18 @@ public class WordGameActivity extends AppCompatActivity {
 
     }
 
+    @Override
+    protected void onDestroy() {
+        if (loadingDialog != null) {
+            loadingDialog.dismiss();
+        }
+        steps.cancel();
+        super.onDestroy();
+    }
+
     private void startTimer() {
+        stopTimer(); // İki kez başlatılırsa süre çift hızda akmasın
+        steps.resume(); // Arka plandayken bekletilen adım (sonraki soru vb.) kaldığı yerden sürer
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -219,7 +243,8 @@ public class WordGameActivity extends AppCompatActivity {
     private boolean gameEnded = false;
 
     private void stopTimer() {
-        handler.removeCallbacksAndMessages(null);  // Tüm gecikmeli işlemleri iptal eder
+        handler.removeCallbacksAndMessages(null);
+        steps.pause(); // Bekleyen oyun adımı silinmez, yalnızca bekletilir
     }
 
     // Activity kapanırken zamanlayıcıyı durdurun
@@ -241,6 +266,7 @@ public class WordGameActivity extends AppCompatActivity {
     @SuppressLint("SetTextI18n")
     private void endGamePopup(boolean sureDoldumu, boolean yarismaKazandiMi, boolean cikisYapildi) {
         stopTimer();
+        steps.cancel();
         gameEnded = true;
         mDialog = new Dialog(WordGameActivity.this);
         mDialog.setContentView(R.layout.end_game_popup);
@@ -379,6 +405,7 @@ public class WordGameActivity extends AppCompatActivity {
 
             EditText answerBox = new EditText(this);
             answerBox.setHint("_"); // Boşluk
+            answerBox.setHintTextColor(Color.GRAY); // Kutular iki temada da beyaz; çizgi koyu temada da görünsün
             answerBox.setBackgroundResource(R.drawable.hexagon);
             answerBox.setLayoutParams(new GridLayout.LayoutParams());
             answerBox.setMaxWidth(100);
@@ -396,6 +423,12 @@ public class WordGameActivity extends AppCompatActivity {
                 answerBox.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS); // Büyük harf karakter girişi
             }
 
+            // Klavyenin onay tuşu Onayla düğmesiyle aynı işi yapar
+            answerBox.setImeOptions(EditorInfo.IME_ACTION_DONE);
+            answerBox.setOnEditorActionListener((v, actionId, event) -> {
+                checkAnswer();
+                return true;
+            });
 
             // Odaklanma durumunu dinlemek için OnFocusChangeListener ekleyin
             answerBox.setOnFocusChangeListener((v, hasFocus) -> {
@@ -494,6 +527,7 @@ public class WordGameActivity extends AppCompatActivity {
 
     private void resetButtonColors() {
         letterJokerButton.setEnabled(true);
+        costCoinLayout.setEnabled(true);
         confirmButton.setEnabled(true);
         costCoinLayout.setAlpha(1.0f);
         confirmButtonLayout.setAlpha(1.0f);
@@ -502,6 +536,9 @@ public class WordGameActivity extends AppCompatActivity {
     }
 
     private void checkAnswer() {
+        if (!confirmButton.isEnabled()) {
+            return; // Soru cevaplandı; klavyedeki onay tuşu ikinci kez puan vermez
+        }
         StringBuilder userAnswer = new StringBuilder();
         for (int i = 0; i < answerGrid.getChildCount(); i++) {
             EditText editText = (EditText) answerGrid.getChildAt(i);
@@ -577,7 +614,7 @@ public class WordGameActivity extends AppCompatActivity {
 
 
     private void nextQuestionWithDelay() {
-        handler.postDelayed(() -> {
+        steps.schedule(() -> {
             resetButtonColors();
             prepareQuestionByWordGame();
         }, 2000);

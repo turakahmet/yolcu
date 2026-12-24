@@ -42,6 +42,7 @@ import com.islamyolu.app.points.InsufficientPointsDialog;
 import com.islamyolu.app.points.PointsFormat;
 import com.islamyolu.app.points.PointsRule;
 import com.islamyolu.app.points.PointsService;
+import com.islamyolu.app.theme.SystemBars;
 import com.islamyolu.app.sound.AppSound;
 import com.islamyolu.app.sound.SoundManager;
 import com.islamyolu.app.Utils.APIClient;
@@ -73,6 +74,8 @@ public class GenericGameActivity extends AppCompatActivity {
     private boolean jokerHintUsed = false;
     private boolean jokerDoubleUsed = false;
     private boolean firstAnswerSelected = false;
+    /** Gecikmeli oyun adımları; arka plana geçince kaybolmaz. */
+    private final GameStepScheduler steps = new GameStepScheduler();
 
 
     /** Soru cevaplandı mı; aynı soruya ikinci kez puan verilmesini ve soru atlamayı engeller. */
@@ -104,6 +107,7 @@ public class GenericGameActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SystemBars.enablePlainScreen(this);
         setContentView(R.layout.activity_generic_game); // XML dosyanızın adını uygun şekilde güncelleyin
         // ActionBar'ı gizle
         if (getSupportActionBar() != null) {
@@ -207,6 +211,9 @@ public class GenericGameActivity extends AppCompatActivity {
         apiService.getAllQuestionList().enqueue(new Callback<List<Question>>() {
             @Override
             public void onResponse(@NonNull Call<List<Question>> call, @NonNull Response<List<Question>> response) {
+                if (isFinishing() || isDestroyed()) {
+                    return; // Yanıt gelmeden ekran kapandı
+                }
                 if (response.isSuccessful() && response.body() != null) {
                     questionList = response.body();
                     prepareQuestions();
@@ -218,6 +225,9 @@ public class GenericGameActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(@NonNull Call<List<Question>> call, @NonNull Throwable t) {
+                if (isFinishing() || isDestroyed()) {
+                    return; // Yanıt gelmeden ekran kapandı
+                }
                 Log.d("servis hata", Objects.requireNonNull(t.getMessage()));
                 loadingDialog.dismiss();
             }
@@ -319,7 +329,7 @@ public class GenericGameActivity extends AppCompatActivity {
             }
 
             // 3 saniye bekle ve sonraki soruya geç
-            handler.postDelayed(() -> {
+            steps.schedule(() -> {
                 resetButtonColors();
                 currentQuestionIndex++;
                 dogruCevapSayisi.setText(String.valueOf(dogruYanit));
@@ -456,9 +466,9 @@ public class GenericGameActivity extends AppCompatActivity {
         selectedButton.setBackgroundColor(ContextCompat.getColor(this, R.color.wrongAnswer)); // Yanlış cevap seçilen buton
         highlightCorrectAnswer(currentQuestion);
         if (currentQuestion.getZorlukSeviyesi() >= 2) {
-            handler.postDelayed(() -> hataliCevapPopup(currentQuestion), 2000);
+            steps.schedule(() -> hataliCevapPopup(currentQuestion), 2000);
         } else {
-            handler.postDelayed(() -> endGamePopup(currentQuestion, false, false, false, true), 2000);
+            steps.schedule(() -> endGamePopup(currentQuestion, false, false, false, true), 2000);
         }
     }
 
@@ -584,6 +594,8 @@ public class GenericGameActivity extends AppCompatActivity {
     }
 
     private void startTimer() {
+        stopTimer(); // İki kez başlatılırsa süre çift hızda akmasın
+        steps.resume(); // Arka plandayken bekletilen adım (sonraki soru vb.) kaldığı yerden sürer
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -600,7 +612,8 @@ public class GenericGameActivity extends AppCompatActivity {
     }
 
     private void stopTimer() {
-        handler.removeCallbacksAndMessages(null);  // Tüm gecikmeli işlemleri iptal eder
+        handler.removeCallbacksAndMessages(null);
+        steps.pause(); // Bekleyen oyun adımı silinmez, yalnızca bekletilir
     }
 
     // Activity kapanırken zamanlayıcıyı durdurun
@@ -733,8 +746,12 @@ public class GenericGameActivity extends AppCompatActivity {
 
     @SuppressLint("SetTextI18n")
     private void endGamePopup(Question currentQuestion, boolean sureDoldumu, boolean yarismaKazandiMi, boolean cikisYapildi, boolean yanlisCevapMi) {
+        if (fDialog != null && fDialog.isShowing()) {
+            fDialog.dismiss(); // Devam teklifi oyun sonu penceresinin altında açık kalmasın
+        }
         // Yeni bir Dialog oluştur
         stopTimer();
+        steps.cancel();
         gameEnded = true;
         mDialog = new Dialog(GenericGameActivity.this);
         mDialog.setContentView(R.layout.end_game_popup);
@@ -864,7 +881,7 @@ public class GenericGameActivity extends AppCompatActivity {
 
     // 3 saniye bekle ve sonraki soruya geç
     private void nextQuestionWithDelay() {
-        handler.postDelayed(() -> {
+        steps.schedule(() -> {
             resetButtonColors();
             currentQuestionIndex++;
             dogruCevapSayisi.setText(String.valueOf(dogruYanit));
@@ -874,7 +891,7 @@ public class GenericGameActivity extends AppCompatActivity {
 
     // 3 saniye bekle ve sonraki soruya geç
     private void nextQuestionFailAnswer() {
-        handler.postDelayed(() -> {
+        steps.schedule(() -> {
             resetButtonColors();
             currentQuestionIndex++;
             showQuestion();
@@ -883,7 +900,11 @@ public class GenericGameActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        if (loadingDialog != null) {
+            loadingDialog.dismiss();
+        }
         super.onDestroy();
         handler.removeCallbacksAndMessages(null); // Handler'ı temizle
+        steps.cancel();
     }
 }

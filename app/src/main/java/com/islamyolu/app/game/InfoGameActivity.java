@@ -40,6 +40,7 @@ import com.islamyolu.app.points.InsufficientPointsDialog;
 import com.islamyolu.app.points.PointsFormat;
 import com.islamyolu.app.points.PointsRule;
 import com.islamyolu.app.points.PointsService;
+import com.islamyolu.app.theme.SystemBars;
 import com.islamyolu.app.sound.AppSound;
 import com.islamyolu.app.sound.SoundManager;
 import com.islamyolu.app.Utils.APIClient;
@@ -72,6 +73,8 @@ public class InfoGameActivity extends AppCompatActivity {
     private boolean jokerHintUsed = false;
     private boolean jokerDoubleUsed = false;
     private boolean firstAnswerSelected = false;
+    /** Gecikmeli oyun adımları; arka plana geçince kaybolmaz. */
+    private final GameStepScheduler steps = new GameStepScheduler();
 
     /** Soru cevaplandı mı; aynı soruya ikinci kez puan verilmesini ve soru atlamayı engeller. */
     private boolean questionResolved = false;
@@ -91,11 +94,14 @@ public class InfoGameActivity extends AppCompatActivity {
     private BadgeService badgeService;
     private boolean jokerKullanmamaRozet = true;
     private int profit = 0;
+    /** Doğru cevaplanan soru sayısı; puanla geçilen sorular sayılmaz (seviye ve rozetler buna bakar). */
+    private int dogruYanit = 0;
     private boolean isAnimationRunning = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SystemBars.enablePlainScreen(this);
         setContentView(R.layout.activity_info_game); // XML dosyanızın adını uygun şekilde güncelleyin
         // ActionBar'ı gizle
         if (getSupportActionBar() != null) {
@@ -187,6 +193,9 @@ public class InfoGameActivity extends AppCompatActivity {
         apiService.getAllQuestionList().enqueue(new Callback<List<Question>>() {
             @Override
             public void onResponse(@NonNull Call<List<Question>> call, @NonNull Response<List<Question>> response) {
+                if (isFinishing() || isDestroyed()) {
+                    return; // Yanıt gelmeden ekran kapandı
+                }
                 if (response.isSuccessful() && response.body() != null) {
                     questionList = response.body();
                     prepareQuestions();
@@ -198,6 +207,9 @@ public class InfoGameActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(@NonNull Call<List<Question>> call, @NonNull Throwable t) {
+                if (isFinishing() || isDestroyed()) {
+                    return; // Yanıt gelmeden ekran kapandı
+                }
                 Log.d("servis hata", Objects.requireNonNull(t.getMessage()));
                 loadingDialog.dismiss();
             }
@@ -268,14 +280,18 @@ public class InfoGameActivity extends AppCompatActivity {
 
             // Doğru cevabın indeksini bul
             correctAnswerIndex = options.indexOf(currentQuestion.getDogruCevap()); // Yeni doğru cevabın indeksini al
-            // StepView'i güncelle
-            stepView.go(currentQuestionIndex, true); // Mevcut soru adımını güncelle (sarı renk)
+            // Adım yalnızca doğru cevapla ilerler; puanla geçilen soru yeşil tik almaz
+            if (stepView.getCurrentStep() != dogruYanit) {
+                stepView.go(dogruYanit, true);
+            }
 
             setupOptionClickListeners(currentQuestion);
         } else {
             // Soru bittiğinde ana menüye dön
             endGamePopup(null, false, true, false);
-            stepView.done(true);
+            if (dogruYanit == finalQuestions.size()) {
+                stepView.done(true);
+            }
 
         }
     }
@@ -311,7 +327,7 @@ public class InfoGameActivity extends AppCompatActivity {
             }
 
             // 3 saniye bekle ve sonraki soruya geç
-            handler.postDelayed(() -> {
+            steps.schedule(() -> {
                 resetButtonColors();
                 currentQuestionIndex++;
                 showQuestion();
@@ -348,6 +364,7 @@ public class InfoGameActivity extends AppCompatActivity {
         }
         goldAnimation();
         saveGoldAmountText();
+        dogruYanit++;
         validationRozet(false);
     }
 
@@ -410,10 +427,10 @@ public class InfoGameActivity extends AppCompatActivity {
     }
 
     private void validationRozet(boolean yarismaKazandiMi) {
-        if (stepView.getCurrentStep() == 2) {
+        if (dogruYanit == 3) {
             badgeService.enableBadge(BadgeType.BILGI_YARISMA_1);
         }
-        if (stepView.getCurrentStep() == 9) {
+        if (dogruYanit == 10) {
             badgeService.enableBadge(BadgeType.BILGI_YARISMA_2);
         }
         if (yarismaKazandiMi && timeLeft >= 20) {
@@ -432,9 +449,9 @@ public class InfoGameActivity extends AppCompatActivity {
         selectedButton.setBackgroundColor(ContextCompat.getColor(this, R.color.wrongAnswer)); // Yanlış cevap seçilen buton
         highlightCorrectAnswer(currentQuestion);
         if (currentQuestion.getZorlukSeviyesi() >= 2) {
-            handler.postDelayed(() -> hataliCevapPopup(currentQuestion), 2000);
+            steps.schedule(() -> hataliCevapPopup(currentQuestion), 2000);
         } else {
-            handler.postDelayed(() -> endGamePopup(currentQuestion, false, false, false), 2000);
+            steps.schedule(() -> endGamePopup(currentQuestion, false, false, false), 2000);
         }
     }
 
@@ -560,6 +577,8 @@ public class InfoGameActivity extends AppCompatActivity {
     }
 
     private void startTimer() {
+        stopTimer(); // İki kez başlatılırsa süre çift hızda akmasın
+        steps.resume(); // Arka plandayken bekletilen adım (sonraki soru vb.) kaldığı yerden sürer
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -576,7 +595,8 @@ public class InfoGameActivity extends AppCompatActivity {
     }
 
     private void stopTimer() {
-        handler.removeCallbacksAndMessages(null);  // Tüm gecikmeli işlemleri iptal eder
+        handler.removeCallbacksAndMessages(null);
+        steps.pause(); // Bekleyen oyun adımı silinmez, yalnızca bekletilir
     }
 
     // Activity kapanırken zamanlayıcıyı durdurun
@@ -711,6 +731,7 @@ public class InfoGameActivity extends AppCompatActivity {
         }
         // Yeni bir Dialog oluştur
         stopTimer();
+        steps.cancel();
         gameEnded = true;
         mDialog = new Dialog(InfoGameActivity.this);
         mDialog.setContentView(R.layout.end_game_popup);
@@ -745,24 +766,20 @@ public class InfoGameActivity extends AppCompatActivity {
             imagePopUp.setImageResource(R.drawable.leave);
         }
 
-        if (stepView.getCurrentStep() == 0 && Boolean.FALSE.equals(sureDoldumu) && Boolean.FALSE.equals(yarismaKazandiMi) && Boolean.FALSE.equals(cikisYapildi)) {
+        if (dogruYanit == 0 && Boolean.FALSE.equals(sureDoldumu) && Boolean.FALSE.equals(yarismaKazandiMi) && Boolean.FALSE.equals(cikisYapildi)) {
             sounds.play(AppSound.FAILURE);
             imagePopUp.setImageResource(R.drawable.incorrect);
         }
-        int currentStep;
         if (Boolean.TRUE.equals(yarismaKazandiMi) && Boolean.FALSE.equals(cikisYapildi)) {
             sounds.play(AppSound.WIN_GAME);
             imagePopUp.setImageResource(R.drawable.winner);
             hitpouptext.setText(getString(R.string.winnerLabel));
-            currentStep = stepView.getCurrentStep() + 1;
             validationRozet(true);
-        } else {
-            currentStep = stepView.getCurrentStep();
         }
 
         TextView correctAnswerCount = mDialog.findViewById(R.id.correctAnswerCount);
         // ValueAnimator ile 0'dan correctAnswers sayısına kadar animasyon oluştur
-        ValueAnimator animator = ValueAnimator.ofInt(0, currentStep);
+        ValueAnimator animator = ValueAnimator.ofInt(0, dogruYanit);
 
         animator.setDuration(1800); // Animasyon süresi (2000ms = 2 saniye)
         animator.addUpdateListener(animation -> {
@@ -844,7 +861,7 @@ public class InfoGameActivity extends AppCompatActivity {
 
     // 3 saniye bekle ve sonraki soruya geç
     private void nextQuestionWithDelay() {
-        handler.postDelayed(() -> {
+        steps.schedule(() -> {
             resetButtonColors();
             currentQuestionIndex++;
             showQuestion();
@@ -853,7 +870,7 @@ public class InfoGameActivity extends AppCompatActivity {
 
     // 3 saniye bekle ve sonraki soruya geç
     private void nextQuestionFailAnswer() {
-        handler.postDelayed(() -> {
+        steps.schedule(() -> {
             resetButtonColors();
             // Doğru cevap az önce gösterildi; aynı soru tekrar sorulmaz (GenericGame ile aynı)
             currentQuestionIndex++;
@@ -863,7 +880,11 @@ public class InfoGameActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        if (loadingDialog != null) {
+            loadingDialog.dismiss();
+        }
         super.onDestroy();
         handler.removeCallbacksAndMessages(null); // Handler'ı temizle
+        steps.cancel();
     }
 }

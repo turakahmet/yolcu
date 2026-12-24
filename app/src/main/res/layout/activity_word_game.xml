@@ -1,11 +1,11 @@
-<!-- res/layout/activity_main.xml -->
+<!-- res/layout/activity_word_game.xml -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/wordGameRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:theme="@style/Theme.Yolcu"
-    android:fitsSystemWindows="true"
     tools:context=".game.WordGameActivity">
 
     <!-- Altın Miktarı -->
@@ -88,190 +88,197 @@
         app:sv_stepNumberTextSize="12sp"
         app:sv_stepsNumber="15" />
 
-    <TextView
-        android:id="@+id/questionTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:fontFamily="sans-serif-black"
-        android:text="@string/soru_yukleniyor"
-        android:textSize="20sp"
+    <!-- Soru ve harf kutuları: klavye açıkken veya küçük ekranda sığmazsa kayar -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/questionScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:defaultFocusHighlightEnabled="false"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/actionPanel"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/step_view_word_game" />
+        app:layout_constraintTop_toBottomOf="@id/step_view_word_game">
 
-    <TextView
-        android:id="@+id/questionSpaceHint"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:fontFamily="@font/tomorrow_b"
-        android:text="@string/testYazisi"
-        android:textColor="@color/redAlertColor"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/questionTextView" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-    <GridLayout
-        android:id="@+id/answerGrid"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="10dp"
-        android:rowCount="2"
-        app:layout_constraintBottom_toBottomOf="@id/guideline3"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/questionSpaceHint" />
+            <TextView
+                android:id="@+id/questionTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:fontFamily="sans-serif-black"
+                android:text="@string/soru_yukleniyor"
+                android:textSize="20sp" />
 
+            <TextView
+                android:id="@+id/questionSpaceHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:fontFamily="@font/tomorrow_b"
+                android:text="@string/testYazisi"
+                android:textColor="@color/redAlertColor"
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_end="300dp" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:paddingVertical="10dp">
 
+                <GridLayout
+                    android:id="@+id/answerGrid"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:rowCount="2" />
+            </FrameLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Doğru/yanlış geri bildirimi: düğmelerin hemen üstünde kısa süre görünür -->
     <ImageView
         android:id="@+id/gifImageSuccessView"
         android:layout_width="70dp"
         android:layout_height="70dp"
-        android:layout_centerInParent="true"
-        android:layout_margin="5dp"
         android:contentDescription="@string/harf_kutucugu"
         android:src="@drawable/confirm"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@id/guideline2"
+        app:layout_constraintBottom_toTopOf="@id/gifImageSuccessViewLabel"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/guideline3" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
         android:id="@+id/gifImageSuccessViewLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="5dp"
+        android:layout_marginTop="5dp"
         android:fontFamily="@font/tomorrow_b"
         android:text="@string/correctAnswerEndgameLabel"
         android:textColor="@color/colorPrimary"
         android:textSize="18sp"
         android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/actionPanel"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/gifImageSuccessView" />
+        app:layout_constraintStart_toStartOf="parent" />
 
-
-    <!-- Jokerler -->
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.75512993" />
-
-    <TextView
-        android:id="@+id/joker_text"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:fontFamily="@font/tomorrow_b"
-        android:text="@string/joker_label"
-        android:textSize="20sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/guideline2" />
-
-    <Button
-        android:id="@+id/letterJokerButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_margin="8dp"
-        android:text="@string/harf_iste"
-        app:layout_constraintEnd_toStartOf="@+id/confirmButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/joker_text" />
-
-    <!-- Joker harf iste -->
+    <!-- Harf jokeri ve Onayla: ekranın (klavye açıksa klavyenin) hemen üstünde -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@id/costCoinLayout"
-        android:layout_width="wrap_content"
+        android:id="@+id/actionPanel"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="35dp"
-        android:background="@drawable/round_green_border"
-        android:elevation="3dp"
-        app:layout_constraintEnd_toEndOf="@id/letterJokerButton"
-        app:layout_constraintStart_toStartOf="@+id/letterJokerButton"
-        app:layout_constraintTop_toTopOf="@+id/letterJokerButton">
-
-        <ImageView
-            android:id="@+id/costCoinImage"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:layout_marginStart="8dp"
-            android:contentDescription="@string/joker_icon"
-            android:src="@drawable/coin_1"
-            app:layout_constraintBottom_toBottomOf="@id/costCoinLayout"
-            app:layout_constraintEnd_toStartOf="@+id/costCoinLabel"
-            app:layout_constraintStart_toStartOf="@+id/costCoinLayout"
-            app:layout_constraintTop_toTopOf="@+id/costCoinLayout" />
+        android:layout_marginBottom="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <TextView
-            android:id="@+id/costCoinLabel"
+            android:id="@+id/joker_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/tomorrow_b"
+            android:text="@string/joker_label"
+            android:textSize="20sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Button
+            android:id="@+id/letterJokerButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:text="@string/harf_iste"
+            app:layout_constraintEnd_toStartOf="@+id/confirmButton"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/joker_text" />
+
+        <Button
+            android:id="@+id/confirmButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:text="@string/confirm"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/letterJokerButton"
+            app:layout_constraintTop_toBottomOf="@id/joker_text" />
+
+        <!-- Joker harf iste -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/costCoinLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/tomorrow_b"
-            android:padding="10dp"
-            android:text="@string/default_cost_coin"
-            android:textColor="@color/infoGameText"
-            android:textSize="15sp"
-            app:layout_constraintBottom_toBottomOf="@id/costCoinLayout"
-            app:layout_constraintEnd_toEndOf="@id/costCoinLayout"
-            app:layout_constraintStart_toEndOf="@+id/costCoinImage"
-            app:layout_constraintTop_toTopOf="@+id/costCoinLayout" />
+            android:layout_marginTop="35dp"
+            android:background="@drawable/round_green_border"
+            android:elevation="3dp"
+            app:layout_constraintEnd_toEndOf="@id/letterJokerButton"
+            app:layout_constraintStart_toStartOf="@+id/letterJokerButton"
+            app:layout_constraintTop_toTopOf="@+id/letterJokerButton">
 
+            <ImageView
+                android:id="@+id/costCoinImage"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@string/joker_icon"
+                android:src="@drawable/coin_1"
+                app:layout_constraintBottom_toBottomOf="@id/costCoinLayout"
+                app:layout_constraintEnd_toStartOf="@+id/costCoinLabel"
+                app:layout_constraintStart_toStartOf="@+id/costCoinLayout"
+                app:layout_constraintTop_toTopOf="@+id/costCoinLayout" />
+
+            <TextView
+                android:id="@+id/costCoinLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/tomorrow_b"
+                android:padding="10dp"
+                android:text="@string/default_cost_coin"
+                android:textColor="@color/infoGameText"
+                android:textSize="15sp"
+                app:layout_constraintBottom_toBottomOf="@id/costCoinLayout"
+                app:layout_constraintEnd_toEndOf="@id/costCoinLayout"
+                app:layout_constraintStart_toEndOf="@+id/costCoinImage"
+                app:layout_constraintTop_toTopOf="@+id/costCoinLayout" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <!-- Onayla button -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/confirmButtonLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="35dp"
+            android:background="@drawable/round_green_border"
+            android:elevation="3dp"
+            android:paddingStart="20dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="6dp"
+            app:layout_constraintEnd_toEndOf="@id/confirmButton"
+            app:layout_constraintStart_toStartOf="@+id/confirmButton"
+            app:layout_constraintTop_toTopOf="@+id/confirmButton">
+
+            <ImageView
+                android:id="@+id/confirmButtonImage"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:contentDescription="@string/onay_icon"
+                android:src="@drawable/confirm"
+                app:layout_constraintBottom_toBottomOf="@id/confirmButtonLayout"
+                app:layout_constraintEnd_toEndOf="@+id/confirmButtonLayout"
+                app:layout_constraintStart_toStartOf="@+id/confirmButtonLayout"
+                app:layout_constraintTop_toTopOf="@+id/confirmButtonLayout" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-    <!-- Onayla button -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@id/confirmButtonLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="35dp"
-        android:background="@drawable/round_green_border"
-        android:elevation="3dp"
-        android:paddingStart="20dp"
-        android:paddingTop="6dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="6dp"
-        app:layout_constraintEnd_toEndOf="@id/confirmButton"
-        app:layout_constraintStart_toStartOf="@+id/confirmButton"
-        app:layout_constraintTop_toTopOf="@+id/confirmButton">
-
-        <ImageView
-            android:id="@+id/confirmButtonImage"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:contentDescription="@string/onay_icon"
-            android:src="@drawable/confirm"
-            app:layout_constraintBottom_toBottomOf="@id/confirmButtonLayout"
-            app:layout_constraintEnd_toEndOf="@+id/confirmButtonLayout"
-            app:layout_constraintStart_toStartOf="@+id/confirmButtonLayout"
-            app:layout_constraintTop_toTopOf="@+id/confirmButtonLayout" />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <Button
-        android:id="@+id/confirmButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_margin="8dp"
-        android:text="@string/confirm"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/letterJokerButton"
-        app:layout_constraintTop_toBottomOf="@+id/joker_text" /> <!-- Butonlar arasında boşluk -->
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -40,6 +40,17 @@ public final class SystemBars {
     }
 
     /**
+     * Yeşil başlığı olmayan, zemini temaya göre açık/koyu ekranlar (oyunlar): sistem çubuğu
+     * ikonları açık zeminde koyu, koyu zeminde beyaz olur. setContentView'dan önce çağrılır.
+     */
+    public static void enablePlainScreen(@NonNull ComponentActivity activity) {
+        EdgeToEdge.enable(activity,
+                SystemBarStyle.auto(Color.TRANSPARENT, ContextCompat.getColor(activity, R.color.color_nav_bar_scrim)),
+                SystemBarStyle.auto(ContextCompat.getColor(activity, R.color.color_nav_bar_scrim),
+                        ContextCompat.getColor(activity, R.color.color_nav_bar_scrim)));
+    }
+
+    /**
      * Ana Sayfa'nın zemini iki temada da koyu yeşil olduğundan gezinme çubuğu da ona uyar: çubuğun
      * arkasındaki boşluk (içeriğin alt iç boşluğu) sayfanın alt rengiyle boyanır, eski sürümlerde
      * çubuk rengi de yeşil olur, ikonlar beyazdır. Diğer ekranlarda {@link #enable} görünümüne dönülür.
@@ -61,15 +72,23 @@ public final class SystemBars {
 
     /** Başlık: üstte durum çubuğu/kamera kesiği, yanlarda (yatay ekran) güvenli alan kadar iç boşluk. */
     public static void padHeader(@NonNull View header) {
-        applyPadding(header, true, false);
+        applyPadding(header, true, false, false);
     }
 
     /** İçerik: altta gezinme çubuğu, yanlarda güvenli alan kadar iç boşluk. */
     public static void padContent(@NonNull View content) {
-        applyPadding(content, false, true);
+        applyPadding(content, false, true, false);
     }
 
-    private static void applyPadding(View view, boolean top, boolean bottom) {
+    /**
+     * Metin girilen tam ekran: dört yanda güvenli alan, klavye açıkken altta klavye kadar iç boşluk.
+     * Activity manifestte {@code adjustResize} olmalıdır.
+     */
+    public static void padScreenWithKeyboard(@NonNull View screen) {
+        applyPadding(screen, true, true, true);
+    }
+
+    private static void applyPadding(View view, boolean top, boolean bottom, boolean keyboard) {
         // Düzende verilmiş iç boşluk korunur; boşluk her yeni değerde baştan hesaplanır
         int left = view.getPaddingLeft();
         int topPad = view.getPaddingTop();
@@ -77,7 +96,8 @@ public final class SystemBars {
         int bottomPad = view.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
             Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
-                    | WindowInsetsCompat.Type.displayCutout());
+                    | WindowInsetsCompat.Type.displayCutout()
+                    | (keyboard ? WindowInsetsCompat.Type.ime() : 0));
             v.setPadding(left + bars.left,
                     topPad + (top ? bars.top : 0),
                     right + bars.right,
