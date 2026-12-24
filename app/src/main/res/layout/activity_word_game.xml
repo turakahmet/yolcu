@@ -1,284 +1,185 @@
-<!-- res/layout/activity_word_game.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kelime oyunu: soru, harf kutuları, harf jokeri ve Onayla -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/wordGameRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:theme="@style/Theme.Yolcu"
+    android:background="@color/color_background"
     tools:context=".game.WordGameActivity">
 
-    <!-- Altın Miktarı -->
-    <ImageView
-        android:id="@+id/coinImage_word"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="30dp"
-        android:contentDescription="@string/altin_icon"
-        android:src="@drawable/coin_2"
-        app:layout_constraintEnd_toStartOf="@id/gold_amount_text_word"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/gold_amount_text_word"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="35dp"
-        android:fontFamily="@font/tomorrow_b"
-        android:text="@string/default_value"
-        android:textSize="20sp"
-        app:layout_constraintStart_toEndOf="@id/coinImage_word"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- Geri Sayım Sayacı -->
-
-    <ImageView
-        android:id="@+id/clockImage"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:layout_margin="16dp"
-        android:layout_marginTop="16dp"
-        android:contentDescription="@string/gerisayim_icon"
-        android:src="@drawable/clock"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/timer_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/tomorrow_b"
-        android:text="@string/default_timer"
-        android:textColor="@color/infoGameText"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="@id/clockImage"
-        app:layout_constraintEnd_toEndOf="@id/clockImage"
-        app:layout_constraintStart_toStartOf="@id/clockImage"
-        app:layout_constraintTop_toTopOf="@id/clockImage" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_begin="100dp" />
-
-    <com.shuhart.stepview.StepView
-        android:id="@+id/step_view_word_game"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="5dp"
+    <!-- Yeşil alan başlığın altına taşar; kartın üst kısmı bu alana biner -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_game_header"
+        app:layout_constraintBottom_toBottomOf="@id/gameHeaderOverlap"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/guideline"
-        app:sv_animationType="All"
-        app:sv_doneCircleColor="@color/correctAnswer"
-        app:sv_doneCircleRadius="10dp"
-        app:sv_doneStepLineColor="@color/correctAnswer"
-        app:sv_nextStepCircleColor="#88A1A1A1"
-        app:sv_nextStepCircleEnabled="true"
-        app:sv_nextStepLineColor="#88A1A1A1"
-        app:sv_nextTextColor="@color/white"
-        app:sv_selectedCircleColor="@color/colorAccent"
-        app:sv_selectedCircleRadius="10dp"
-        app:sv_selectedTextColor="@color/black"
-        app:sv_stepNumberTextSize="12sp"
-        app:sv_stepsNumber="15" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Soru ve harf kutuları: klavye açıkken veya küçük ekranda sığmazsa kayar -->
+    <include
+        android:id="@+id/gameHeader"
+        layout="@layout/view_game_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Space
+        android:id="@+id/gameHeaderOverlap"
+        android:layout_width="1dp"
+        android:layout_height="32dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/gameHeader" />
+
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/questionScroll"
+        android:id="@+id/gameScroll"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:defaultFocusHighlightEnabled="false"
         android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@id/actionPanel"
+        app:layout_constraintBottom_toTopOf="@id/gameBottomPanel"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/step_view_word_game">
+        app:layout_constraintTop_toBottomOf="@id/gameHeader"
+        app:layout_constraintWidth_max="@dimen/game_content_max_width">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/questionTextView"
+            <include layout="@layout/view_game_question" />
+
+            <!-- Kutular kodda eklenir: her kelime kendi satırında, uzun kelime bölünür -->
+            <com.islamyolu.app.game.WordBoardView
+                android:id="@+id/wordBoard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:fontFamily="sans-serif-black"
-                android:text="@string/soru_yukleniyor"
-                android:textSize="20sp" />
+                android:paddingHorizontal="16dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="8dp" />
 
             <TextView
-                android:id="@+id/questionSpaceHint"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="10dp"
-                android:fontFamily="@font/tomorrow_b"
-                android:text="@string/testYazisi"
-                android:textColor="@color/redAlertColor"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <FrameLayout
+                android:id="@+id/wrongMessage"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:paddingVertical="10dp">
-
-                <GridLayout
-                    android:id="@+id/answerGrid"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:rowCount="2" />
-            </FrameLayout>
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="12dp"
+                android:text="@string/game_wrong_try_again"
+                android:textColor="@color/color_error"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="invisible" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Doğru/yanlış geri bildirimi: düğmelerin hemen üstünde kısa süre görünür -->
-    <ImageView
-        android:id="@+id/gifImageSuccessView"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:contentDescription="@string/harf_kutucugu"
-        android:src="@drawable/confirm"
-        android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@id/gifImageSuccessViewLabel"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/gifImageSuccessViewLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:fontFamily="@font/tomorrow_b"
-        android:text="@string/correctAnswerEndgameLabel"
-        android:textColor="@color/colorPrimary"
-        android:textSize="18sp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@id/actionPanel"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <!-- Harf jokeri ve Onayla: ekranın (klavye açıksa klavyenin) hemen üstünde -->
+    <!-- Alt bölüm: işlemler veya kısa süreli sonuç satırı -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/actionPanel"
+        android:id="@+id/gameBottomPanel"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:background="@color/color_surface"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <TextView
-            android:id="@+id/joker_text"
+        <View
+            android:id="@+id/gameBottomLine"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="8dp"
-            android:fontFamily="@font/tomorrow_b"
-            android:text="@string/joker_label"
-            android:textSize="20sp"
+            android:layout_height="1dp"
+            android:background="@color/color_border"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <Button
-            android:id="@+id/letterJokerButton"
+        <LinearLayout
+            android:id="@+id/gameActions"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
-            android:text="@string/harf_iste"
-            app:layout_constraintEnd_toStartOf="@+id/confirmButton"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/joker_text" />
-
-        <Button
-            android:id="@+id/confirmButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_margin="8dp"
-            android:text="@string/confirm"
+            android:gravity="center"
+            android:minHeight="76dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/letterJokerButton"
-            app:layout_constraintTop_toBottomOf="@id/joker_text" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/gameBottomLine"
+            app:layout_constraintWidth_max="@dimen/game_content_max_width">
 
-        <!-- Joker harf iste -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/costCoinLayout"
-            android:layout_width="wrap_content"
+            <LinearLayout
+                android:id="@+id/letterJokerButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.3"
+                android:background="@drawable/bg_game_action"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:minHeight="54dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_game_hint"
+                    app:tint="@color/color_secondary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/harf_iste"
+                    android:textColor="@color/color_secondary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="8dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/coin_1" />
+
+                <TextView
+                    android:id="@+id/letterJokerCost"
+                    style="@style/GameNumber"
+                    android:layout_marginStart="4dp"
+                    android:textColor="@color/color_secondary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/confirmButton"
+                style="@style/Widget.Yolcu.Game.Button.Filled"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:text="@string/confirm"
+                app:icon="@drawable/ic_game_check"
+                app:iconGravity="textStart"
+                app:iconSize="20dp" />
+        </LinearLayout>
+
+        <include
+            android:id="@+id/gameResult"
+            layout="@layout/view_game_result"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="35dp"
-            android:background="@drawable/round_green_border"
-            android:elevation="3dp"
-            app:layout_constraintEnd_toEndOf="@id/letterJokerButton"
-            app:layout_constraintStart_toStartOf="@+id/letterJokerButton"
-            app:layout_constraintTop_toTopOf="@+id/letterJokerButton">
-
-            <ImageView
-                android:id="@+id/costCoinImage"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:layout_marginStart="8dp"
-                android:contentDescription="@string/joker_icon"
-                android:src="@drawable/coin_1"
-                app:layout_constraintBottom_toBottomOf="@id/costCoinLayout"
-                app:layout_constraintEnd_toStartOf="@+id/costCoinLabel"
-                app:layout_constraintStart_toStartOf="@+id/costCoinLayout"
-                app:layout_constraintTop_toTopOf="@+id/costCoinLayout" />
-
-            <TextView
-                android:id="@+id/costCoinLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/tomorrow_b"
-                android:padding="10dp"
-                android:text="@string/default_cost_coin"
-                android:textColor="@color/infoGameText"
-                android:textSize="15sp"
-                app:layout_constraintBottom_toBottomOf="@id/costCoinLayout"
-                app:layout_constraintEnd_toEndOf="@id/costCoinLayout"
-                app:layout_constraintStart_toEndOf="@+id/costCoinImage"
-                app:layout_constraintTop_toTopOf="@+id/costCoinLayout" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-        <!-- Onayla button -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/confirmButtonLayout"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="35dp"
-            android:background="@drawable/round_green_border"
-            android:elevation="3dp"
-            android:paddingStart="20dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="6dp"
-            app:layout_constraintEnd_toEndOf="@id/confirmButton"
-            app:layout_constraintStart_toStartOf="@+id/confirmButton"
-            app:layout_constraintTop_toTopOf="@+id/confirmButton">
-
-            <ImageView
-                android:id="@+id/confirmButtonImage"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:contentDescription="@string/onay_icon"
-                android:src="@drawable/confirm"
-                app:layout_constraintBottom_toBottomOf="@id/confirmButtonLayout"
-                app:layout_constraintEnd_toEndOf="@+id/confirmButtonLayout"
-                app:layout_constraintStart_toStartOf="@+id/confirmButtonLayout"
-                app:layout_constraintTop_toTopOf="@+id/confirmButtonLayout" />
-
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/gameBottomLine"
+            app:layout_constraintWidth_max="@dimen/game_content_max_width" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

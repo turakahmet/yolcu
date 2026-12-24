@@ -36,4 +36,10 @@
     <color name="color_header_photo_scrim">#33000000</color>
     <!-- Gezinme çubuğu zemini (3 tuşlu gezinmede içerik altından okunur kalsın) -->
     <color name="color_nav_bar_scrim">#E6121A16</color>
+
+    <!-- ===== Oyun ekranları ===== -->
+    <color name="color_game_stroke">#4A5B50</color>
+    <color name="color_game_wrong_container">#3A2523</color>
+    <color name="color_game_gold_container">#4D3C1F</color>
+    <color name="color_game_on_gold">#FFD873</color>
 </resources>

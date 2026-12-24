@@ -88,6 +88,16 @@ public final class SystemBars {
         applyPadding(screen, true, true, true);
     }
 
+    /** Alt bölüm: gezinme çubuğu ve yanlar; klavye açıkken bölüm klavyenin hemen üstünde durur. */
+    public static void padBottomWithKeyboard(@NonNull View bottom) {
+        applyPadding(bottom, false, true, true);
+    }
+
+    /** Başlık ile alt bölüm arasındaki içerik: yalnızca yanlarda (yatay ekran) güvenli alan. */
+    public static void padSides(@NonNull View content) {
+        applyPadding(content, false, false, false);
+    }
+
     private static void applyPadding(View view, boolean top, boolean bottom, boolean keyboard) {
         // Düzende verilmiş iç boşluk korunur; boşluk her yeni değerde baştan hesaplanır
         int left = view.getPaddingLeft();

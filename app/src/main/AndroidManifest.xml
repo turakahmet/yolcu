@@ -80,14 +80,20 @@
         <activity
             android:name=".prayertimes.ui.CitySelectionActivity"
             android:label="@string/city_selection_title" />
-        <activity android:name=".game.InfoGameActivity" />
+        <activity
+            android:name=".game.InfoGameActivity"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
         <!-- adjustResize: klavye Onayla düğmesini örtmesin -->
         <activity
             android:name=".game.WordGameActivity"
             android:theme="@style/Theme.Yolcu.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".game.MatchesGameActivity" />
-        <activity android:name=".game.GenericGameActivity" />
+        <activity
+            android:name=".game.MatchesGameActivity"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
+        <activity
+            android:name=".game.GenericGameActivity"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
         <activity android:name=".ibadet.KirkHadisActivity" />
         <activity android:name=".ibadet.IbadetDetailActivity" />
         <activity android:name=".ibadet.IbadetContentActivity" />

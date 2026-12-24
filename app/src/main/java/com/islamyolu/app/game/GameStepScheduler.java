@@ -53,6 +53,11 @@ final class GameStepScheduler {
         handler.removeCallbacks(runPending);
     }
 
+    /** Yanıtı değerlendirilmiş ama henüz işlenmemiş bir adım var mı. */
+    boolean hasPending() {
+        return pending != null;
+    }
+
     private void runPending() {
         Runnable step = pending;
         pending = null; // Adım yeni bir adım zamanlayabilir; önce boşaltılır

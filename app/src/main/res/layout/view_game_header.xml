@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Oyunların ortak üst bölümü: puan, başlık, süre ve ilerleme. GameHeader yönetir. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="14dp">
+
+    <LinearLayout
+        android:id="@+id/gamePointsPill"
+        style="@style/GameHeaderPill"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/coin_1" />
+
+        <TextView
+            android:id="@+id/gamePoints"
+            style="@style/GameNumber"
+            android:layout_marginStart="6dp"
+            android:maxLines="1"
+            android:text="@string/default_value"
+            android:textColor="@color/color_on_header"
+            android:textSize="17sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="@id/gamePointsPill"
+        app:layout_constraintEnd_toStartOf="@id/gameTimerPill"
+        app:layout_constraintStart_toEndOf="@id/gamePointsPill"
+        app:layout_constraintTop_toTopOf="@id/gamePointsPill">
+
+        <TextView
+            android:id="@+id/gameTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/color_on_header"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/gameSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/color_on_header_secondary"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/gameTimerPill"
+        style="@style/GameHeaderPill"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/gameTimerIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_game_timer"
+            app:tint="@color/color_on_header" />
+
+        <TextView
+            android:id="@+id/gameTimer"
+            style="@style/GameNumber"
+            android:layout_marginStart="6dp"
+            android:maxLines="1"
+            android:textColor="@color/color_on_header"
+            android:textSize="17sp" />
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/gameHeaderRowBottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="gamePointsPill,gameTimerPill" />
+
+    <com.islamyolu.app.game.GameProgressView
+        android:id="@+id/gameProgress"
+        android:layout_width="0dp"
+        android:layout_height="6dp"
+        android:layout_marginTop="14dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/gameHeaderRowBottom" />
+</androidx.constraintlayout.widget.ConstraintLayout>

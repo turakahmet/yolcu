@@ -3,4 +3,6 @@
     <!-- Şehir seçimi kenar boşluğu (Telefon) -->
     <dimen name="city_selection_side_margin">16dp</dimen>
     <dimen name="city_selection_list_padding">12dp</dimen>
+    <!-- Oyun ekranlarında geniş pencerede içerik en çok bu genişliğe açılır -->
+    <dimen name="game_content_max_width">680dp</dimen>
 </resources>

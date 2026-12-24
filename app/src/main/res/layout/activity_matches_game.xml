@@ -1,222 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Esma eşleştirme: solda isimler, sağda anlamlar -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:background="@color/color_background"
+    tools:context=".game.MatchesGameActivity">
 
-    <!-- Altın Miktarı -->
-    <ImageView
-        android:id="@+id/coinImage_matches"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="30dp"
-        android:contentDescription="@string/altin_icon"
-        android:src="@drawable/coin_2"
-        app:layout_constraintEnd_toStartOf="@id/gold_amount_text_matches"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/gold_amount_text_matches"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="35dp"
-        android:fontFamily="@font/tomorrow_b"
-        android:text="@string/default_value"
-        android:textSize="20sp"
-        app:layout_constraintStart_toEndOf="@id/coinImage_matches"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/gold_status"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:fontFamily="@font/tomorrow_b"
-        android:textSize="20sp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@+id/gold_amount_text_matches"
-        app:layout_constraintStart_toEndOf="@id/gold_amount_text_matches"
-        app:layout_constraintTop_toTopOf="@+id/gold_amount_text_matches" />
-
-
-    <!-- Geri Sayım Sayacı -->
-
-    <ImageView
-        android:id="@+id/clockImage"
-        android:layout_width="60dp"
-        android:layout_height="63dp"
-        android:layout_margin="16dp"
-        android:layout_marginTop="16dp"
-        android:contentDescription="@string/gerisayim_icon"
-        android:src="@drawable/clock"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/timer_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/tomorrow_b"
-        android:text="@string/default_timer"
-        android:textColor="@color/infoGameText"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="@id/clockImage"
-        app:layout_constraintEnd_toEndOf="@id/clockImage"
-        app:layout_constraintStart_toStartOf="@id/clockImage"
-        app:layout_constraintTop_toTopOf="@id/clockImage" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guidelineStart"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_begin="80dp" />
-
-    <TextView
-        android:id="@+id/matches_game_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:fontFamily="@font/tomorrow_b"
-        android:gravity="center"
-        android:text="@string/matches_game_info"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/guidelineStart" />
-
-
-    <Button
-        android:id="@+id/m_esma_1"
-        style="@style/GreenOutMatchesGameButton"
-        android:layout_width="0dp"
-        android:layout_height="63dp"
-        android:layout_margin="3dp"
-        android:padding="5dp"
-        android:text="@string/testYazisiButton"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/matches_game_label" />
-
-    <Button
-        android:id="@+id/m_esma_2"
-        style="@style/GreenOutMatchesGameButton"
-        android:layout_width="0dp"
-        android:layout_height="63dp"
-        android:layout_margin="3dp"
-        android:padding="5dp"
-        android:text="@string/testYazisiButton"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/m_esma_1" />
-
-    <Button
-        android:id="@+id/m_esma_3"
-        style="@style/GreenOutMatchesGameButton"
-        android:layout_width="0dp"
-        android:layout_height="63dp"
-        android:layout_margin="3dp"
-        android:padding="5dp"
-        android:text="@string/testYazisiButton"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/m_esma_2" />
-
-    <Button
-        android:id="@+id/m_esma_4"
-        style="@style/GreenOutMatchesGameButton"
-        android:layout_width="0dp"
-        android:layout_height="63dp"
-        android:layout_margin="3dp"
-        android:padding="5dp"
-        android:text="@string/testYazisiButton"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/m_esma_3" />
-
-
-    <!-- Ortada bir çizgi ekleyelim -->
+    <!-- Yeşil alan başlığın altına taşar; kartın üst kısmı bu alana biner -->
     <View
-        android:id="@+id/center_line"
-        android:layout_width="match_parent"
-        android:layout_height="3dp"
-        android:layout_centerInParent="true"
-        android:layout_marginTop="5dp"
-        android:layout_marginBottom="5dp"
-        android:background="@color/colorGray"
-        app:layout_constraintBottom_toTopOf="@id/m_answer_1"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_game_header"
+        app:layout_constraintBottom_toBottomOf="@id/gameHeaderOverlap"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/m_esma_4" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-
-    <Button
-        android:id="@+id/m_answer_1"
-        style="@style/BlueOutMatchesGameButton"
+    <include
+        android:id="@+id/gameHeader"
+        layout="@layout/view_game_header"
         android:layout_width="0dp"
-        android:layout_height="63dp"
-        android:layout_margin="3dp"
-        android:padding="5dp"
-        android:text="@string/testYazisiButton"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/m_answer_2"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <Button
-        android:id="@+id/m_answer_2"
-        style="@style/BlueOutMatchesGameButton"
+    <Space
+        android:id="@+id/gameHeaderOverlap"
+        android:layout_width="1dp"
+        android:layout_height="32dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/gameHeader" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/gameScroll"
         android:layout_width="0dp"
-        android:layout_height="63dp"
-        android:layout_margin="3dp"
-        android:padding="5dp"
-        android:text="@string/testYazisiButton"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/m_answer_3"
+        android:layout_height="0dp"
+        android:defaultFocusHighlightEnabled="false"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/gameBottomPanel"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/gameHeader"
+        app:layout_constraintWidth_max="@dimen/game_content_max_width">
 
-    <Button
-        android:id="@+id/m_answer_3"
-        style="@style/BlueOutMatchesGameButton"
-        android:layout_width="0dp"
-        android:layout_height="63dp"
-        android:layout_margin="3dp"
-        android:padding="5dp"
-        android:text="@string/testYazisiButton"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/m_answer_4"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-    <Button
-        android:id="@+id/m_answer_4"
-        style="@style/BlueOutMatchesGameButton"
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="8dp"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp"
+                app:strokeColor="@color/color_border"
+                app:strokeWidth="1dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:padding="16dp"
+                    android:text="@string/game_match_instruction"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="17sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/game_match_name"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1.35"
+                    android:text="@string/game_match_meaning"
+                    android:textColor="@color/color_text_secondary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Satırlar kodda eklenir (item_match_row) -->
+            <LinearLayout
+                android:id="@+id/matchRows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="12dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Alt bölüm: işlemler veya kısa süreli sonuç satırı -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/gameBottomPanel"
         android:layout_width="0dp"
-        android:layout_height="63dp"
-        android:layout_margin="3dp"
-        android:padding="5dp"
-        android:text="@string/testYazisiButton"
-        android:textSize="14sp"
-        android:textStyle="bold"
+        android:layout_height="wrap_content"
+        android:background="@color/color_surface"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent">
 
+        <View
+            android:id="@+id/gameBottomLine"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/color_border"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
+        <LinearLayout
+            android:id="@+id/gameActions"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minHeight="76dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/gameBottomLine"
+            app:layout_constraintWidth_max="@dimen/game_content_max_width">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/game_match_rule_correct"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/matchRuleCorrect"
+                style="@style/GameNumber"
+                android:layout_marginStart="6dp"
+                android:textColor="@color/color_secondary"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:text="@string/game_match_rule_wrong"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/matchRuleWrong"
+                style="@style/GameNumber"
+                android:layout_marginStart="6dp"
+                android:textColor="@color/color_error"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <include
+            android:id="@+id/gameResult"
+            layout="@layout/view_game_result"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/gameBottomLine"
+            app:layout_constraintWidth_max="@dimen/game_content_max_width" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

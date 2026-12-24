@@ -208,4 +208,72 @@
         <item name="android:textColor">@color/color_on_header_secondary</item>
         <item name="android:textSize">@dimen/home_date_sub_text</item>
     </style>
+
+    <!-- ===== Oyun ekranları ===== -->
+    <style name="Widget.Yolcu.Game.Button.Filled" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="backgroundTint">@color/game_button_background</item>
+        <item name="android:textColor">@color/color_on_secondary</item>
+        <item name="iconTint">@color/color_on_secondary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <style name="Widget.Yolcu.Game.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/color_secondary</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="android:textColor">@color/color_secondary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- Soru kartındaki küçük etiket (zorluk, kelime ve harf sayısı) -->
+    <style name="GameChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_game_chip</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:textColor">@color/color_secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Yeşil başlıktaki puan ve süre kutusu -->
+    <style name="GameHeaderPill">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:minWidth">84dp</item>
+        <item name="android:background">@drawable/bg_game_pill</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+
+    <style name="GameNumber">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/tomorrow_b</item>
+    </style>
+
+    <!-- Pencerelerdeki istatistik kutusu -->
+    <style name="GameStatBox">
+        <item name="android:background">@drawable/bg_game_stat</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">12dp</item>
+    </style>
 </resources>

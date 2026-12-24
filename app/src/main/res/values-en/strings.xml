@@ -68,7 +68,7 @@
     <string name="exit_game_label">Are you sure you want to quit?</string>
     <string name="evet">Yes</string>
     <string name="hayir">No</string>
-    <string name="harf_iste">request a letter</string>
+    <string name="harf_iste">Get a letter</string>
     <string name="joker_label">Joker</string>
     <string name="edit_username">Edit Username</string>
     <string name="badge_icon">badge icon</string>
@@ -409,4 +409,73 @@
     <string name="account_error_generic">The operation could not be completed. Please try again later.</string>
     <string name="account_error_wrong_account">The selected Google account does not match the signed-in account. Choose the account you signed in with and try again.</string>
     <string name="account_cloud_default_username">User</string>
+
+    <!-- ===== Oyun ekranları (ortak) ===== -->
+    <string name="game_question_progress">Question %1$d / %2$d</string>
+    <string name="game_count_progress">%1$d / %2$d</string>
+    <string name="game_correct_count">%1$d correct</string>
+    <string name="game_points_description">Your points: %1$s</string>
+    <string name="game_time_description">Time left: %1$s</string>
+    <string name="game_reward_description">Points for this question: %1$s</string>
+    <string name="game_difficulty_easy">Easy</string>
+    <string name="game_difficulty_medium">Medium</string>
+    <string name="game_difficulty_hard">Hard</string>
+    <string name="game_result_correct">Correct answer</string>
+    <string name="game_result_wrong">Wrong answer</string>
+    <string name="game_next_question">Next question is coming</string>
+    <string name="game_correct_is_green">The correct one is shown in green</string>
+    <string name="game_one_try_left">1 try left</string>
+    <string name="game_option_description">Option %1$s: %2$s</string>
+    <string name="game_joker_hint">Hint</string>
+    <string name="game_joker_double">Two tries</string>
+    <string name="game_joker_used">Used</string>
+    <string name="game_joker_description">%1$s joker, %2$s points</string>
+    <string name="game_joker_used_description">%1$s joker used</string>
+    <string name="game_continue_title">Do you want to continue?</string>
+    <string name="game_continue_message">Your answer was wrong. You can continue from the next question for %1$s points.</string>
+    <string name="game_continue_button">Continue</string>
+    <string name="game_finish_button">End the game</string>
+    <string name="game_your_points">Your points</string>
+    <string name="game_end_wrong">Game over</string>
+    <string name="game_end_time">Time is up</string>
+    <string name="game_end_win">Congratulations, you won</string>
+    <string name="game_end_exit">You left the game</string>
+    <string name="game_stat_correct">Correct answers</string>
+    <string name="game_stat_points">Points earned</string>
+    <string name="game_answer_was">Correct answer: %1$s</string>
+    <string name="game_close">Close</string>
+    <string name="game_ok">OK</string>
+    <string name="game_exit_title">Leave the game</string>
+    <string name="game_exit_message">The game ends if you leave. Are you sure?</string>
+    <string name="game_load_failed_title">Questions could not be loaded</string>
+    <string name="game_load_failed_message">Check your internet connection and try again.</string>
+    <string name="game_retry">Try again</string>
+    <string name="game_insufficient_title">Not enough points</string>
+    <string name="game_insufficient_message">You can earn points by answering questions correctly.</string>
+    <!-- Kelime oyunu -->
+    <plurals name="game_word_count">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+    <plurals name="game_letter_count">
+        <item quantity="one">%1$d letter</item>
+        <item quantity="other">%1$d letters</item>
+    </plurals>
+    <plurals name="game_digit_count">
+        <item quantity="one">%1$d digit</item>
+        <item quantity="other">%1$d digits</item>
+    </plurals>
+    <string name="game_wrong_try_again">Wrong answer, try again</string>
+    <string name="game_tile_description">Box %1$d of %2$d</string>
+    <string name="game_request_letter_description">Get a letter, %1$s points</string>
+    <!-- Esma eşleştirme -->
+    <string name="game_match_title">Esma-i Hüsna</string>
+    <string name="game_match_instruction">Match the names with their meanings</string>
+    <string name="game_match_name">Name</string>
+    <string name="game_match_meaning">Meaning</string>
+    <string name="game_match_correct">Correct match</string>
+    <string name="game_match_wrong">Wrong match</string>
+    <string name="game_match_retry">Try again</string>
+    <string name="game_match_rule_correct">Correct</string>
+    <string name="game_match_rule_wrong">Wrong</string>
 </resources>

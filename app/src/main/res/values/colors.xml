@@ -112,4 +112,17 @@
     <color name="color_shortcut_scrim">#80000000</color>
     <!-- Kısayol kartının belirgin kenarı (cam çizgisinden daha açık) -->
     <color name="color_shortcut_stroke">#66FFFFFF</color>
+
+    <!-- ===== Oyun ekranları: kutu, şık ve sonuç durumları ===== -->
+    <color name="color_game_stroke">#D5DAD3</color>
+    <color name="color_game_correct">#2E7D32</color>
+    <color name="color_game_on_correct">#FFFFFF</color>
+    <color name="color_game_wrong_container">#FBEAE8</color>
+    <!-- Altın zemin: puan etiketi, jokerle açılan harf, çift cevapta ilk hak -->
+    <color name="color_game_gold_container">#FFF1C9</color>
+    <color name="color_game_on_gold">#5A3E00</color>
+    <color name="color_game_gold_stroke">#E9B23C</color>
+    <!-- Yeşil başlıktaki ilerleme çubuğunun boş bölümü -->
+    <color name="color_game_track">#3DFFFFFF</color>
+    <color name="color_game_track_done">#A5D66A</color>
 </resources>

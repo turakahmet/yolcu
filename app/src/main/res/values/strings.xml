@@ -1326,4 +1326,73 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="account_error_generic">İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin.</string>
     <string name="account_error_wrong_account">Seçilen Google hesabı oturumdaki hesapla aynı değil. Giriş yaptığınız hesabı seçip yeniden deneyin.</string>
     <string name="account_cloud_default_username">Kullanıcı</string>
+
+    <!-- ===== Oyun ekranları (ortak) ===== -->
+    <string name="game_question_progress">Soru %1$d / %2$d</string>
+    <string name="game_count_progress">%1$d / %2$d</string>
+    <string name="game_correct_count">%1$d doğru</string>
+    <string name="game_points_description">Puanın: %1$s</string>
+    <string name="game_time_description">Kalan süre: %1$s</string>
+    <string name="game_reward_description">Bu sorudan kazanacağın puan: %1$s</string>
+    <string name="game_difficulty_easy">Kolay</string>
+    <string name="game_difficulty_medium">Orta</string>
+    <string name="game_difficulty_hard">Zor</string>
+    <string name="game_result_correct">Doğru yanıt</string>
+    <string name="game_result_wrong">Yanlış yanıt</string>
+    <string name="game_next_question">Sıradaki soru geliyor</string>
+    <string name="game_correct_is_green">Doğrusu yeşille gösterildi</string>
+    <string name="game_one_try_left">1 hakkın kaldı</string>
+    <string name="game_option_description">%1$s şıkkı: %2$s</string>
+    <string name="game_joker_hint">İpucu</string>
+    <string name="game_joker_double">Çift cevap</string>
+    <string name="game_joker_used">Kullanıldı</string>
+    <string name="game_joker_description">%1$s jokeri, %2$s puan</string>
+    <string name="game_joker_used_description">%1$s jokeri kullanıldı</string>
+    <string name="game_continue_title">Devam etmek ister misin?</string>
+    <string name="game_continue_message">Yanlış yanıt verdin. %1$s puan karşılığında oyuna sonraki sorudan devam edebilirsin.</string>
+    <string name="game_continue_button">Devam et</string>
+    <string name="game_finish_button">Oyunu bitir</string>
+    <string name="game_your_points">Puanın</string>
+    <string name="game_end_wrong">Oyun bitti</string>
+    <string name="game_end_time">Süre doldu</string>
+    <string name="game_end_win">Tebrikler, kazandın</string>
+    <string name="game_end_exit">Oyundan çıktın</string>
+    <string name="game_stat_correct">Doğru yanıt</string>
+    <string name="game_stat_points">Kazanılan puan</string>
+    <string name="game_answer_was">Doğru yanıt: %1$s</string>
+    <string name="game_close">Kapat</string>
+    <string name="game_ok">Tamam</string>
+    <string name="game_exit_title">Oyundan çık</string>
+    <string name="game_exit_message">Çıkarsan oyun biter. Çıkmak istediğine emin misin?</string>
+    <string name="game_load_failed_title">Sorular yüklenemedi</string>
+    <string name="game_load_failed_message">İnternet bağlantını kontrol edip yeniden dene.</string>
+    <string name="game_retry">Yeniden dene</string>
+    <string name="game_insufficient_title">Puanın yetmiyor</string>
+    <string name="game_insufficient_message">Soruları doğru yanıtlayarak puan kazanabilirsin.</string>
+    <!-- Kelime oyunu -->
+    <plurals name="game_word_count">
+        <item quantity="one">%1$d kelime</item>
+        <item quantity="other">%1$d kelime</item>
+    </plurals>
+    <plurals name="game_letter_count">
+        <item quantity="one">%1$d harf</item>
+        <item quantity="other">%1$d harf</item>
+    </plurals>
+    <plurals name="game_digit_count">
+        <item quantity="one">%1$d rakam</item>
+        <item quantity="other">%1$d rakam</item>
+    </plurals>
+    <string name="game_wrong_try_again">Yanlış yanıt, tekrar dene</string>
+    <string name="game_tile_description">%1$d. kutu, toplam %2$d</string>
+    <string name="game_request_letter_description">Harf iste, %1$s puan</string>
+    <!-- Esma eşleştirme -->
+    <string name="game_match_title">Esma-i Hüsna</string>
+    <string name="game_match_instruction">İsimleri anlamlarıyla eşleştir</string>
+    <string name="game_match_name">İsim</string>
+    <string name="game_match_meaning">Anlamı</string>
+    <string name="game_match_correct">Doğru eşleşme</string>
+    <string name="game_match_wrong">Yanlış eşleşme</string>
+    <string name="game_match_retry">Tekrar dene</string>
+    <string name="game_match_rule_correct">Doğru</string>
+    <string name="game_match_rule_wrong">Yanlış</string>
 </resources>
