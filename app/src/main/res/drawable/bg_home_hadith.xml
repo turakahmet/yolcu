@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hadis kartı zemini: krem / altın tonlu sayfa -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:endColor="@color/color_hadith_end"
+        android:startColor="@color/color_hadith_start" />
+</shape>

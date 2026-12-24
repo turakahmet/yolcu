@@ -18,20 +18,18 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 /**
- * Ana Sayfa tarih paneli: miladi tarih + gün adı ve hicri tarih.
+ * Ana Sayfa başlığındaki tarih: miladi tarih + gün adı, altında hicri tarih.
  * Şehir verisi varsa "bugün" şehrin yerel tarihidir ve hicri tarih Diyanet'in verisinden gelir (Room);
  * yoksa cihaz tarihi ve hesaplanan (Ümmülkura) hicri tarih kullanılır. Metinler uygulama dilindedir.
  */
 final class HomeDatePanel {
 
     private final TextView gregorian;
-    private final TextView weekday;
     private final TextView hijri;
     @Nullable private PrayerTimeline timeline;
 
     HomeDatePanel(@NonNull View root) {
         gregorian = root.findViewById(R.id.date_gregorian_text);
-        weekday = root.findViewById(R.id.date_weekday_text);
         hijri = root.findViewById(R.id.date_hijri_text);
     }
 
@@ -50,8 +48,7 @@ final class HomeDatePanel {
         PrayerDayEntity day = timeline != null ? timeline.today(now) : null;
 
         Locale locale = context.getResources().getConfiguration().getLocales().get(0);
-        gregorian.setText(today.format(DateTimeFormatter.ofPattern("d MMMM yyyy", locale)));
-        weekday.setText(today.format(DateTimeFormatter.ofPattern("EEEE", locale)));
+        gregorian.setText(today.format(DateTimeFormatter.ofPattern(context.getString(R.string.home_date_pattern), locale)));
         hijri.setText(day != null
                 ? PrayerDisplay.hijri(context, day.getHijri())
                 : PrayerDisplay.hijriTodayCalculated(context));

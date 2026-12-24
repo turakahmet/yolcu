@@ -42,4 +42,26 @@
     <color name="color_game_wrong_container">#3A2523</color>
     <color name="color_game_gold_container">#4D3C1F</color>
     <color name="color_game_on_gold">#FFD873</color>
+
+    <!-- ===== Ana Sayfa ===== -->
+    <color name="color_home_photo_scrim_top">#E6071D16</color>
+    <color name="color_home_photo_scrim_mid">#73071D16</color>
+    <color name="color_home_photo_scrim_bottom">#A6071D16</color>
+    <color name="color_home_shortcut_gold">#FFD04A</color>
+    <color name="color_hadith_start">#2A2B21</color>
+    <color name="color_hadith_end">#1F2620</color>
+    <color name="color_hadith_stroke">#5B4C27</color>
+    <color name="color_hadith_line">#8A713A</color>
+    <color name="color_hadith_title">#F2C94C</color>
+    <color name="color_hadith_text">#F6F2E4</color>
+    <color name="color_hadith_text_secondary">#BDB59E</color>
+    <color name="color_hadith_button">#33352A</color>
+    <color name="color_name_boy_start">#1C3447</color>
+    <color name="color_name_boy_end">#1D2A30</color>
+    <color name="color_name_boy_stroke">#2C4A60</color>
+    <color name="color_name_boy_text">#8CC8F5</color>
+    <color name="color_name_girl_start">#432637</color>
+    <color name="color_name_girl_end">#2B2429</color>
+    <color name="color_name_girl_stroke">#5E384D</color>
+    <color name="color_name_girl_text">#F4A3CB</color>
 </resources>

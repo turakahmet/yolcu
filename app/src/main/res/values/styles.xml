@@ -154,6 +154,28 @@
         <item name="android:importantForAccessibility">no</item>
     </style>
     <!-- Hava kartındaki 5 günlük tahmin satırında günler arası ince çizgi -->
+    <!-- Ana Sayfa kartları ve metinleri -->
+    <style name="HomeCard" parent="Widget.MaterialComponents.CardView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/home_card_spacing</item>
+        <item name="cardBackgroundColor">@color/color_surface</item>
+        <item name="cardCornerRadius">@dimen/home_card_radius</item>
+        <item name="cardElevation">1dp</item>
+        <item name="strokeColor">@color/color_border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/color_border</item>
+    </style>
+    <style name="HomeHeaderDate">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/color_on_header</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:shadowColor">@color/color_header_text_shadow</item>
+        <item name="android:shadowDy">2</item>
+        <item name="android:shadowRadius">6</item>
+    </style>
     <style name="HomeWeatherDayDivider">
         <item name="android:layout_width">1dp</item>
         <item name="android:layout_height">36dp</item>

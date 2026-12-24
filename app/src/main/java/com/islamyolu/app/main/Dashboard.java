@@ -5,13 +5,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.AssetManager;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
-import android.text.TextUtils;
+import android.text.Layout;
 import android.transition.ChangeBounds;
 import android.transition.Fade;
 import android.transition.TransitionManager;
@@ -26,6 +27,7 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -33,12 +35,14 @@ import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+import androidx.core.widget.ImageViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.google.android.material.card.MaterialCardView;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.islamyolu.app.Entity.Hadis;
@@ -49,7 +53,6 @@ import com.islamyolu.app.preferences.AppPreferences;
 import com.islamyolu.app.preferences.WeatherPreferences;
 import com.islamyolu.app.databinding.FragmentDashboardBinding;
 import com.islamyolu.app.islamicDays.IslamicDayActivity;
-import com.islamyolu.app.prayertimes.ui.CitySelectionActivity;
 import com.islamyolu.app.prayertimes.ui.PrayerTimesViewModel;
 import com.islamyolu.app.weather.WeatherData;
 import com.islamyolu.app.weather.WeatherIcon;
@@ -77,23 +80,31 @@ import java.util.concurrent.Executors;
 public class Dashboard extends Fragment {
 
 
-    private CardView erkekCardView, kizCardView, duaCardView, takvimCardView, yarismaCardView, rozetBasari, ibadetCardView;
+    private View erkekCardView, kizCardView, rozetBasari;
+    private CardView duaCardView;
     private FragmentDashboardBinding binding;
     private BadgeService badgeService;
     private TextView erkekBebekLabel, kizBebekLabel;
-    private TextView badgeName, hadisBilgi, hadisMetin;
+    private TextView badgeName, hadisBilgi, hadisGiris, hadisMetin;
     private TextView badgeDescription;
-    private TextView weatherTemp, weatherDesc, weatherCity, dahaFazla;
+    private TextView weatherTemp, weatherDesc, dahaFazla;
+    /** Hava durumunun şehri (başlıkta gösterilir; burada yalnızca hata metninde geçer) */
+    private String weatherCity = "";
+    /** Gösterilen hadis: ekranda kısaltılmış olsa da paylaşımda tamamı kullanılır */
+    @Nullable private Hadis currentHadis;
     private ImageView badgeIcon, weatherIcon;
+    private ProgressBar badgeProgress;
+    private TextView badgeProgressText;
     private ImageButton eBabyRefresh, kBabyRefresh, wheatherRefresh, hadisYenile, hadisPaylas;
     private Dialog mDialog;
     private String eisimAnlami, kisimAnlami;
     private View weatherFrame, weatherPanel;
     /** Hissedilen / Nem / Rüzgar sığmazsa bugünün altına indirir */
     private WeatherStatsLayout weatherStatsLayout;
-    /** Vakitlerin altındaki miladi/hicri tarih paneli */
-    @Nullable private HomeDatePanel datePanel;
-    boolean acikMi = false;
+    /** Hadis kartı kapalıyken görünen satırlar */
+    private static final int HADITH_INTRO_LINES = 3;
+    private static final int HADITH_BODY_LINES = 5;
+    private boolean acikMi = false;
     /** Hava konumu çözümleme (Geocoder/ağ) ana thread dışında */
     private final ExecutorService weatherExecutor = Executors.newSingleThreadExecutor();
     /**
@@ -124,16 +135,11 @@ public class Dashboard extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        // Hava kartındaki şehir adı: seçili namaz vakti şehri (MainActivity ile aynı ViewModel)
-        // Tarih paneli: şehrin bugünü ve Diyanet hicri tarihi aynı vakit verisinden
-        datePanel = new HomeDatePanel(view);
+        // Hava kartının şehri: seçili namaz vakti şehri (MainActivity ile aynı ViewModel)
         new ViewModelProvider(requireActivity()).get(PrayerTimesViewModel.class).getState()
-                .observe(getViewLifecycleOwner(), state -> {
-                    weatherCity.setText(state.selection != null
-                            ? state.selection.getCityName()
-                            : getString(R.string.prayer_choose_city));
-                    datePanel.setTimeline(state.status == PrayerTimesViewModel.Status.OK ? state.timeline : null);
-                });
+                .observe(getViewLifecycleOwner(), state -> weatherCity = state.selection != null
+                        ? state.selection.getCityName()
+                        : getString(R.string.prayer_choose_city));
     }
 
     /**
@@ -161,21 +167,43 @@ public class Dashboard extends Fragment {
         super.onDestroy();
     }
 
-    @Override
-    public void onResume() {
-        super.onResume();
-        // Uygulama gece yarısından sonra öne gelirse tarih güncellensin
-        if (datePanel != null) {
-            datePanel.refresh();
-        }
-    }
     private void initializeHadis(Context context) {
         List<Hadis> hadisList = loadHadisListFromAssets(context);
         if (hadisList != null && !hadisList.isEmpty()) {
             Hadis randomHadis = getRandomHadis(hadisList);
-            hadisMetin.setText(randomHadis.getMetin());
+            currentHadis = randomHadis;
+            HadithText text = HadithText.of(randomHadis.getMetin());
+            hadisGiris.setText(text.intro);
+            hadisGiris.setVisibility(text.intro.isEmpty() ? View.GONE : View.VISIBLE);
+            hadisMetin.setText(text.body);
             hadisBilgi.setText(randomHadis.getAltBilgi());
+            applyHadithState();
         }
+    }
+
+    /** Kartın açık/kapalı hâli. Metin zaten sığıyorsa "Devamını oku" gösterilmez. */
+    private void applyHadithState() {
+        hadisGiris.setMaxLines(acikMi ? Integer.MAX_VALUE : HADITH_INTRO_LINES);
+        hadisMetin.setMaxLines(acikMi ? Integer.MAX_VALUE : HADITH_BODY_LINES);
+        dahaFazla.setText(acikMi ? R.string.home_hadith_less : R.string.home_hadith_more);
+        updateHadithButton();
+    }
+
+    private void updateHadithButton() {
+        // Kısaltma olup olmadığı yerleşimden sonra belli olur
+        hadisMetin.post(() -> {
+            if (binding != null) {
+                boolean expandable = acikMi || isShortened(hadisGiris) || isShortened(hadisMetin);
+                dahaFazla.setVisibility(expandable ? View.VISIBLE : View.GONE);
+                duaCardView.setClickable(expandable);
+            }
+        });
+    }
+
+    private static boolean isShortened(TextView view) {
+        Layout layout = view.getLayout();
+        return view.getVisibility() == View.VISIBLE && layout != null && layout.getLineCount() > 0
+                && layout.getEllipsisCount(layout.getLineCount() - 1) > 0;
     }
 
     /** Hava kartının nasıl yenileneceği */
@@ -221,7 +249,7 @@ public class Dashboard extends Fragment {
                 showWeather(root, cached);
             } else if (!NetworkServiceUtil.isConnected(requireContext())) {
                 // Hiç kayıtlı veri yok ve internet yok (ör. ilk açılış)
-                weatherDesc.setText(getString(R.string.weather_unavailable, weatherCity.getText()));
+                weatherDesc.setText(getString(R.string.weather_unavailable, weatherCity));
             }
             if (refresh == WeatherRefresh.IF_STALE) {
                 WeatherUpdateScheduler.refreshIfStale(requireContext(), location);
@@ -244,7 +272,7 @@ public class Dashboard extends Fragment {
                 // Hiç kayıtlı veri yok ve indirilemedi (ör. ilk açılış, internet yok)
                 Log.w("WeatherService", "Hava durumu alınamadı: " + error);
                 if (binding != null && isAdded()) {
-                    weatherDesc.setText(getString(R.string.weather_unavailable, weatherCity.getText()));
+                    weatherDesc.setText(getString(R.string.weather_unavailable, weatherCity));
                 }
             }
         });
@@ -294,11 +322,9 @@ public class Dashboard extends Fragment {
         }
     }
 
-    /** Hissedilen / Nem / Rüzgar hücresine ikon ve etiketi bir kez yazar (initializeViews). */
-    private static void bindStat(View root, int cellId, int iconRes, int labelRes) {
-        View cell = root.findViewById(cellId);
-        ((ImageView) cell.findViewById(R.id.weather_stat_icon)).setImageResource(iconRes);
-        ((TextView) cell.findViewById(R.id.weather_stat_label)).setText(labelRes);
+    /** Hissedilen / Nem / Rüzgar hücresinin etiketini bir kez yazar (initializeViews). */
+    private static void bindStat(View root, int cellId, int labelRes) {
+        ((TextView) root.findViewById(cellId).findViewById(R.id.weather_stat_label)).setText(labelRes);
     }
 
     /** Değer yoksa (eski kayıt) yer tutucu "—" gösterilir */
@@ -338,26 +364,24 @@ public class Dashboard extends Fragment {
         kBabyRefreshClick();
     }
 
+    /** Rozet kartı: listede kazanılmamış ilk rozet (sabit bir hedef) ve toplam ilerleme */
     private void initializeBadgeList() {
-        List<Badge> allBadges = badgeService.getDisableBadges();
-        // Eğer listede rozet varsa rastgele birini seç
-        if (allBadges != null && !allBadges.isEmpty()) {
-            // Rastgele index üret
-            Random random = new Random();
-            int randomIndex = random.nextInt(allBadges.size());
-
-            // Rastgele seçilen rozet
-            Badge selectedBadge = allBadges.get(randomIndex);
-
-            // UI bileşenlerini doldur
-            badgeName.setText(selectedBadge.getBadgeType().getLabel());
-            badgeDescription.setText(selectedBadge.getBadgeType().getDescription());
-            badgeIcon.setImageResource(selectedBadge.getBadgeType().getIconResId());
-            rozetBasari.setVisibility(View.VISIBLE);
-        } else {
+        List<Badge> remaining = badgeService.getDisableBadges();
+        if (remaining.isEmpty()) {
             // Kazanılmamış rozet kalmadı: boş/yer tutucu kart gösterme
             rozetBasari.setVisibility(View.GONE);
+            return;
         }
+        Badge next = remaining.get(0);
+        badgeName.setText(next.getBadgeType().getLabel());
+        badgeDescription.setText(next.getBadgeType().getDescription());
+        badgeIcon.setImageResource(next.getBadgeType().getIconResId());
+        int total = badgeService.getBadges().size();
+        int earned = total - remaining.size();
+        badgeProgress.setMax(total);
+        badgeProgress.setProgress(earned);
+        badgeProgressText.setText(getString(R.string.home_badge_progress, earned, total));
+        rozetBasari.setVisibility(View.VISIBLE);
     }
 
     private void initializeServices(Context context) {
@@ -365,9 +389,8 @@ public class Dashboard extends Fragment {
     }
 
     private void buttonClicker() {
-        yarismaCardView.setOnClickListener(v -> yarismaFragment());
-        takvimCardView.setOnClickListener(v -> takvimFragment());
-        ibadetCardView.setOnClickListener(v -> ibadetFragment());
+        rozetBasari.setOnClickListener(v -> openScreen(R.id.nav_rozet));
+        dahaFazla.setOnClickListener(v -> dahaFazlaClick());
         eBabyRefresh.setOnClickListener(v -> eBabyRefreshClick());
         kBabyRefresh.setOnClickListener(v -> kBabyRefreshClick());
         erkekCardView.setOnClickListener(v -> eCardViewPopup());
@@ -379,6 +402,9 @@ public class Dashboard extends Fragment {
     }
 
     private void hadisPaylasClick() {
+        if (currentHadis == null) {
+            return;
+        }
         // 1. LayoutInflater ile özel layout'u yükle
         LayoutInflater inflater = LayoutInflater.from(getContext());
         View shareView = inflater.inflate(R.layout.ibadet_share_card, new FrameLayout(requireContext()), false);
@@ -389,9 +415,9 @@ public class Dashboard extends Fragment {
         ImageView ivImage = shareView.findViewById(R.id.shareImage);
         ivImage.setVisibility(View.GONE);
 
-        String formattedText = getString(R.string.hadis_format, getString(R.string.hadis_header), hadisBilgi.getText());
+        String formattedText = getString(R.string.hadis_format, getString(R.string.hadis_header), currentHadis.getAltBilgi());
         rivayet.setText(formattedText);
-        hadis.setText(hadisMetin.getText());
+        hadis.setText(currentHadis.getMetin());
 
         // 3. Ölçülmeyen view'dan bitmap al (önce ölç!)
         DisplayMetrics displayMetrics = requireContext().getResources().getDisplayMetrics();
@@ -452,21 +478,8 @@ public class Dashboard extends Fragment {
                 .setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f));
         TransitionManager.beginDelayedTransition(sceneRoot, transition);
 
-        if (acikMi) {
-            hadisMetin.setMaxLines(5);
-            hadisMetin.setEllipsize(TextUtils.TruncateAt.END);
-            dahaFazla.setText(getText(R.string.devamhadis));
-            acikMi = false;
-            hadisPaylas.setVisibility(View.GONE);
-            hadisYenile.setVisibility(View.GONE);
-        } else {
-            hadisMetin.setMaxLines(Integer.MAX_VALUE);
-            hadisMetin.setEllipsize(null);
-            dahaFazla.setText(getText(R.string.dahaazhadis));
-            acikMi = true;
-            hadisPaylas.setVisibility(View.VISIBLE);
-            hadisYenile.setVisibility(View.VISIBLE);
-        }
+        acikMi = !acikMi;
+        applyHadithState();
     }
 
     private void wheatherRefreshClick() {
@@ -529,9 +542,10 @@ public class Dashboard extends Fragment {
         if (parcalar.length == 2) {
             String isim = parcalar[0].trim();
             String anlam = parcalar[1].trim();
-            // Uzun isim küçültülmez; kartta iki satıra iner
+            // Uzun isim satır kaydırır; uzun anlam kartta kısalır, dokununca tamamı açılır
             kizBebekLabel.setText(isim);
             kisimAnlami = anlam;
+            ((TextView) kizCardView.findViewById(R.id.name_card_meaning)).setText(anlam);
         }
     }
 
@@ -545,9 +559,10 @@ public class Dashboard extends Fragment {
         if (parcalar.length == 2) {
             String isim = parcalar[0].trim();
             String anlam = parcalar[1].trim();
-            // Uzun isim küçültülmez; kartta iki satıra iner
+            // Uzun isim satır kaydırır; uzun anlam kartta kısalır, dokununca tamamı açılır
             erkekBebekLabel.setText(isim);
             eisimAnlami = anlam;
+            ((TextView) erkekCardView.findViewById(R.id.name_card_meaning)).setText(anlam);
         }
     }
 
@@ -573,13 +588,14 @@ public class Dashboard extends Fragment {
         return hadisList.get(index);
     }
 
-    private void ibadetFragment() {
+    /** Menüdeki bir ekranı açar (hızlı erişim, yarışma ve rozet kartları) */
+    private void openScreen(int destinationId) {
         NavController navController = NavHostFragment.findNavController(this);
         NavOptions options = new NavOptions.Builder()
                 .setLaunchSingleTop(true)
                 .setPopUpTo(navController.getGraph().getStartDestinationId(), true)
                 .build();
-        navController.navigate(R.id.nav_gallery, null, options); // nav_gallery = menu'deki ibadet id'si
+        navController.navigate(destinationId, null, options);
     }
 
     // Takvim ekranı şehir bilgisi kullanmaz; konum şartı olmadan herkes açabilir.
@@ -588,37 +604,27 @@ public class Dashboard extends Fragment {
         startActivity(intent);
     }
 
-    private void yarismaFragment() {
-        NavController navController = NavHostFragment.findNavController(this);
-        NavOptions options = new NavOptions.Builder()
-                .setLaunchSingleTop(true)
-                .setPopUpTo(R.id.nav_dashboard, true) // Dashboard'u tamamen temizle
-                .build();
-        navController.navigate(R.id.nav_home, null, options);
-    }
-
-
     private void initializeViews(View root) {
         erkekCardView = root.findViewById(R.id.erkekCardView);
         kizCardView = root.findViewById(R.id.kizCardView);
         duaCardView = root.findViewById(R.id.duaCardView);
-        takvimCardView = root.findViewById(R.id.takvimCardView);
-        yarismaCardView = root.findViewById(R.id.yarismaCardView);
         rozetBasari = root.findViewById(R.id.rozetBasari);
-        ibadetCardView = root.findViewById(R.id.ibadetCardView);
-        setupShortcutCard(ibadetCardView, R.drawable.d_ibadet, R.string.dashboard_ibadet_label);
-        setupShortcutCard(takvimCardView, R.drawable.d_takvim, R.string.dashboard_takvim_label);
-        setupShortcutCard(yarismaCardView, R.drawable.d_yarisma, R.string.dashboard_yarisma_label);
+        setupShortcuts(root);
+        // Yarışma kartı ve üstündeki düğme aynı ekranı açar
+        View.OnClickListener openContest = v -> openScreen(R.id.nav_home);
+        root.findViewById(R.id.yarismaCardView).setOnClickListener(openContest);
+        root.findViewById(R.id.home_contest_button).setOnClickListener(openContest);
+        badgeProgress = root.findViewById(R.id.badgeProgress);
+        badgeProgressText = root.findViewById(R.id.badgeProgressText);
         badgeName = root.findViewById(R.id.badgeName);
         badgeDescription = root.findViewById(R.id.badgeDescription);
         badgeIcon = root.findViewById(R.id.badgeIcon);
         setupNameCard(erkekCardView, R.string.home_name_boy_title, R.drawable.e_baby,
-                R.color.color_name_boy_accent, R.string.home_name_boy_refresh_cd);
+                R.drawable.bg_home_name_boy, R.color.color_name_boy_text, R.color.color_name_boy_stroke,
+                R.string.home_name_boy_refresh_cd);
         setupNameCard(kizCardView, R.string.home_name_girl_title, R.drawable.k_baby,
-                R.color.color_name_girl_accent, R.string.home_name_girl_refresh_cd);
-        // "Erkek ismi" / "Kız ismi": ikisi de tek satır ya da ikisi de iki satır (uyumlu görünüm)
-        MatchedTitleLines.attach(erkekCardView.findViewById(R.id.name_card_title),
-                kizCardView.findViewById(R.id.name_card_title));
+                R.drawable.bg_home_name_girl, R.color.color_name_girl_text, R.color.color_name_girl_stroke,
+                R.string.home_name_girl_refresh_cd);
         erkekBebekLabel = erkekCardView.findViewById(R.id.name_card_value);
         kizBebekLabel = kizCardView.findViewById(R.id.name_card_value);
         eBabyRefresh = erkekCardView.findViewById(R.id.name_card_refresh);
@@ -627,39 +633,77 @@ public class Dashboard extends Fragment {
         weatherIcon = root.findViewById(R.id.weather_icon);
         weatherTemp = root.findViewById(R.id.weather_temp);
         weatherDesc = root.findViewById(R.id.weather_desc);
-        weatherCity = root.findViewById(R.id.weather_city);
-        bindStat(root, R.id.weather_stat_feels, R.drawable.ic_weather_feels, R.string.weather_feels_like);
-        bindStat(root, R.id.weather_stat_humidity, R.drawable.ic_weather_humidity, R.string.weather_humidity);
-        bindStat(root, R.id.weather_stat_wind, R.drawable.ic_weather_wind, R.string.weather_wind);
+        bindStat(root, R.id.weather_stat_feels, R.string.weather_feels_like);
+        bindStat(root, R.id.weather_stat_humidity, R.string.weather_humidity);
+        bindStat(root, R.id.weather_stat_wind, R.string.weather_wind);
         weatherStatsLayout = new WeatherStatsLayout(root.findViewById(R.id.weather_top_row),
                 root.findViewById(R.id.weather_today), root.findViewById(R.id.weather_stats_divider),
                 root.findViewById(R.id.weather_stats_row), root.findViewById(R.id.weather_stat_feels),
                 root.findViewById(R.id.weather_stat_humidity), root.findViewById(R.id.weather_stat_wind));
-        // Şehre dokununca Diyanet şehir seçimi (namaz vakitleri ve hava aynı şehirden)
-        root.findViewById(R.id.weather_city_layout).setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), CitySelectionActivity.class)));
         wheatherRefresh = root.findViewById(R.id.wheatherRefresh);
         weatherPanel = root.findViewById(R.id.weatherPanel);
         hadisBilgi = root.findViewById(R.id.hadisBilgi);
+        hadisGiris = root.findViewById(R.id.hadisGiris);
         hadisMetin = root.findViewById(R.id.hadisMetin);
+        // Pencere genişliği değişince metnin sığıp sığmadığı yeniden değerlendirilir
+        hadisMetin.addOnLayoutChangeListener((v, l, top, r, b, ol, ot, or, ob) -> {
+            if (r - l != or - ol) {
+                updateHadithButton();
+            }
+        });
         dahaFazla = root.findViewById(R.id.dahaFazla);
         hadisYenile = root.findViewById(R.id.hadisYenile);
         hadisPaylas = root.findViewById(R.id.hadisPaylas);
     }
 
-    /** Ortak kısayol kartı (item_home_shortcut_card): arka plan görseli ve başlık */
-    private static void setupShortcutCard(View card, int imageRes, int labelRes) {
-        ((ImageView) card.findViewById(R.id.shortcut_image)).setImageResource(imageRes);
-        ((TextView) card.findViewById(R.id.shortcut_label)).setText(labelRes);
+    /** Hızlı erişim: menüdeki ekranlara tek dokunuşla geçiş */
+    private void setupShortcuts(View root) {
+        setupShortcut(root, R.id.shortcut_worship, R.drawable.baseline_mosque_24,
+                R.string.home_shortcut_worship, v -> openScreen(R.id.nav_gallery));
+        setupShortcut(root, R.id.shortcut_qibla, R.drawable.baseline_near_me_24,
+                R.string.home_shortcut_qibla, v -> openScreen(R.id.nav_compass));
+        setupShortcut(root, R.id.shortcut_times, R.drawable.baseline_calendar_month_24,
+                R.string.home_shortcut_times, v -> ((MainActivity) requireActivity()).openMonthlyPrayers());
+        setupShortcut(root, R.id.shortcut_days, R.drawable.baseline_today_24,
+                R.string.home_shortcut_days, v -> takvimFragment());
+        setupShortcut(root, R.id.shortcut_contest, R.drawable.baseline_hive_24,
+                R.string.home_shortcut_contest, v -> openScreen(R.id.nav_home));
+        setupShortcut(root, R.id.shortcut_zakat, R.drawable.baseline_calculate_24,
+                R.string.home_shortcut_zakat, v -> openScreen(R.id.nav_zekat));
+        setupShortcut(root, R.id.shortcut_museum, R.drawable.baseline_museum_24,
+                R.string.home_shortcut_museum, v -> openScreen(R.id.nav_muze));
+        setupShortcut(root, R.id.shortcut_badges, R.drawable.baseline_local_activity_24,
+                R.string.home_shortcut_badges, v -> openScreen(R.id.nav_rozet));
+
+        // Yarışma altın renkle öne çıkar
+        ImageView contest = root.findViewById(R.id.shortcut_contest).findViewById(R.id.shortcut_icon);
+        contest.setBackgroundResource(R.drawable.bg_home_shortcut_gold);
+        setTint(contest, R.color.color_home_shortcut_gold);
     }
 
-    /** Ortak isim kartı (item_home_name_card): başlık, ikon, başlık vurgu rengi, yenile açıklaması */
-    private void setupNameCard(View card, int titleRes, int iconRes, int accentColorRes, int refreshCdRes) {
+    private static void setupShortcut(View root, int id, int iconRes, int nameRes, View.OnClickListener onClick) {
+        View shortcut = root.findViewById(id);
+        ((ImageView) shortcut.findViewById(R.id.shortcut_icon)).setImageResource(iconRes);
+        ((TextView) shortcut.findViewById(R.id.shortcut_name)).setText(nameRes);
+        shortcut.setOnClickListener(onClick);
+    }
+
+    /** Ortak isim kartı (item_home_name_card): başlık, görsel, renkler, yenile açıklaması */
+    private void setupNameCard(View card, int titleRes, int iconRes, int backgroundRes, int accentColorRes,
+                               int strokeColorRes, int refreshCdRes) {
         TextView title = card.findViewById(R.id.name_card_title);
         title.setText(titleRes);
         title.setTextColor(ContextCompat.getColor(card.getContext(), accentColorRes));
         ((ImageView) card.findViewById(R.id.name_card_icon)).setImageResource(iconRes);
-        card.findViewById(R.id.name_card_refresh).setContentDescription(getString(refreshCdRes));
+        card.findViewById(R.id.name_card_content).setBackgroundResource(backgroundRes);
+        ((MaterialCardView) card).setStrokeColor(ContextCompat.getColor(card.getContext(), strokeColorRes));
+        ImageButton refresh = card.findViewById(R.id.name_card_refresh);
+        setTint(refresh, accentColorRes);
+        refresh.setContentDescription(getString(refreshCdRes));
     }
 
+    private static void setTint(ImageView view, int colorRes) {
+        ImageViewCompat.setImageTintList(view, ColorStateList.valueOf(
+                ContextCompat.getColor(view.getContext(), colorRes)));
+    }
 }

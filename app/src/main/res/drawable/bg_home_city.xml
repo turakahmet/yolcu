@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Başlıktaki şehir düğmesi (48dp dokunma alanı, 40dp görünür) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/color_header_glass_stroke">
+    <item android:bottom="4dp" android:left="0dp" android:right="0dp" android:top="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/color_home_header_button" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+</ripple>

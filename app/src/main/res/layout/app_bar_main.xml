@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?><!--
     Ana ekran üst bölümü (tüm menü ekranlarında ortak). HomeHeader yönetir:
-    - Ana Sayfa: cami manzaralı büyük başlık (gölgeli büyük geri sayım ve cam vakit şeridi);
-      arka plan fotoğrafını HomeHeader kod ile verir (HeaderPhotoDrawable). İçerik kaydırılınca
-      yukarı çekilir; vakit şeridi üstte sabit kalır. Aşağı inerken önce içerik, en üstte başlık açılır.
+    - Ana Sayfa: cami fotoğrafı üstünde şehir, büyük geri sayım ve tarih; fotoğrafın alt kenarına binen
+      vakit kartı. Arka planı HomeHeader kod ile verir (HeaderPhotoDrawable). İçerik kaydırılınca
+      yukarı çekilir; vakit kartı üstte sabit kalır.
     - Diğer ekranlar: ince yeşil çubuk (ekran adı + küçük geri sayım), kaydırma yok.
     Kimlikler MainActivity ve PrayerTimesPanel tarafından kullanılır; değiştirmeyin.
 -->
@@ -28,9 +28,53 @@
             android:background="@android:color/transparent"
             app:layout_scrollFlags="scroll|snap"
             app:titleCentered="true"
-            app:titleTextAppearance="@style/TextAppearance.Yolcu.HeaderTitle" />
+            app:titleTextAppearance="@style/TextAppearance.Yolcu.HeaderTitle">
 
-        <!-- Geri sayım paneli + vakit şeridi (HomeHeader ayarlar) -->
+            <!-- Ana Sayfa: vakit ve hava durumu şehri; dokununca şehir seçimi -->
+            <LinearLayout
+                android:id="@+id/home_city"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_home_city"
+                android:contentDescription="@string/home_change_city_cd"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="10dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_location_on_24"
+                    app:tint="@color/color_on_header" />
+
+                <TextView
+                    android:id="@+id/home_city_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/empty_text"
+                    android:textColor="@color/color_on_header"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_keyboard_arrow_down_24"
+                    app:tint="@color/color_on_header" />
+            </LinearLayout>
+        </com.google.android.material.appbar.MaterialToolbar>
+
+        <!-- Geri sayım paneli + cami boşluğu (HomeHeader ayarlar) -->
         <LinearLayout
             android:id="@+id/home_header_panels"
             android:layout_width="match_parent"
@@ -38,60 +82,25 @@
             android:orientation="vertical"
             app:layout_scrollFlags="scroll|snap">
 
-            <!-- Geri sayım: Ana Sayfa'da camsız, büyük ve gölgeli; fotoğrafta caminin solundaki açık
-                 alanda durur (sağdaki boşluk camiyi açıkta bırakır). Diğer ekranlarda küçük ve ortada.
+            <!-- Geri sayım: Ana Sayfa'da solda büyük sayaç, ilerleme çubuğu ve tarih; diğer ekranlarda
+                 küçük ve ortada. Yüksekliği az pencerede tarih sağa geçer (HomeHeader).
                  Dokununca aylık vakit takvimi. -->
             <LinearLayout
                 android:id="@+id/remain_time_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/home_panel_margin"
-                android:layout_marginEnd="@dimen/home_panel_margin"
+                android:layout_marginStart="@dimen/home_side"
+                android:layout_marginEnd="@dimen/home_side"
                 android:baselineAligned="false"
                 android:contentDescription="@string/home_countdown_cd"
                 android:foreground="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:id="@+id/home_countdown_column"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1.2"
-                    android:gravity="center"
                     android:orientation="vertical">
-
-                    <!-- Üstte ortalı sıradaki vaktin ikonu, iki yanında ince çizgi (yalnızca Ana Sayfa) -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-
-                        <View
-                            android:id="@+id/home_countdown_line_start"
-                            android:layout_width="0dp"
-                            android:layout_height="1dp"
-                            android:layout_weight="1"
-                            android:background="@color/color_countdown_line" />
-
-                        <ImageView
-                            android:id="@+id/home_countdown_icon"
-                            android:layout_width="@dimen/home_countdown_icon"
-                            android:layout_height="@dimen/home_countdown_icon"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginEnd="8dp"
-                            android:importantForAccessibility="no"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/ic_prayer_ogle"
-                            app:tint="@color/color_highlight" />
-
-                        <View
-                            android:id="@+id/home_countdown_line_end"
-                            android:layout_width="0dp"
-                            android:layout_height="1dp"
-                            android:layout_weight="1"
-                            android:background="@color/color_countdown_line" />
-                    </LinearLayout>
 
                     <!-- Kerahat vaktinde vakit etiketinin üstünde küçük uyarı; diğer zamanlarda gizli
                          (PrayerTimesPanel yönetir) -->
@@ -99,8 +108,6 @@
                         android:id="@+id/home_countdown_kerahat"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:gravity="center"
                         android:letterSpacing="0.04"
                         android:shadowColor="@color/color_header_text_shadow"
                         android:shadowDy="2"
@@ -111,13 +118,11 @@
                         android:textStyle="bold"
                         android:visibility="gone" />
 
-                    <!-- Vakte kalan etiketi: her durumda aynı boyut -->
+                    <!-- Vakte kalan etiketi -->
                     <TextView
                         android:id="@+id/toolbarKalanSureLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:gravity="center"
                         android:shadowColor="@color/color_header_text_shadow"
                         android:shadowDy="2"
                         android:shadowRadius="6"
@@ -126,38 +131,38 @@
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <!-- Ana Sayfa: saat / dakika / saniye ayrı cam kutularda -->
-                    <LinearLayout
-                        android:id="@+id/home_countdown_boxes"
+                    <!-- Ana Sayfa: büyük sayaç; rakamlar eşit genişlikte (saniye değişince oynamaz) -->
+                    <TextView
+                        android:id="@+id/home_countdown_large"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:baselineAligned="false"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:fontFamily="@font/barlow_semi_condensed_semibold"
+                        android:fontFeatureSettings="tnum"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:shadowColor="@color/color_header_text_shadow"
+                        android:shadowDy="3"
+                        android:shadowRadius="12"
+                        android:text="@string/countdown_empty"
+                        android:textColor="@color/color_on_header"
+                        android:textSize="@dimen/home_countdown_large_text" />
 
-                        <include
-                            android:id="@+id/home_countdown_hours"
-                            layout="@layout/item_countdown_box" />
+                    <!-- İçinde bulunulan vaktin ne kadarı geçti -->
+                    <FrameLayout
+                        android:id="@+id/home_countdown_progress_holder"
+                        android:layout_width="@dimen/home_countdown_progress_width"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp">
 
-                        <TextView
-                            style="@style/HomeCountdownSeparator"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
-
-                        <include
-                            android:id="@+id/home_countdown_minutes"
-                            layout="@layout/item_countdown_box" />
-
-                        <TextView
-                            style="@style/HomeCountdownSeparator"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" />
-
-                        <include
-                            android:id="@+id/home_countdown_seconds"
-                            layout="@layout/item_countdown_box" />
-                    </LinearLayout>
+                        <ProgressBar
+                            android:id="@+id/home_countdown_progress"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="5dp"
+                            android:importantForAccessibility="no"
+                            android:max="1000"
+                            android:progressDrawable="@drawable/progress_home_countdown" />
+                    </FrameLayout>
 
                     <!-- Diğer ekranlarda tek satır sayaç (Ana Sayfa'da gizli) -->
                     <TextView
@@ -179,7 +184,6 @@
                         android:id="@+id/location_refresh_Layout"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
                         android:visibility="gone">
 
                         <ImageButton
@@ -193,39 +197,47 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Ana Sayfa'da caminin göründüğü sağ taraf boş kalır -->
-                <Space
-                    android:id="@+id/home_countdown_spacer"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="0.8" />
+                <!-- Miladi ve hicri tarih (HomeDatePanel) -->
+                <LinearLayout
+                    android:id="@+id/home_dates"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/date_gregorian_text"
+                        style="@style/HomeHeaderDate" />
+
+                    <TextView
+                        android:id="@+id/date_hijri_text"
+                        style="@style/HomeHeaderDate" />
+                </LinearLayout>
             </LinearLayout>
 
-            <!-- Ana Sayfa: sayaç ile vakit şeridi arasındaki cami manzarası boşluğu. Yüksekliğini
-                 HomeHeader ekran genişliğine oranla hesaplar (her cihazda aynı oran). Sayaçla birlikte
-                 yukarı kayar; şerit sabitlenince üstünde boşluk kalmaz. -->
+            <!-- Sayaç ile vakit kartı arasındaki cami boşluğu; yüksekliğini HomeHeader hesaplar -->
             <Space
                 android:id="@+id/home_strip_spacer"
                 android:layout_width="match_parent"
-                android:layout_height="0dp" />
+                android:layout_height="@dimen/home_strip_spacer_min" />
         </LinearLayout>
 
-        <!-- Vakit şeridi: sıradaki vakit altın dolgulu vurgulanır (PrayerTimesPanel).
-             Kaydırma bayrağı yok: Ana Sayfa'da içerik yukarı kayınca toolbar ve sayaç gider, şerit üstte
-             sabit kalır; içerik şeridin altından geçer. -->
+        <!-- Vakit kartı: fotoğrafın alt kenarına biner; sıradaki vakit vurgulanır (PrayerTimesPanel).
+             Kaydırma bayrağı yok: Ana Sayfa'da içerik yukarı kayınca toolbar ve sayaç gider, kart yeşil
+             başlık görünümüyle üstte sabit kalır (HomeHeader). -->
         <LinearLayout
             android:id="@+id/prayer_strip"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/home_panel_margin"
+            android:layout_marginStart="@dimen/home_strip_side"
             android:layout_marginTop="@dimen/home_strip_pinned_gap"
-            android:layout_marginEnd="@dimen/home_panel_margin"
-            android:layout_marginBottom="6dp"
-            android:background="@drawable/bg_home_glass"
+            android:layout_marginEnd="@dimen/home_strip_side"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_home_strip"
             android:baselineAligned="false"
+            android:elevation="@dimen/home_strip_elevation"
             android:orientation="horizontal"
-            android:padding="4dp">
-
+            android:padding="6dp">
             <LinearLayout
                 android:id="@+id/imsak_layout"
                 android:layout_width="0dp"

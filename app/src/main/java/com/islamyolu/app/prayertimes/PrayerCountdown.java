@@ -49,6 +49,29 @@ public final class PrayerCountdown {
         return new PrayerCountdown(next, Duration.between(now, next.instant).toMillis());
     }
 
+    /**
+     * İçinde bulunulan vaktin ne kadarı geçti (0..1). Gece yarısından sonra önceki günün yatsısı
+     * elde yoksa aynı günün yatsısından 24 saat öncesi kullanılır (fark birkaç dakikadır; yalnızca
+     * ilerleme çubuğu içindir). Hesaplanamıyorsa -1.
+     */
+    public float elapsedFraction(@NonNull PrayerTimeline timeline, @NonNull Instant now) {
+        PrayerTimeline.Moment current = timeline.current(now);
+        Instant start = current != null ? current.instant : null;
+        if (start == null) {
+            Instant isha = timeline.instantOf(next.date, PrayerSlot.YATSI);
+            start = isha != null ? isha.minus(Duration.ofDays(1)) : null;
+        }
+        if (start == null) {
+            return -1f;
+        }
+        long total = Duration.between(start, next.instant).toMillis();
+        if (total <= 0) {
+            return -1f;
+        }
+        float elapsed = Duration.between(start, now).toMillis() / (float) total;
+        return Math.max(0f, Math.min(1f, elapsed));
+    }
+
     /** Kalan süre (saniyeye yuvarlanmış, ≥ 0). */
     @NonNull
     public Duration remaining() {

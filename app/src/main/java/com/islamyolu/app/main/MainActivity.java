@@ -111,6 +111,8 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     private static final int MAIN_SCREEN_DAYS_AHEAD = 2;
     private PrayerTimesViewModel prayerTimesViewModel;
     private PrayerTimesPanel prayerTimesPanel;
+    /** Ana Sayfa başlığındaki miladi/hicri tarih */
+    private HomeDatePanel datePanel;
     @Nullable private PrayerTimesViewModel.State prayerState;
     private boolean alarmsScheduled;
     private boolean legacyMigrationChecked;
@@ -146,6 +148,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         prayerTimesViewModel.getState().observe(this, state -> {
             prayerState = state;
             prayerTimesPanel.render(state);
+            datePanel.setTimeline(state.status == PrayerTimesViewModel.Status.OK ? state.timeline : null);
             // Önceki sürümdeki gibi her açılışta alarmlar bir kez yeniden kurulur
             if (state.status == PrayerTimesViewModel.Status.OK && !alarmsScheduled) {
                 alarmsScheduled = true;
@@ -181,14 +184,17 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
             locationAccess.requestSingleLocation(false);
         }
 
-        remain_time_layout.setOnClickListener(v -> {
-            if (prayerState == null || prayerState.selection == null) {
-                Toast.makeText(this, R.string.prayer_monthly_needs_city, Toast.LENGTH_SHORT).show();
-                openCitySelection();
-                return;
-            }
-            startActivity(new Intent(MainActivity.this, MonthlyPrayerActivity.class));
-        });
+        remain_time_layout.setOnClickListener(v -> openMonthlyPrayers());
+    }
+
+    /** Aylık vakit takvimi (sayaç ve Ana Sayfa'daki Vakitler kısayolu); şehir yoksa önce şehir seçilir. */
+    void openMonthlyPrayers() {
+        if (prayerState == null || prayerState.selection == null) {
+            Toast.makeText(this, R.string.prayer_monthly_needs_city, Toast.LENGTH_SHORT).show();
+            openCitySelection();
+            return;
+        }
+        startActivity(new Intent(this, MonthlyPrayerActivity.class));
     }
 
     @Override
@@ -196,6 +202,8 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         super.onResume();
         // Şehir değişmiş veya gün dönmüş olabilir
         prayerTimesViewModel.refresh(MAIN_SCREEN_DAYS_AHEAD);
+        // Uygulama gece yarısından sonra öne gelirse tarih güncellensin
+        datePanel.refresh();
     }
 
     private void handleBack() {
@@ -235,13 +243,9 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         NavigationUI.setupWithNavController(navigationView, navController);
 
         // Büyük başlık yalnızca Ana Sayfa'da; diğer ekranlarda ince çubuk
-        homeHeader = new HomeHeader(this, binding.appBarMain.toolbar);
-        View content = findViewById(R.id.nav_host_fragment_content_main);
-        navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
-            boolean home = destination.getId() == R.id.nav_dashboard;
-            homeHeader.setExpanded(home);
-            SystemBars.setHomeNavigation(this, content, home);
-        });
+        homeHeader = new HomeHeader(this, binding.appBarMain.toolbar, prayerTimesPanel::setOnHeader);
+        navController.addOnDestinationChangedListener((controller, destination, arguments) ->
+                homeHeader.setExpanded(destination.getId() == R.id.nav_dashboard));
 
 
         // NavigationView'in header'ından View'leri bulma
@@ -355,11 +359,13 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         panelViews.kerahatLabel = findViewById(R.id.home_countdown_kerahat);
         panelViews.remainingTime = kalanSureTextView;
         panelViews.refreshLayout = locationRefreshLayout;
-        // Ana Sayfa: saat / dakika / saniye kutuları ve sıradaki vaktin ikonu
-        panelViews.remainingHours = findViewById(R.id.home_countdown_hours).findViewById(R.id.countdown_box_value);
-        panelViews.remainingMinutes = findViewById(R.id.home_countdown_minutes).findViewById(R.id.countdown_box_value);
-        panelViews.remainingSeconds = findViewById(R.id.home_countdown_seconds).findViewById(R.id.countdown_box_value);
-        panelViews.nextIcon = findViewById(R.id.home_countdown_icon);
+        // Ana Sayfa: başlıktaki şehir, büyük sayaç ve ilerleme çubuğu
+        panelViews.cityName = findViewById(R.id.home_city_name);
+        panelViews.remainingLarge = findViewById(R.id.home_countdown_large);
+        panelViews.progress = findViewById(R.id.home_countdown_progress);
+        datePanel = new HomeDatePanel(findViewById(R.id.home_dates));
+        // Şehre dokununca Diyanet şehir seçimi (namaz vakitleri ve hava aynı şehirden)
+        findViewById(R.id.home_city).setOnClickListener(v -> openCitySelection());
         prayerTimesPanel = new PrayerTimesPanel(this, panelViews, AppPreferences.from(this).settings(),
                 () -> prayerTimesViewModel.refresh(MAIN_SCREEN_DAYS_AHEAD));
     }
@@ -539,6 +545,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main, menu);
+        homeHeader.styleToolbarButtons();
         return true;
     }
 

@@ -125,4 +125,43 @@
     <!-- Yeşil başlıktaki ilerleme çubuğunun boş bölümü -->
     <color name="color_game_track">#3DFFFFFF</color>
     <color name="color_game_track_done">#A5D66A</color>
+
+    <!-- ===== Ana Sayfa ===== -->
+    <!-- Başlık fotoğrafı üstündeki karartma: üstte düğmeler, altta tarih okunur kalsın -->
+    <color name="color_home_photo_scrim_top">#D90B2F24</color>
+    <color name="color_home_photo_scrim_mid">#400B2F24</color>
+    <color name="color_home_photo_scrim_bottom">#800B2F24</color>
+    <color name="color_home_header_button">#40FFFFFF</color>
+    <color name="color_home_progress_track">#55FFFFFF</color>
+    <color name="color_home_prayer_active">#2E7D32</color>
+    <!-- Yarışma simgesi (altın zemin üstünde) -->
+    <color name="color_home_shortcut_gold">#A36F00</color>
+    <!-- Hadis kartı: krem / altın sayfa -->
+    <color name="color_hadith_start">#FFFDF6</color>
+    <color name="color_hadith_end">#FBF1D8</color>
+    <color name="color_hadith_stroke">#E8D3A0</color>
+    <color name="color_hadith_line">#D9B45F</color>
+    <color name="color_hadith_title">#8A5F00</color>
+    <color name="color_hadith_text">#2B2A22</color>
+    <color name="color_hadith_text_secondary">#6E6550</color>
+    <color name="color_hadith_button">#FFFFFF</color>
+    <!-- Hadis kartındaki ana düğme: iki temada yeşil zemin, beyaz yazı -->
+    <color name="color_home_button">#2E7D32</color>
+    <!-- İsim kartları -->
+    <color name="color_name_boy_start">#E3F1FC</color>
+    <color name="color_name_boy_end">#F7FBFF</color>
+    <color name="color_name_boy_stroke">#CFE3F4</color>
+    <color name="color_name_boy_text">#1F6FB2</color>
+    <color name="color_name_girl_start">#FCE6F1</color>
+    <color name="color_name_girl_end">#FFF9FC</color>
+    <color name="color_name_girl_stroke">#F3D3E3</color>
+    <color name="color_name_girl_text">#B23A78</color>
+    <!-- Yarışma kartı örtüsü ve altın düğmenin yazısı -->
+    <color name="color_contest_scrim_start">#F20F3D2E</color>
+    <color name="color_contest_scrim_mid">#A60F3D2E</color>
+    <color name="color_contest_scrim_end">#330F3D2E</color>
+    <color name="color_on_highlight">#3A2A00</color>
+    <!-- Rozet kartı -->
+    <color name="color_badge_glow">#26FBC02D</color>
+    <color name="color_badge_caption">#FFD866</color>
 </resources>

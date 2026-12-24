@@ -3,7 +3,6 @@ package com.islamyolu.app.main;
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
@@ -20,56 +19,79 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * Ana Sayfa başlığının fotoğraflı arka planı.
- * <p>
- * Görsel bozulmadan ölçeklenir ve başlığa sığacak şekilde kırpılır (centerCrop). Dikeyde
- * {@code focusY} oranındaki satır ortada tutulur, böylece cami ve ağaç çizgisi her ekran oranında
- * görünür kalır. Yazıların okunması için üstüne hafif karartma çizilir. Alt kenar sayfanın zemin
- * rengine solar; böylece başlık ile altındaki içerik tek parça bir manzara gibi görünür.
- * İstenirse alt köşeler yuvarlatılır (0 = köşesiz).
+ * Ana Sayfa başlığının arka planı.
+ * <ul>
+ *   <li>Açıkken: alt köşeleri yuvarlak cami fotoğrafı. Fotoğraf başlığın altına kadar inmez
+ *       ({@link #setBottomInset}); vakit kartının alt yarısı sayfa zemini üstünde kalır.</li>
+ *   <li>Yukarı kaydırılınca: fotoğrafın üstüne yeşil başlık geçişi gelir ({@link #setPinned}).</li>
+ * </ul>
+ * Görsel bozulmadan ölçeklenir ve sığacak şekilde kırpılır (centerCrop). Dikeyde {@code focusY}
+ * oranındaki satır ortada tutulur, böylece cami her ekran oranında görünür kalır.
  */
 final class HeaderPhotoDrawable extends Drawable {
 
     private final int bitmapWidth;
     private final int bitmapHeight;
-    private final float bottomRadius;
+    private final float cornerRadius;
     private final float focusY;
+    @ColorInt
+    private final int[] scrimColors;
+    @ColorInt
+    private final int pinnedStart;
+    @ColorInt
+    private final int pinnedEnd;
     private final BitmapShader shader;
     private final Paint photoPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Paint scrimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint fadePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    @ColorInt
-    private final int fadeColor;
-    /** Alt kenarda zemine solan bölümün yükseklik oranı */
-    private final float fadeRatio;
+    private final Paint pinnedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Matrix matrix = new Matrix();
-    private final Path shape = new Path();
-    private final RectF rect = new RectF();
+    private final Path photoShape = new Path();
+    private final Path pinnedShape = new Path();
+    private int bottomInset;
 
     /**
-     * @param bottomRadius alt köşe yarıçapı (px)
-     * @param scrim        fotoğraf üstündeki karartma rengi (yarı saydam)
+     * @param cornerRadius alt köşe yarıçapı (px)
      * @param focusY       görselde ortada tutulacak dikey konum (0 = üst, 1 = alt)
-     * @param fadeColor    alt kenarın solduğu zemin rengi (saydam = solma yok)
-     * @param fadeRatio    solan bölümün yükseklik oranı (0–1)
+     * @param scrimColors  yazılar okunsun diye üstten alta karartma renkleri (yarı saydam)
+     * @param pinnedStart  yukarı kaydırılınca gelen yeşil geçişin başlangıcı
+     * @param pinnedEnd    yeşil geçişin bitişi
      */
-    HeaderPhotoDrawable(@NonNull Bitmap bitmap, float bottomRadius, @ColorInt int scrim, float focusY,
-                        @ColorInt int fadeColor, float fadeRatio) {
+    HeaderPhotoDrawable(@NonNull Bitmap bitmap, float cornerRadius, float focusY, @NonNull int[] scrimColors,
+                        @ColorInt int pinnedStart, @ColorInt int pinnedEnd) {
         this.bitmapWidth = bitmap.getWidth();
         this.bitmapHeight = bitmap.getHeight();
-        this.bottomRadius = bottomRadius;
+        this.cornerRadius = cornerRadius;
         this.focusY = focusY;
+        this.scrimColors = scrimColors;
+        this.pinnedStart = pinnedStart;
+        this.pinnedEnd = pinnedEnd;
         shader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
         photoPaint.setShader(shader);
-        scrimPaint.setColor(scrim);
-        this.fadeColor = fadeColor;
-        this.fadeRatio = fadeRatio;
+        pinnedPaint.setAlpha(0);
+    }
+
+    /** Fotoğrafın altında sayfa zeminine bırakılan yükseklik (px) */
+    void setBottomInset(int inset) {
+        if (bottomInset != inset) {
+            bottomInset = inset;
+            onBoundsChange(getBounds());
+            invalidateSelf();
+        }
+    }
+
+    /** @param fraction 0 = fotoğraf, 1 = yalnızca yeşil geçiş */
+    void setPinned(float fraction) {
+        int alpha = Math.round(255 * Math.max(0f, Math.min(1f, fraction)));
+        if (pinnedPaint.getAlpha() != alpha) {
+            pinnedPaint.setAlpha(alpha);
+            invalidateSelf();
+        }
     }
 
     @Override
     protected void onBoundsChange(@NonNull Rect bounds) {
         float width = bounds.width();
-        float height = bounds.height();
+        float height = bounds.height() - bottomInset;
         if (width <= 0 || height <= 0) {
             return;
         }
@@ -84,22 +106,31 @@ final class HeaderPhotoDrawable extends Drawable {
         matrix.postTranslate(bounds.left + dx, bounds.top + dy);
         shader.setLocalMatrix(matrix);
 
-        rect.set(bounds);
-        float r = Math.min(bottomRadius, height / 2f);
-        shape.reset();
-        shape.addRoundRect(rect, new float[]{0, 0, 0, 0, r, r, r, r}, Path.Direction.CW);
+        float photoBottom = bounds.top + height;
+        setRoundedBottom(photoShape, bounds, photoBottom);
+        setRoundedBottom(pinnedShape, bounds, bounds.bottom);
+        scrimPaint.setShader(new LinearGradient(0, bounds.top, 0, photoBottom,
+                scrimColors, null, Shader.TileMode.CLAMP));
+        pinnedPaint.setShader(new LinearGradient(bounds.left, 0, bounds.right, 0,
+                pinnedStart, pinnedEnd, Shader.TileMode.CLAMP));
+    }
 
-        float fadeTop = bounds.bottom - height * fadeRatio;
-        fadePaint.setShader(new LinearGradient(0, fadeTop, 0, bounds.bottom,
-                fadeColor & 0x00FFFFFF, fadeColor, Shader.TileMode.CLAMP));
+    private void setRoundedBottom(Path path, Rect bounds, float bottom) {
+        float r = Math.min(cornerRadius, (bottom - bounds.top) / 2f);
+        path.reset();
+        path.addRoundRect(new RectF(bounds.left, bounds.top, bounds.right, bottom),
+                new float[]{0, 0, 0, 0, r, r, r, r}, Path.Direction.CW);
     }
 
     @Override
     public void draw(@NonNull Canvas canvas) {
-        canvas.drawPath(shape, photoPaint);
-        canvas.drawPath(shape, scrimPaint);
-        if (Color.alpha(fadeColor) != 0 && fadeRatio > 0f) {
-            canvas.drawPath(shape, fadePaint);
+        int pinned = pinnedPaint.getAlpha();
+        if (pinned < 255) {
+            canvas.drawPath(photoShape, photoPaint);
+            canvas.drawPath(photoShape, scrimPaint);
+        }
+        if (pinned > 0) {
+            canvas.drawPath(pinnedShape, pinnedPaint);
         }
     }
 

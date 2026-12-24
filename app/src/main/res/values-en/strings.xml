@@ -478,4 +478,22 @@
     <string name="game_match_retry">Try again</string>
     <string name="game_match_rule_correct">Correct</string>
     <string name="game_match_rule_wrong">Wrong</string>
+
+    <!-- Ana Sayfa -->
+    <string name="home_date_pattern">EEEE, d MMMM yyyy</string>
+    <string name="home_shortcut_worship">Worship</string>
+    <string name="home_shortcut_qibla">Qibla</string>
+    <string name="home_shortcut_times">Times</string>
+    <string name="home_shortcut_days">Holy Days</string>
+    <string name="home_shortcut_contest">Quiz</string>
+    <string name="home_shortcut_zakat">Zakat</string>
+    <string name="home_shortcut_museum">Museum</string>
+    <string name="home_shortcut_badges">Badges</string>
+    <string name="home_hadith_more">Read more</string>
+    <string name="home_hadith_less">Show less</string>
+    <string name="home_contest_title">Knowledge Quiz</string>
+    <string name="home_contest_text">Learn with questions, earn points and badges</string>
+    <string name="home_contest_button">Go to quizzes</string>
+    <string name="home_badge_next">Your next badge</string>
+    <string name="home_badge_progress">%1$d / %2$d badges</string>
 </resources>

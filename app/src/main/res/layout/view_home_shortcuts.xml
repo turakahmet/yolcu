@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ana Sayfa hızlı erişim: telefonda dörderli iki satır (geniş pencerede tek satır, layout-w600dp) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <include
+            android:id="@+id/shortcut_worship"
+            layout="@layout/item_home_shortcut" />
+
+        <include
+            android:id="@+id/shortcut_qibla"
+            layout="@layout/item_home_shortcut" />
+
+        <include
+            android:id="@+id/shortcut_times"
+            layout="@layout/item_home_shortcut" />
+
+        <include
+            android:id="@+id/shortcut_days"
+            layout="@layout/item_home_shortcut" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <include
+            android:id="@+id/shortcut_contest"
+            layout="@layout/item_home_shortcut" />
+
+        <include
+            android:id="@+id/shortcut_zakat"
+            layout="@layout/item_home_shortcut" />
+
+        <include
+            android:id="@+id/shortcut_museum"
+            layout="@layout/item_home_shortcut" />
+
+        <include
+            android:id="@+id/shortcut_badges"
+            layout="@layout/item_home_shortcut" />
+    </LinearLayout>
+</LinearLayout>

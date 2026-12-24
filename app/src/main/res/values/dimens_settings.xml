@@ -31,7 +31,7 @@
     <!-- Sabitlenmiş vakit şeridinin üstündeki küçük boşluk (her genişlikte aynı) -->
     <dimen name="home_strip_pinned_gap">6dp</dimen>
     <!-- Sayaç ile şerit arasındaki cami boşluğunun en az değeri -->
-    <dimen name="home_strip_spacer_min">8dp</dimen>
+    <dimen name="home_strip_spacer_min">24dp</dimen>
     <dimen name="home_weather_gap">6dp</dimen>
     <dimen name="home_weather_icon">44dp</dimen>
     <dimen name="home_weather_temp_text">26sp</dimen>
@@ -61,4 +61,15 @@
     <dimen name="home_date_icon">26dp</dimen>
     <dimen name="home_date_text">14sp</dimen>
     <dimen name="home_date_sub_text">13sp</dimen>
+    <!-- Ana Sayfa kenar boşluğu, vakit kartı ve büyük sayaç -->
+    <dimen name="home_side">16dp</dimen>
+    <!-- Menü ve zil dairelerinin ekran kenarına uzaklığı (düğme payları farklı) -->
+    <dimen name="home_toolbar_start">8dp</dimen>
+    <dimen name="home_toolbar_end">12dp</dimen>
+    <dimen name="home_strip_side">12dp</dimen>
+    <dimen name="home_strip_elevation">4dp</dimen>
+    <dimen name="home_countdown_large_text">52sp</dimen>
+    <dimen name="home_countdown_progress_width">150dp</dimen>
+    <dimen name="home_card_spacing">14dp</dimen>
+    <dimen name="home_card_radius">22dp</dimen>
 </resources>

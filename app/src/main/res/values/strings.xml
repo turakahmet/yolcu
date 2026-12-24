@@ -1395,4 +1395,23 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="game_match_retry">Tekrar dene</string>
     <string name="game_match_rule_correct">Doğru</string>
     <string name="game_match_rule_wrong">Yanlış</string>
+
+    <!-- Ana Sayfa -->
+    <string name="countdown_empty" translatable="false">--:--:--</string>
+    <string name="home_date_pattern">d MMMM yyyy EEEE</string>
+    <string name="home_shortcut_worship">İbadet</string>
+    <string name="home_shortcut_qibla">Kıble</string>
+    <string name="home_shortcut_times">Vakitler</string>
+    <string name="home_shortcut_days">Dini Günler</string>
+    <string name="home_shortcut_contest">Yarışma</string>
+    <string name="home_shortcut_zakat">Zekât</string>
+    <string name="home_shortcut_museum">Müze</string>
+    <string name="home_shortcut_badges">Rozetler</string>
+    <string name="home_hadith_more">Devamını oku</string>
+    <string name="home_hadith_less">Daha az</string>
+    <string name="home_contest_title">Bilgi Yarışması</string>
+    <string name="home_contest_text">Sorularla öğren, puan ve rozet kazan</string>
+    <string name="home_contest_button">Yarışmaya git</string>
+    <string name="home_badge_next">Sıradaki rozetin</string>
+    <string name="home_badge_progress">%1$d / %2$d rozet</string>
 </resources>

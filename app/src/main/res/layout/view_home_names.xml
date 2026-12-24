@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Erkek / kız ismi önerileri: iki kart yan yana, her zaman aynı boyda -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/home_card_spacing"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+    <include
+        android:id="@+id/erkekCardView"
+        layout="@layout/item_home_name_card" />
+
+    <Space
+        android:layout_width="12dp"
+        android:layout_height="match_parent" />
+
+    <include
+        android:id="@+id/kizCardView"
+        layout="@layout/item_home_name_card" />
+</LinearLayout>

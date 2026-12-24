@@ -2,12 +2,15 @@ package com.islamyolu.app.prayertimes.ui;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.RelativeSizeSpan;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.ColorRes;
@@ -29,7 +32,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.EnumMap;
-import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -52,16 +54,14 @@ public class PrayerTimesPanel {
         @Nullable
         public TextView kerahatLabel;
         public TextView remainingTime;
-        /** İsteğe bağlı: şehir adını gösteren alan (Ana Sayfa'da şehir hava kartında, kendi okur) */
+        /** İsteğe bağlı: şehir adını gösteren alan (Ana Sayfa'da başlıktaki şehir düğmesi) */
         @Nullable
         public TextView cityName;
         public View refreshLayout;
-        /** İsteğe bağlı: Ana Sayfa'da saat / dakika / saniye ayrı kutularda */
-        @Nullable public TextView remainingHours;
-        @Nullable public TextView remainingMinutes;
-        @Nullable public TextView remainingSeconds;
-        /** İsteğe bağlı: sıradaki vaktin ikonu (şeritteki ikonun kopyası) */
-        @Nullable public ImageView nextIcon;
+        /** İsteğe bağlı: Ana Sayfa'nın büyük sayacı (saniyesi küçük yazılır) */
+        @Nullable public TextView remainingLarge;
+        /** İsteğe bağlı: içinde bulunulan vaktin ne kadarının geçtiği (en çok {@link #PROGRESS_MAX}) */
+        @Nullable public ProgressBar progress;
     }
 
     private final Context context;
@@ -82,10 +82,20 @@ public class PrayerTimesPanel {
     /** Saniye sınırının hemen sonrasına düşmek için küçük pay */
     private static final long TICK_SLACK_MS = 15;
     private static final long RELOAD_THROTTLE_MS = 60_000;
+    /** Büyük sayaçta saniye bölümünün (":26") boyut oranı ve başladığı yer */
+    private static final float SECONDS_SCALE = 0.57f;
+    private static final int SECONDS_START = 5;
+    private static final int PROGRESS_MAX = 1000;
+    /** Geçmiş vakitlerin opaklığı */
+    private static final float PAST_ALPHA = 0.6f;
     private long lastReloadRequestMs;
 
     @Nullable private PrayerTimesViewModel.State state;
     @Nullable private PrayerSlot highlighted;
+    /** Vakit şeridi yeşil başlıkta mı (beyaz yazı) yoksa kart üstünde mi (tema renkleri) */
+    private boolean onHeader;
+    /** Sıradaki vakit bugünse ondan öncekiler geçmiş sayılır */
+    private boolean nextIsToday;
     @Nullable private final Runnable onTimelineExhausted;
 
     /**
@@ -111,7 +121,7 @@ public class PrayerTimesPanel {
 
         showTodayTimes(newState.status == PrayerTimesViewModel.Status.OK
                 ? newState.timeline.today(Instant.now()) : null);
-        resetHighlights();
+        styleCells();
 
         if (newState.status == PrayerTimesViewModel.Status.OK) {
             views.refreshLayout.setVisibility(View.GONE);
@@ -120,7 +130,7 @@ public class PrayerTimesPanel {
             stop();
             views.refreshLayout.setVisibility(View.VISIBLE);
             views.remainingTime.setText("");
-            showParts(-1);
+            showLarge(null, -1f);
             showKerahat(false);
             views.remainingLabel.setText(statusMessage(newState.status));
             views.remainingTime.setTextColor(color(R.color.color_on_header));
@@ -153,7 +163,7 @@ public class PrayerTimesPanel {
             // Eldeki günler bitti (ör. uygulama günlerce açık kaldı): Room'dan yeniden yüklenir;
             // gerçekten veri yoksa ViewModel durumu belirler
             views.remainingTime.setText("");
-            showParts(-1);
+            showLarge(null, -1f);
             showKerahat(false);
             views.remainingLabel.setText(statusMessage(PrayerTimesViewModel.Status.OUTDATED_OFFLINE));
             // Room'da da sonraki gün yoksa yükleme aynı sonucu verir: döngüye girmesin diye dakikada bir
@@ -165,18 +175,18 @@ public class PrayerTimesPanel {
             return 0;
         }
         PrayerTimeline.Moment next = countdown.next;
-        if (next.slot != highlighted) {
+        // Gece yarısı sıradaki vakit (imsak) aynı kalır ama artık bugünündür
+        if (next.slot != highlighted || nextIsToday != next.date.equals(timeline.cityToday(now))) {
             // Vakit değişti (gece yarısı yeni gün de dahil): bugünün vakitleri ve vurgu yenilenir
             showTodayTimes(today);
             highlighted = next.slot;
-            resetHighlights();
-            setActive(views.layouts.get(next.slot), true);
-            showNextIcon(views.layouts.get(next.slot));
+            nextIsToday = next.date.equals(timeline.cityToday(now));
+            styleCells();
         }
 
         Duration remaining = countdown.remaining();
         views.remainingTime.setText(countdown.text());
-        showParts(remaining.getSeconds());
+        showLarge(countdown.text(), countdown.elapsedFraction(timeline, now));
         String label = context.getString(PrayerDisplay.remainingLabelRes(next.slot));
         long minutes = remaining.toMinutes();
         boolean kerahatEnabled = settings.isKerahatOn();
@@ -224,67 +234,76 @@ public class PrayerTimesPanel {
     private void setCountdownColor(@ColorRes int colorRes) {
         int value = color(colorRes);
         views.remainingTime.setTextColor(value);
-        for (TextView part : new TextView[]{views.remainingHours, views.remainingMinutes, views.remainingSeconds}) {
-            if (part != null) {
-                part.setTextColor(value);
-            }
+        if (views.remainingLarge != null) {
+            views.remainingLarge.setTextColor(value);
         }
     }
 
-    /** Kutulara saat, dakika, saniye yazar; {@code totalSeconds < 0} ise boş gösterir. */
-    private void showParts(long totalSeconds) {
-        if (views.remainingHours == null || views.remainingMinutes == null || views.remainingSeconds == null) {
-            return;
+    /**
+     * Büyük sayaç ve ilerleme çubuğu.
+     *
+     * @param text     "02:11:26"; null ise boş sayaç
+     * @param fraction geçen oran (0..1); eksi ise çubuk gizlenir (yeri korunur)
+     */
+    private void showLarge(@Nullable String text, float fraction) {
+        if (views.remainingLarge != null) {
+            SpannableString value = new SpannableString(
+                    text != null ? text : context.getString(R.string.countdown_empty));
+            value.setSpan(new RelativeSizeSpan(SECONDS_SCALE), SECONDS_START, value.length(),
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            views.remainingLarge.setText(value);
         }
-        if (totalSeconds < 0) {
-            String empty = context.getString(R.string.countdown_box_empty);
-            views.remainingHours.setText(empty);
-            views.remainingMinutes.setText(empty);
-            views.remainingSeconds.setText(empty);
-            return;
-        }
-        views.remainingHours.setText(twoDigits(totalSeconds / 3600));
-        views.remainingMinutes.setText(twoDigits((totalSeconds % 3600) / 60));
-        views.remainingSeconds.setText(twoDigits(totalSeconds % 60));
-    }
-
-    /** Geri sayım metniyle aynı biçim: her dilde Latin rakam, iki hane */
-    private static String twoDigits(long value) {
-        return String.format(Locale.ROOT, "%02d", value);
-    }
-
-    /** Sıradaki vaktin ikonunu şeritteki hücreden kopyalar (ayrı renklendirilebilsin diye kopya). */
-    private void showNextIcon(@Nullable LinearLayout cell) {
-        if (views.nextIcon == null || cell == null || !(cell.getChildAt(0) instanceof ImageView)) {
-            return;
-        }
-        Drawable icon = ((ImageView) cell.getChildAt(0)).getDrawable();
-        Drawable.ConstantState state = icon != null ? icon.getConstantState() : null;
-        if (state != null) {
-            views.nextIcon.setImageDrawable(state.newDrawable(context.getResources()).mutate());
+        if (views.progress != null) {
+            views.progress.setVisibility(fraction < 0 ? View.INVISIBLE : View.VISIBLE);
+            views.progress.setProgress(Math.round(PROGRESS_MAX * Math.max(0f, fraction)));
         }
     }
 
-    private void resetHighlights() {
-        for (LinearLayout layout : views.layouts.values()) {
-            setActive(layout, false);
+    /** Vakit şeridi üstte sabitlenince (yeşil zemin) veya kart görünümüne dönünce çağrılır. */
+    public void setOnHeader(boolean onHeader) {
+        if (this.onHeader != onHeader) {
+            this.onHeader = onHeader;
+            styleCells();
         }
     }
 
-    /** Sıradaki vakit: altın dolgulu zemin; yazı ve ikon koyu yeşil (okunaklı kontrast). */
-    private void setActive(LinearLayout cell, boolean active) {
-        cell.setBackgroundResource(active ? R.drawable.bg_home_prayer_active : 0);
-        ColorStateList tint = ColorStateList.valueOf(color(active ? R.color.color_on_prayer_active : R.color.color_on_header));
-        for (int i = 0; i < cell.getChildCount(); i++) {
-            View child = cell.getChildAt(i);
-            if (child instanceof TextView) {
-                ((TextView) child).setTextColor(tint);
-            } else if (child instanceof ImageView) {
-                ImageViewCompat.setImageTintList((ImageView) child, tint);
-            }
+    private void styleCells() {
+        for (Map.Entry<PrayerSlot, LinearLayout> cell : views.layouts.entrySet()) {
+            PrayerSlot slot = cell.getKey();
+            boolean past = highlighted != null && nextIsToday && slot.compareTo(highlighted) < 0;
+            styleCell(cell.getValue(), slot == highlighted, past);
         }
     }
 
+    /**
+     * Sıradaki vakit: kartta yeşil, yeşil başlıkta altın dolgu. Geçmiş vakitler soluk.
+     * Hücrede sırasıyla ikon, vakit adı ve saat bulunur.
+     */
+    private void styleCell(LinearLayout cell, boolean active, boolean past) {
+        int background = 0;
+        int icon;
+        int name;
+        int time;
+        if (active) {
+            background = onHeader ? R.drawable.bg_home_prayer_active_pinned : R.drawable.bg_home_prayer_active;
+            name = onHeader ? R.color.color_on_prayer_active : R.color.color_on_header;
+            time = name;
+            icon = onHeader ? name : R.color.color_highlight;
+        } else if (onHeader) {
+            icon = R.color.color_on_header;
+            name = R.color.color_on_header;
+            time = R.color.color_on_header;
+        } else {
+            icon = R.color.color_secondary;
+            name = R.color.color_text_secondary;
+            time = R.color.color_text_primary;
+        }
+        cell.setBackgroundResource(background);
+        cell.setAlpha(past ? PAST_ALPHA : 1f);
+        ImageViewCompat.setImageTintList((ImageView) cell.getChildAt(0), ColorStateList.valueOf(color(icon)));
+        ((TextView) cell.getChildAt(1)).setTextColor(color(name));
+        ((TextView) cell.getChildAt(2)).setTextColor(color(time));
+    }
     private int statusMessage(PrayerTimesViewModel.Status status) {
         switch (status) {
             case NO_CITY:

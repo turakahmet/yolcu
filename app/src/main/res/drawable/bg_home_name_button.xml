@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- İsim kartındaki yuvarlak yenile düğmesi (48dp dokunma alanı, 36dp görünür) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/color_border">
+    <item android:bottom="6dp" android:left="6dp" android:right="6dp" android:top="6dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/color_surface" />
+        </shape>
+    </item>
+</ripple>

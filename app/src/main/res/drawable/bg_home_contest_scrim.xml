@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yarışma kartında görselin üstündeki yeşil örtü: yazı tarafı koyu, görsel tarafı açık -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:centerColor="@color/color_contest_scrim_mid"
+        android:endColor="@color/color_contest_scrim_end"
+        android:startColor="@color/color_contest_scrim_start" />
+</shape>

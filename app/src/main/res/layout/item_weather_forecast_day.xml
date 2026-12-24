@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Hava durumu kartındaki tek günlük tahmin hücresi (gün, ikon, en yüksek sıcaklık); koyu yeşil kart üstünde -->
+<!-- Hava durumu kartındaki tek günlük tahmin hücresi (gün, ikon, en yüksek sıcaklık) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:maxLines="1"
-        android:textColor="@color/color_on_header_secondary"
+        android:textColor="@color/color_text_secondary"
         android:textSize="@dimen/home_weather_day_text" />
 
     <ImageView
@@ -29,7 +29,7 @@
         android:layout_height="wrap_content"
         android:text="@string/weather_temp_placeholder"
         android:maxLines="1"
-        android:textColor="@color/color_on_header"
+        android:textColor="@color/color_text_primary"
         android:textSize="@dimen/home_weather_day_text"
         android:textStyle="bold" />
 </LinearLayout>

@@ -37,6 +37,18 @@ public class PrayerCountdownTest {
     }
 
     @Test
+    public void ilerlemeOncekiVakittenSiradakineOranlanir() {
+        // İkindi 15:21 → Akşam 17:45 (144 dk); 16:33 tam ortası = 13:33Z
+        Instant middle = Instant.parse("2026-11-04T13:33:00Z");
+        assertEquals(0.5f, PrayerCountdown.of(ADANA, middle).elapsedFraction(ADANA, middle), 0.001f);
+
+        // 4 Kasım 00:30 yerel: önceki günün yatsısı elde yok → aynı günün 19:03'ünden 24 saat öncesi
+        Instant night = Instant.parse("2026-11-03T21:30:00Z");
+        float expected = 327f / 634f; // 19:03 → 00:30 / 19:03 → 05:37
+        assertEquals(expected, PrayerCountdown.of(ADANA, night).elapsedFraction(ADANA, night), 0.001f);
+    }
+
+    @Test
     public void yatsidanSonraErtesiGununImsakinaSayar() {
         // 4 Kasım 23:00:00 yerel = 20:00Z → 5 Kasım İmsak 05:38 → 06:38:00
         PrayerCountdown c = PrayerCountdown.of(ADANA, Instant.parse("2026-11-04T20:00:00Z"));
