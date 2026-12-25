@@ -2,6 +2,8 @@ package com.islamyolu.app.account;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -32,6 +34,7 @@ import com.islamyolu.app.account.db.UserAccountEntity;
 import com.islamyolu.app.account.sync.AccountSyncScheduler;
 import com.islamyolu.app.preferences.UserPreferences;
 
+import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -45,7 +48,8 @@ import java.util.concurrent.TimeoutException;
  * <p>
  * Kurallar: ilk kez açılan hesap her zaman {@link PointsMath#DEFAULT_POINTS} ile başlar
  * (misafir puanı taşınmaz); hesap zaten varsa buluttaki puan geçerlidir. Çıkışta ve hesap
- * silindiğinde cihaz yeni bir misafire döner.
+ * silindiğinde cihaz yeni bir misafire döner. Kullanıcı adı da hesaba aittir: girişte hesaptaki
+ * ad cihaza gelir (bkz. {@link com.islamyolu.app.account.sync.UsernameSync}), çıkışta silinir.
  */
 public final class AccountService {
 
@@ -101,18 +105,40 @@ public final class AccountService {
         return user != null ? user.getEmail() : null;
     }
 
-    /** Buluta yazılacak kullanıcı adı (uygulama içindeki ad). */
+    /** Hesaba yeni belge açılırken yazılacak ad; ad girilmediyse varsayılan ad. */
     @NonNull
     public String cloudUsername() {
-        String fallback = app.getString(R.string.account_cloud_default_username);
-        String saved = userPreferences.getUsername(null);
-        // Ad hiç girilmediyse ekrandaki "Kullanıcı adınızı giriniz" yazısı buluta gitmesin
-        if (saved != null && saved.equals(app.getString(R.string.defaultUserName))) {
-            saved = null;
-        }
-        return UsernamePolicy.sanitize(saved, fallback);
+        return UsernamePolicy.sanitize(realUsername(userPreferences.getUsername(null)),
+                app.getString(R.string.account_cloud_default_username));
     }
 
+    /**
+     * Kullanıcının gerçekten girdiği ad (buluta gidecek biçimde); boşsa ya da yalnızca
+     * uygulamanın varsayılan metniyse null. Böylece varsayılan metin gerçek adın yerine geçmez.
+     */
+    @Nullable
+    public String realUsername(@Nullable String name) {
+        String clean = UsernamePolicy.sanitize(name, "");
+        if (clean.isEmpty()) {
+            return null;
+        }
+        // Belge başka dildeki bir cihazda açılmış olabilir; iki dilin varsayılanı da denetlenir
+        for (String language : new String[]{"tr", "en"}) {
+            Configuration configuration = new Configuration(app.getResources().getConfiguration());
+            configuration.setLocale(Locale.forLanguageTag(language));
+            Resources res = app.createConfigurationContext(configuration).getResources();
+            if (clean.equals(res.getString(R.string.account_cloud_default_username))
+                    || clean.equals(res.getString(R.string.defaultUserName))) {
+                return null;
+            }
+        }
+        return clean;
+    }
+
+    /** Hesaba gönderilmemiş ad değişikliği var mı. */
+    public boolean isUsernamePending() {
+        return userPreferences.isUsernamePending();
+    }
     /** Giriş/çıkış/silme işlemi sürüyor mu (ana thread'de güncellenir). */
     @NonNull
     public LiveData<Boolean> observeBusy() {
@@ -138,7 +164,7 @@ public final class AccountService {
     }
 
     /**
-     * Oturumu kapatır ve cihazı yeni misafire döndürür. Buluta gönderilmemiş puan varsa
+     * Oturumu kapatır ve cihazı yeni misafire döndürür. Buluta gönderilmemiş puan veya ad varsa
      * önce gönderilmeye çalışılır; internet yoksa o değişiklik kaybolur (ekran önceden uyarır).
      */
     public void signOut(@NonNull ResultCallback callback) {
@@ -148,18 +174,23 @@ public final class AccountService {
         busy.setValue(true);
         worker.execute(() -> {
             UserAccountEntity account = repository.current();
-            if (account.isPendingSync() && account.getFirebaseUid() != null
-                    && NetworkServiceUtil.isConnected(app)) {
+            String uid = account.getFirebaseUid();
+            if (uid != null && NetworkServiceUtil.isConnected(app)) {
+                String pendingName = isUsernamePending()
+                        ? realUsername(userPreferences.getUsername(null)) : null;
                 try {
-                    store().push(account.getFirebaseUid(), cloudUsername(),
-                            account.getPoints(), account.getPointsUpdatedAt());
+                    if (account.isPendingSync()) {
+                        store().push(uid, pendingName, account.getPoints(), account.getPointsUpdatedAt());
+                    } else if (pendingName != null) {
+                        store().pushUsername(uid, pendingName);
+                    }
                 } catch (CloudAccountStore.CloudException e) {
-                    Log.w(TAG, "Çıkış öncesi puan gönderilemedi", e);
+                    Log.w(TAG, "Çıkış öncesi puan/ad gönderilemedi", e);
                 }
             }
             AccountSyncScheduler.cancel(app);
             FirebaseAuth.getInstance().signOut();
-            repository.resetToGuest();
+            becomeGuest();
             main.post(() -> google().clearState(app));
             deliver(callback, null);
         });
@@ -204,15 +235,18 @@ public final class AccountService {
                 return AccountError.GENERIC;
             }
             String uid = user.getUid();
+            String localName = userPreferences.getUsername(null);
             CloudUser cloud = store().fetch(uid);
             long now = System.currentTimeMillis();
             if (cloud == null) {
                 // İlk giriş: hesap varsayılan puanla açılır, misafir puanı taşınmaz
                 cloud = store().create(uid, cloudUsername(), PointsMath.DEFAULT_POINTS, now);
             }
+            // Hesapta kayıtlı ad varsa cihaza gelir; yoksa cihazdaki ad kalır, eşitleme onu gönderir
+            String accountName = realUsername(cloud.getUsername());
+            userPreferences.setSyncedUsername(localName, accountName != null ? accountName : localName);
             repository.replace(UserAccountEntity.signedIn(uid, cloud.getPoints(),
                     cloud.getPointsUpdatedAt(), now));
-            // Kullanıcı adı buluttakinden farklıysa eşitleme günceller
             AccountSyncScheduler.requestSync(app);
             return null;
         } catch (CloudAccountStore.CloudException | AuthException e) {
@@ -229,7 +263,7 @@ public final class AccountService {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
             // Oturum zaten yok: cihazı misafire döndürmek yeterli
-            repository.resetToGuest();
+            becomeGuest();
             return null;
         }
         try {
@@ -248,9 +282,16 @@ public final class AccountService {
             return isNetworkError(e) ? AccountError.NO_NETWORK : AccountError.GENERIC;
         }
         FirebaseAuth.getInstance().signOut();
-        repository.resetToGuest();
+        becomeGuest();
         main.post(() -> google().clearState(app));
         return null;
+    }
+
+    /** Puan ve ad hesaba aittir; cihazda kalıp sonraki hesaba geçmez. Profil resmi cihazda kalır. */
+    @WorkerThread
+    private void becomeGuest() {
+        repository.resetToGuest();
+        userPreferences.clearUsername();
     }
 
     /** Ön koşulları denetler ve işlemi başlatır; başka işlem sürüyorsa ikincisi başlamaz. */

@@ -126,7 +126,7 @@ public class AccountSettingsFragment extends Fragment {
     }
 
     private void confirmSignOut() {
-        boolean pending = account != null && account.isPendingSync();
+        boolean pending = (account != null && account.isPendingSync()) || service.isUsernamePending();
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.account_sign_out_confirm_title)
                 .setMessage(pending ? R.string.account_sign_out_confirm_message_pending

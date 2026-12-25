@@ -71,16 +71,28 @@ public final class CloudAccountStore {
         return new CloudUser(username, initialPoints, now, true);
     }
 
-    /** Cihazdaki puanı ve kullanıcı adını buluta yazar. */
+    /** Cihazdaki puanı ve kullanıcı adını buluta yazar; ad null ise buluttaki ada dokunulmaz. */
     @WorkerThread
-    public void push(@NonNull String uid, @NonNull String username, int points,
+    public void push(@NonNull String uid, @Nullable String username, int points,
                      long pointsUpdatedAt) throws CloudException {
         Map<String, Object> data = new HashMap<>();
         // Eski belgelerde (uid alanı eklenmeden önce açılanlar) ilk eşitlemede alan tamamlanır
         data.put(CloudUser.FIELD_UID, uid);
-        data.put(CloudUser.FIELD_USERNAME, username);
+        if (username != null) {
+            data.put(CloudUser.FIELD_USERNAME, username);
+        }
         data.put(CloudUser.FIELD_POINTS, points);
         data.put(CloudUser.FIELD_POINTS_UPDATED_AT, pointsUpdatedAt);
+        data.put(CloudUser.FIELD_UPDATED_AT, FieldValue.serverTimestamp());
+        await(doc(uid).update(data));
+    }
+
+    /** Yalnızca kullanıcı adını yazar; puana dokunmaz. */
+    @WorkerThread
+    public void pushUsername(@NonNull String uid, @NonNull String username) throws CloudException {
+        Map<String, Object> data = new HashMap<>();
+        data.put(CloudUser.FIELD_UID, uid);
+        data.put(CloudUser.FIELD_USERNAME, username);
         data.put(CloudUser.FIELD_UPDATED_AT, FieldValue.serverTimestamp());
         await(doc(uid).update(data));
     }

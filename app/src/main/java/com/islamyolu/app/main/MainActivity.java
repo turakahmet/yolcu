@@ -203,6 +203,8 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         prayerTimesViewModel.refresh(MAIN_SCREEN_DAYS_AHEAD);
         // Uygulama gece yarısından sonra öne gelirse tarih güncellensin
         datePanel.refresh();
+        // Ayarlardaki giriş/çıkış adı değiştirmiş olabilir
+        drawerHeader.refreshProfile();
     }
 
     private void handleBack() {
@@ -524,8 +526,8 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
                     } else {
                         userPrefs.setUsername(newUsername);
                         drawerHeader.refreshProfile();
-                        // Hesaplı kullanıcıda yeni ad buluta da yazılır (misafirde iş hemen biter)
-                        AccountSyncScheduler.requestPush(this);
+                        // Hesaplı kullanıcıda yeni ad hemen hesaba yazılır (misafirde iş hemen biter)
+                        AccountSyncScheduler.requestSync(this);
 
                         // Kullanıcıya bilgi ver
                         Toast.makeText(MainActivity.this, getString(R.string.valid_username_1) + " " + newUsername, Toast.LENGTH_SHORT).show();

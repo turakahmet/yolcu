@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 
 import com.islamyolu.app.account.cloud.UsernamePolicy;
 import com.islamyolu.app.account.sync.SyncDecision;
+import com.islamyolu.app.account.sync.UsernameSync;
 
 import org.junit.Test;
 
@@ -32,6 +33,32 @@ public class AccountSyncRulesTest {
     public void yalnizcaKullaniciAdiDegistiyse_gonderilir() {
         assertEquals(SyncDecision.PUSH,
                 SyncDecision.decide(false, 900, 2_000L, 900, 2_000L, "Ayşe", "Ali"));
+    }
+
+    @Test
+    public void yeniCihazdaAdYoksa_hesaptakiAdGelir() {
+        assertEquals(UsernameSync.PULL, UsernameSync.decide(null, false, "Ali"));
+    }
+
+    @Test
+    public void baskaCihazdaDegisenAd_buCihazaGelir() {
+        assertEquals(UsernameSync.PULL, UsernameSync.decide("Ali", false, "Ayşe"));
+    }
+
+    @Test
+    public void buCihazdaDuzenlenenAd_hesabaYazilir() {
+        assertEquals(UsernameSync.PUSH, UsernameSync.decide("Ayşe", true, "Ali"));
+    }
+
+    @Test
+    public void hesaptaAdYoksa_cihazdakiAdYazilir() {
+        assertEquals(UsernameSync.PUSH, UsernameSync.decide("Ali", false, null));
+    }
+
+    @Test
+    public void adlarAyniysaVeyaHicYoksa_islemYok() {
+        assertEquals(UsernameSync.NONE, UsernameSync.decide("Ali", true, "Ali"));
+        assertEquals(UsernameSync.NONE, UsernameSync.decide(null, false, null));
     }
 
     @Test
