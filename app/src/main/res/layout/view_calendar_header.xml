@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/calendarHeader"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_app_header"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:paddingHorizontal="8dp"
+    android:paddingVertical="8dp">
+
+    <ImageButton
+        android:id="@+id/calendarBack"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_ibadet_header_button"
+        android:contentDescription="@string/settings_navigate_up"
+        android:src="@drawable/baseline_keyboard_arrow_left_24" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/calendarTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/aylikNamazTakvim"
+            android:textColor="@color/color_on_header"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/calendarHijri"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/color_on_header_secondary"
+            android:textSize="13sp"
+            tools:text="16 Recep 1448" />
+    </LinearLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/calendarCity"
+        style="@style/IbadetHeaderButton"
+        android:layout_width="wrap_content"
+        android:drawablePadding="4dp"
+        android:maxWidth="180dp"
+        android:paddingHorizontal="14dp"
+        android:textSize="14sp"
+        app:drawableStartCompat="@drawable/baseline_location_on_24"
+        app:drawableTint="@color/color_highlight"
+        tools:text="ANKARA" />
+</LinearLayout>

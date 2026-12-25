@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="qibla_cardinals">
+        <item>K</item>
+        <item>D</item>
+        <item>G</item>
+        <item>B</item>
+    </string-array>
+    <string name="qibla_status_right">Sağa dönün</string>
+    <string name="qibla_status_left">Sola dönün</string>
+    <string name="qibla_status_turn_sub">Kâbe işareti yukarıdaki oka gelene kadar</string>
+    <string name="qibla_status_aligned">Kıbleye yöneldiniz</string>
+    <string name="qibla_status_aligned_sub">Telefonu bu yönde tutun</string>
+    <string name="qibla_status_searching">Konumunuz aranıyor</string>
+    <string name="qibla_status_searching_sub">Kıble açısı konumunuza göre hesaplanır</string>
+    <string name="qibla_status_no_location">Konumunuz bilinmiyor</string>
+    <string name="qibla_status_no_location_sub">Kıbleyi görmek için aşağıdan konumu yenileyin</string>
+    <string name="qibla_status_no_sensor_sub">Kıble açınız kuzeye göre gösteriliyor</string>
+    <string name="qibla_status_preparing">Pusula hazırlanıyor</string>
+    <string name="qibla_status_preparing_sub">Telefonu yere paralel tutun</string>
+    <string name="qibla_center_right">sağa dönün</string>
+    <string name="qibla_center_left">sola dönün</string>
+    <string name="qibla_center_aligned">Kıble</string>
+    <string name="qibla_center_aligned_sub">tam karşınızda</string>
+    <string name="qibla_center_from_north">kuzeyden sağa</string>
+    <string name="qibla_dial_cd">Kıble pusulası. Kıble açısı kuzeyden sağa %d derece</string>
+    <string name="qibla_bearing_label">Kıble açısı</string>
+    <string name="qibla_distance_label">Kâbe\'ye uzaklık</string>
+    <string name="qibla_accuracy_label">Pusula</string>
+    <string name="qibla_degrees" translatable="false">%d°</string>
+    <string name="qibla_km">%s km</string>
+    <string name="qibla_unknown" translatable="false">—</string>
+    <string name="qibla_accuracy_high">İyi</string>
+    <string name="qibla_accuracy_medium">Orta</string>
+    <string name="qibla_accuracy_low">Zayıf</string>
+    <string name="qibla_place_current">Güncel konum</string>
+    <string name="qibla_place_saved">Kayıtlı son konum</string>
+    <string name="qibla_place_found">Konum bulundu</string>
+    <string name="qibla_place_none">Konum yok</string>
+    <string name="qibla_place_none_note">Yenile\'ye dokunun</string>
+    <string name="qibla_place_searching">Aranıyor…</string>
+    <string name="qibla_refresh">Yenile</string>
+    <string name="qibla_refresh_cd">Konumu yenile</string>
+    <string name="qibla_help">Nasıl kullanılır?</string>
+    <string name="qibla_help_title">Kıble nasıl bulunur?</string>
+    <string-array name="qibla_help_steps">
+        <item>Konumunuzu açın; altta il ve ilçenizin doğru yazdığına bakın.</item>
+        <item>Telefonu yere paralel tutun; metal eşya ve mıknatıslı kılıftan uzaklaştırın.</item>
+        <item>Yazan yöne doğru yavaşça dönün.</item>
+        <item>Kâbe işareti üstteki oka gelince halka altın rengi olur ve telefon hafifçe titrer.</item>
+    </string-array>
+    <string name="qibla_help_warning">Telefon pusulası her zaman kesin sonuç vermeyebilir. Emin olmak için yakınınızdaki camiyi esas alın.</string>
+    <string name="qibla_permission_message">Kıble açısı bulunduğunuz yere göre hesaplanır. Yaklaşık konum yeterlidir.</string>
+    <string name="qibla_permission_allow">İzin ver</string>
+    <string name="qibla_permission_later">Şimdi değil</string>
+    <string name="qibla_no_sensor_title">Telefonunuzda pusula yok</string>
+    <string name="qibla_no_sensor_message">Yön oku gösterilemiyor ama kıble açınız kuzeyden sağa doğru %d°. Başka bir pusulayla bu açıya dönebilirsiniz.</string>
+    <string name="qibla_calibrate_title">Pusulayı ayarlayın</string>
+    <string name="qibla_calibrate_message">Telefonu havada birkaç kez 8 çizer gibi hareket ettirin; metal eşyalardan ve mıknatıslı kılıftan uzaklaştırın.</string>
+</resources>

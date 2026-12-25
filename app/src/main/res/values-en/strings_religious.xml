@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="religious_three_months">Start of the Three Months</string>
+    <string name="religious_regaib">Laylat al-Raghaib</string>
+    <string name="religious_mirac">Laylat al-Miraj</string>
+    <string name="religious_berat">Laylat al-Baraah</string>
+    <string name="religious_ramadan">Start of Ramadan</string>
+    <string name="religious_qadr">Laylat al-Qadr</string>
+    <string name="religious_eid_al_fitr">Eid al-Fitr</string>
+    <string name="religious_eid_al_adha">Eid al-Adha</string>
+    <string name="religious_new_year">Islamic New Year</string>
+    <string name="religious_ashura">Day of Ashura</string>
+    <string name="religious_mawlid">Mawlid al-Nabi</string>
+    <string name="religious_next">Next religious day</string>
+    <string name="religious_upcoming">Upcoming</string>
+    <string name="religious_passed">Passed</string>
+    <string name="religious_eve">Eve</string>
+    <string name="religious_nth_day">Day %1$d</string>
+    <string name="religious_range_with_eve">%1$s · Eve %2$s</string>
+    <string name="religious_night_note">The night between %1$s and %2$s.</string>
+    <plurals name="religious_days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <!-- Büyük yazılan sayının yanında -->
+    <plurals name="religious_days_unit">
+        <item quantity="one">day left</item>
+        <item quantity="other">days left</item>
+    </plurals>
+</resources>

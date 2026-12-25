@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ZekatField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:background">@drawable/bg_zekat_field</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:importantForAutofill">no</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:textColorHint">@color/color_text_secondary</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+    <style name="ZekatField.Amount">
+        <item name="android:digits">0123456789.,</item>
+        <item name="android:inputType">numberDecimal</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="ZekatLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textColor">@color/color_text_secondary</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+</resources>

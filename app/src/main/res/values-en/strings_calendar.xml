@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calendar_today">Today</string>
+    <string name="calendar_day">Day</string>
+    <string name="calendar_next_time">At %1$s</string>
+    <string name="calendar_no_city_title">No city selected</string>
+    <string name="calendar_retry">Refresh</string>
+    <string name="calendar_day_subtitle">%1$s · %2$s</string>
+</resources>

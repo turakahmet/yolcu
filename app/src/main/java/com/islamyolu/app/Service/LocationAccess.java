@@ -21,6 +21,7 @@ import androidx.lifecycle.LifecycleOwner;
 
 import com.islamyolu.app.R;
 import com.islamyolu.app.Utils.AppLogger;
+import com.islamyolu.app.ui.MessageSheetFragment;
 
 import java.util.Map;
 import java.util.function.Supplier;
@@ -119,7 +120,7 @@ public final class LocationAccess {
                     source.getLifecycle().removeObserver(this);
                     fragmentManager.get().setFragmentResultListener(LocationEnableDialogFragment.RESULT_KEY, owner,
                             (key, bundle) -> onEnableDialogAnswered(
-                                    bundle.getBoolean(LocationEnableDialogFragment.RESULT_ACCEPTED)));
+                                    bundle.getBoolean(MessageSheetFragment.RESULT_ACCEPTED)));
                 }
             }
         });
@@ -161,7 +162,7 @@ public final class LocationAccess {
         if (!askToEnableServices || fm.isStateSaved()) {
             callback.onUnavailable(LocationService.Unavailable.SERVICES_OFF);
         } else if (fm.findFragmentByTag(LocationEnableDialogFragment.TAG) == null) {
-            LocationEnableDialogFragment.newInstance(options.servicesOffMessage, options.declineLabel)
+            LocationEnableDialogFragment.newInstance(context.get(), options.servicesOffMessage, options.declineLabel)
                     .show(fm, LocationEnableDialogFragment.TAG);
         }
     }

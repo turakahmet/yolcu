@@ -19,6 +19,8 @@ import com.islamyolu.app.prayertimes.sync.PrayerTimesSyncScheduler;
 import com.islamyolu.app.sound.SoundManager;
 import com.islamyolu.app.theme.AppThemeManager;
 import com.islamyolu.app.weather.WeatherUpdateScheduler;
+import com.islamyolu.app.zekat.ZekatRepository;
+import com.islamyolu.app.zekat.db.ZekatDatabase;
 
 import java.time.Clock;
 
@@ -34,6 +36,7 @@ public class IslamYoluApplication extends Application {
     private volatile UserAccountRepository userAccountRepository;
     private volatile AccountService accountService;
     private volatile PointsService pointsService;
+    private volatile ZekatRepository zekatRepository;
 
     @Override
     public void onCreate() {
@@ -151,6 +154,22 @@ public class IslamYoluApplication extends Application {
                             new PrayerTimesValidator(),
                             Clock.systemUTC());
                     prayerTimesRepository = result;
+                }
+            }
+        }
+        return result;
+    }
+
+    /** Zekât kayıtları; ana veritabanından ayrı dosyada tutulur (bkz. ZekatDatabase). */
+    @NonNull
+    public ZekatRepository getZekatRepository() {
+        ZekatRepository result = zekatRepository;
+        if (result == null) {
+            synchronized (this) {
+                result = zekatRepository;
+                if (result == null) {
+                    result = new ZekatRepository(ZekatDatabase.create(this).dao());
+                    zekatRepository = result;
                 }
             }
         }

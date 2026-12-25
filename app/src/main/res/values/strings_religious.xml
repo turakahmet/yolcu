@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="religious_three_months">Üç Ayların Başlangıcı</string>
+    <string name="religious_regaib">Regaib Kandili</string>
+    <string name="religious_mirac">Miraç Kandili</string>
+    <string name="religious_berat">Berat Kandili</string>
+    <string name="religious_ramadan">Ramazan Başlangıcı</string>
+    <string name="religious_qadr">Kadir Gecesi</string>
+    <string name="religious_eid_al_fitr">Ramazan Bayramı</string>
+    <string name="religious_eid_al_adha">Kurban Bayramı</string>
+    <string name="religious_new_year">Hicri Yılbaşı</string>
+    <string name="religious_ashura">Aşure Günü</string>
+    <string name="religious_mawlid">Mevlid Kandili</string>
+    <string name="religious_next">Sıradaki dini gün</string>
+    <string name="religious_upcoming">Yaklaşan</string>
+    <string name="religious_passed">Geçti</string>
+    <string name="religious_eve">Arefe</string>
+    <string name="religious_nth_day">%1$d. gün</string>
+    <string name="religious_range_with_eve">%1$s · Arefe %2$s</string>
+    <string name="religious_night_note">%1$s gününü %2$s gününe bağlayan gecedir.</string>
+    <plurals name="religious_days_left">
+        <item quantity="one">%d gün kaldı</item>
+        <item quantity="other">%d gün kaldı</item>
+    </plurals>
+    <!-- Büyük yazılan sayının yanında -->
+    <plurals name="religious_days_unit">
+        <item quantity="one">gün kaldı</item>
+        <item quantity="other">gün kaldı</item>
+    </plurals>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="color_qibla_center">#EEF3EC</color>
+    <color name="color_qibla_tick">#9AA79F</color>
+    <!-- Kâbe işareti her iki temada koyu -->
+    <color name="color_qibla_kaaba">#16201B</color>
+</resources>

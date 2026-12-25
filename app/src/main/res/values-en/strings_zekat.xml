@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zekat_state_closed">Collapsed</string>
+    <plurals name="zekat_assets_count">
+        <item quantity="one">%d asset</item>
+        <item quantity="other">%d assets</item>
+    </plurals>
+    <plurals name="zekat_debts_count">
+        <item quantity="one">%d debt</item>
+        <item quantity="other">%d debts</item>
+    </plurals>
+    <plurals name="zekat_imported">
+        <item quantity="one">%d record added</item>
+        <item quantity="other">%d records added</item>
+    </plurals>
+    <plurals name="zekat_missing_prices">
+        <item quantity="one">%d item has no price and is not included.</item>
+        <item quantity="other">%d items have no price and are not included.</item>
+    </plurals>
+    <plurals name="zekat_records_count">
+        <item quantity="one">%d record</item>
+        <item quantity="other">%d records</item>
+    </plurals>
+    <string-array name="zekat_answers">
+        <item>It is the least amount of wealth that makes zakat due. Someone who owns 80.18 grams of gold, or assets worth that much, beyond basic needs and debts gives zakat once a year has passed.</item>
+        <item>The home you live in, the car you use, household goods, clothes and the tools of your trade are basic needs and are left out. Goods bought to be sold are included.</item>
+        <item>The zakat year follows the lunar (Hijri) calendar and the rate is 2.5%. If you use the solar calendar, the year is about 11 days longer, so the rate is 2.577%.</item>
+        <item>Money you are sure to get back counts as an asset. Leave out money you do not expect to get back until you receive it.</item>
+        <item>Zakat on crops is called ushr and is given at harvest, without waiting a year. It is one tenth for rain-fed crops and one twentieth for crops with costly irrigation. The crop should be over about 650 kg after expenses; the app does not check this, so please judge it yourself.</item>
+        <item>It is given to those named in the Quran, At-Tawbah 60, among them the poor, the needy, those who cannot pay their debts, stranded travellers and those in the way of Allah. Brothers, sisters, uncles and aunts in need can also receive it.</item>
+        <item>Parents and grandparents, children and grandchildren, your spouse, people who own nisab, and non-Muslims.</item>
+    </string-array>
+    <string-array name="zekat_questions">
+        <item>What is nisab?</item>
+        <item>Which goods are not included?</item>
+        <item>Lunar or solar year?</item>
+        <item>Do I pay zakat on money owed to me?</item>
+        <item>How does it work for crops?</item>
+        <item>Who can receive zakat?</item>
+        <item>Who cannot receive zakat?</item>
+    </string-array>
+    <string-array name="zekat_steps">
+        <item>Add up your money, gold, currency, trade goods and receivables.</item>
+        <item>Deduct your debts. What is left is your net assets.</item>
+        <item>If your net assets reach the value of 80.18 g of gold and a year has passed, give 2.5% for a lunar year or 2.577% for a solar year.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="museum_side">16dp</dimen>
+    <!-- Alçak pencerede (bölünmüş ekran) yazıya yer kalsın -->
+    <dimen name="museum_gallery">200dp</dimen>
+    <dimen name="museum_thumb_stroke">3dp</dimen>
+</resources>

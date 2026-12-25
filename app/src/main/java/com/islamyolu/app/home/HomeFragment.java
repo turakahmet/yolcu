@@ -1,280 +1,119 @@
 package com.islamyolu.app.home;
 
-import android.app.Dialog;
-import android.content.Context;
-import android.content.Intent;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.RadioGroup;
-import android.widget.SeekBar;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
 
-import com.islamyolu.app.Entity.SoruTip;
 import com.islamyolu.app.R;
-import com.islamyolu.app.Rozet.BadgeType;
-import com.islamyolu.app.Service.BadgeService;
 import com.islamyolu.app.Service.NetworkServiceUtil;
-import com.islamyolu.app.sound.AppSound;
-import com.islamyolu.app.sound.SoundManager;
+import com.islamyolu.app.databinding.FragmentHomeBinding;
+import com.islamyolu.app.points.PointsService;
 import com.islamyolu.app.preferences.AppPreferences;
 import com.islamyolu.app.preferences.GamePreferences;
-import com.islamyolu.app.databinding.FragmentHomeBinding;
-import com.islamyolu.app.game.GenericGameActivity;
-import com.islamyolu.app.game.InfoGameActivity;
-import com.islamyolu.app.game.MatchesGameActivity;
-import com.islamyolu.app.game.WordGameActivity;
+import com.islamyolu.app.sound.AppSound;
+import com.islamyolu.app.sound.SoundManager;
+import com.islamyolu.app.ui.GridColumns;
+import com.islamyolu.app.ui.MessageSheetFragment;
 
-import java.util.Objects;
-
+/** Yarışma menüsü. */
 public class HomeFragment extends Fragment {
 
+    private static final String REQUEST_NETWORK = "contestNetwork";
+    private static final String STATE_PENDING = "contestPending";
+    private static final String TAG_SHEET = "contestSheet";
+    private static final int MIN_TWO_COLUMN_DP = 280;
+    private static final int WIDE_DP = 600;
+
     private FragmentHomeBinding binding;
-    private SoundManager sounds;
-    private BadgeService badgeService;
-    private Dialog mDialog;
+    private ContestAdapter adapter;
+    /** İnternet olmadığı için açılamayan oyun; "Yeniden dene" bununla sürer */
+    @Nullable
+    private ContestGame pending;
 
-    private final String INFO_GAME_COUNT_KEY = "infoGameCount";
-    private final String WORD_GAME_COUNT_KEY = "wordGameCount";
-    private final String MATCHES_GAME_COUNT_KEY = "matchesGameCount";
-    private final String KURAN_GAME_COUNT_KEY = "kuranGameCount";
-    private final String SIYER_GAME_COUNT_KEY = "siyerGameCount";
-    private final String PEYGAMBERLER_GAME_COUNT_KEY = "peygamberlerGameCount";
-    private final String ISLAMTARIHI_GAME_COUNT_KEY = "islamTarihiGameCount";
-    private final int GAME_THRESHOLD = 10;  // 10 defa tıklama sonrası rozet için
-    private GamePreferences gamePrefs;
-
-
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             ViewGroup container, Bundle savedInstanceState) {
-
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
-        View root = binding.getRoot();
-        initializeServices(binding.getRoot());
-        sounds.play(AppSound.COMMON_BUTTON);
-
-        // "Oyna" butonlarını bağlama
-        Button playInfoGameButton = root.findViewById(R.id.play_info_game_button);
-        Button playWordGameButton = root.findViewById(R.id.play_word_game_button);
-        Button playMatchesGameButton = root.findViewById(R.id.play_matches_game_button);
-        Button playYarismaKuran = root.findViewById(R.id.play_yarisma_kuran_button);
-        Button playYarismaSiyerButton = root.findViewById(R.id.play_yarisma_siyer_button);
-        Button playPeygamberlerTarihiButton = root.findViewById(R.id.play_peygamberler_tarihi_button);
-        Button playIslamTarihiButton = root.findViewById(R.id.play_islam_tarihi_button);
-
-        // Bilgi oyunu butonuna tıklama olayını tanımla
-        playInfoGameButton.setOnClickListener(v -> {
-            incrementGameCount(INFO_GAME_COUNT_KEY);
-            if (!isNetworkAvailable(requireContext())) {
-                showHintPopup();
-                return;
-            }
-            // Bilgi oyununu aç
-            sounds.play(AppSound.PLAY_GAME);
-            Intent intent = new Intent(getActivity(), InfoGameActivity.class);
-            startActivity(intent);
-        });
-
-        // Kelime oyunu butonuna tıklama olayını tanımla
-        playWordGameButton.setOnClickListener(v -> {
-            incrementGameCount(WORD_GAME_COUNT_KEY);
-            if (!isNetworkAvailable(requireContext())) {
-                showHintPopup();
-                return;
-            }
-            // Kelime oyununu aç
-            sounds.play(AppSound.PLAY_GAME);
-            Intent intent = new Intent(getActivity(), WordGameActivity.class);
-            startActivity(intent);
-        });
-
-        // Esleme oyunu butonuna tıklama olayını tanımla
-        playMatchesGameButton.setOnClickListener(v -> {
-            incrementGameCount(MATCHES_GAME_COUNT_KEY);
-            if (!isNetworkAvailable(requireContext())) {
-                showHintPopup();
-                return;
-            }
-            // Kelime oyununu aç
-            sounds.play(AppSound.PLAY_GAME);
-            Intent intent = new Intent(getActivity(), MatchesGameActivity.class);
-            startActivity(intent);
-        });
-
-
-        playYarismaKuran.setOnClickListener(v -> {
-            incrementGameCount(KURAN_GAME_COUNT_KEY);
-            if (!isNetworkAvailable(requireContext())) {
-                showHintPopup();
-                return;
-            }
-            showGameSettigPopup(SoruTip.KURAN.name());
-
-        });
-
-
-        playYarismaSiyerButton.setOnClickListener(v -> {
-            incrementGameCount(SIYER_GAME_COUNT_KEY);
-            if (!isNetworkAvailable(requireContext())) {
-                showHintPopup();
-                return;
-            }
-            showGameSettigPopup(SoruTip.SIYER.name());
-
-        });
-
-
-        playPeygamberlerTarihiButton.setOnClickListener(v -> {
-            incrementGameCount(PEYGAMBERLER_GAME_COUNT_KEY);
-            if (!isNetworkAvailable(requireContext())) {
-                showHintPopup();
-                return;
-            }
-            showGameSettigPopup(SoruTip.PEYGAMBERLER_TARIHI.name());
-
-        });
-
-        playIslamTarihiButton.setOnClickListener(v -> {
-            incrementGameCount(ISLAMTARIHI_GAME_COUNT_KEY);
-            if (!isNetworkAvailable(requireContext())) {
-                showHintPopup();
-                return;
-            }
-            showGameSettigPopup(SoruTip.ISLAM_TARIHI.name());
-
-        });
-
-        return root;
+        return binding.getRoot();
     }
 
-    private void showGameSettigPopup(String soruTip) {
-        // Yeni bir Dialog oluştur
-        mDialog = new Dialog(requireContext());
-        Objects.requireNonNull(mDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        // custom_popup.xml layoutunu dialog'a yükle
-        mDialog.setContentView(R.layout.game_setting_popup);
-        // Dialog dışına tıklanıldığında kapansın
-        mDialog.setCancelable(false);
-        // Kapat butonunu bul ve tıklama olayını ayarla
-        Button closeButton = mDialog.findViewById(R.id.closeButton);
-        closeButton.setOnClickListener(view -> {
-            sounds.play(AppSound.COMMON_BUTTON);
-            mDialog.dismiss();
-        });
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        SoundManager.from(requireContext()).play(AppSound.COMMON_BUTTON);
+        String saved = savedInstanceState != null ? savedInstanceState.getString(STATE_PENDING) : null;
+        pending = saved != null ? ContestGame.valueOf(saved) : pending;
 
-        Button btnBasla = mDialog.findViewById(R.id.btnBasla);
-        SeekBar seekBarSeviye = mDialog.findViewById(R.id.seekBarSeviye);
-        TextView txtSeviye = mDialog.findViewById(R.id.txtSeviye);
-        RadioGroup radioGroupSure = mDialog.findViewById(R.id.radioGroupSure);
-        // Seviye kontrolü
-        seekBarSeviye.setMax(1); // 0: Normal, 1: Zor
-        seekBarSeviye.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (progress == 0) {
-                    txtSeviye.setText("Seviye: Normal");
-                } else {
-                    txtSeviye.setText("Seviye: Zor");
-                }
-            }
+        GamePreferences prefs = AppPreferences.from(requireContext()).game();
+        adapter = new ContestAdapter(game -> prefs.getJoinCount(game.countKey), this::play);
+        GridLayoutManager manager = new GridLayoutManager(requireContext(), 2);
+        manager.setSpanSizeLookup(adapter.spans(2));
+        binding.contestList.setLayoutManager(manager);
+        binding.contestList.setAdapter(adapter);
+        // Yenilenen kart yanıp sönmesin
+        binding.contestList.setItemAnimator(null);
+        GridColumns.follow(binding.contestList, manager,
+                width -> width >= WIDE_DP ? 4 : width >= MIN_TWO_COLUMN_DP ? 2 : 1,
+                columns -> manager.setSpanSizeLookup(adapter.spans(columns)));
 
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-            }
+        PointsService points = PointsService.from(requireContext());
+        points.observeBalance().observe(getViewLifecycleOwner(),
+                balance -> adapter.setPoints(balance != null ? balance : points.balance()));
 
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-            }
-        });
-
-
-        btnBasla.setOnClickListener(view -> {
-            int sure = 60; // default
-            int selectedId = radioGroupSure.getCheckedRadioButtonId();
-            if (selectedId == R.id.radio120) {
-                sure = 120;
-            } else if (selectedId == R.id.radio180) {
-                sure = 180;
-            }
-            int seviye = seekBarSeviye.getProgress() == 0 ? 0 : 1;
-
-            Intent intent = new Intent(getActivity(), GenericGameActivity.class);
-            intent.putExtra("gameType", soruTip);
-            intent.putExtra("sure", sure);
-            intent.putExtra("seviye", seviye);
-            startActivity(intent);
-            sounds.play(AppSound.PLAY_GAME);
-            mDialog.dismiss();
-        });
-
-        // Dialog'u göster
-        mDialog.show();
+        getChildFragmentManager().setFragmentResultListener(REQUEST_NETWORK, getViewLifecycleOwner(),
+                (key, result) -> {
+                    ContestGame game = pending;
+                    pending = null;
+                    if (game != null && result.getBoolean(MessageSheetFragment.RESULT_ACCEPTED)) {
+                        // Kapanan pencerenin yerine yenisi açılabilsin
+                        binding.getRoot().post(() -> {
+                            if (binding != null) {
+                                play(game);
+                            }
+                        });
+                    }
+                });
     }
 
-    private void incrementGameCount(String key) {
-        // Tıklama sayısını artır
-        gamePrefs.incrementJoinCount(key);
-        checkAndAwardBadge(key);
+    @Override
+    public void onResume() {
+        super.onResume();
+        adapter.refreshJoins();
     }
 
-    private void checkAndAwardBadge(String key) {
-        // Rozet verilmesi gereken durumu kontrol et
-        int currentCount = gamePrefs.getJoinCount(key);
-        if (currentCount == GAME_THRESHOLD) {
-            if (INFO_GAME_COUNT_KEY.equals(key))
-                badgeService.enableBadge(BadgeType.BILGI_YARISMA_5);
-            else if (WORD_GAME_COUNT_KEY.equals(key))
-                badgeService.enableBadge(BadgeType.KELIME_YARISMA_5);
-            else if (KURAN_GAME_COUNT_KEY.equals(key))
-                badgeService.enableBadge(BadgeType.KURAN_YARISMA_3);
-            else if (SIYER_GAME_COUNT_KEY.equals(key))
-                badgeService.enableBadge(BadgeType.SIYER_YARISMA_3);
-            else if (PEYGAMBERLER_GAME_COUNT_KEY.equals(key))
-                badgeService.enableBadge(BadgeType.PEYGAMBERLER_YARISMA_3);
-            else if (ISLAMTARIHI_GAME_COUNT_KEY.equals(key))
-                badgeService.enableBadge(BadgeType.ISLAMTARIHI_YARISMA_3);
+    private void play(ContestGame game) {
+        if (!NetworkServiceUtil.isConnected(requireContext())) {
+            pending = game;
+            show(MessageSheetFragment.newInstance(MessageSheetFragment.args(REQUEST_NETWORK,
+                    R.drawable.baseline_wifi_off_24, R.string.contest_offline_title,
+                    getString(R.string.contest_offline_message), R.string.game_retry,
+                    R.string.location_off_decline)));
+        } else if (game.category != null) {
+            SoundManager.from(requireContext()).play(AppSound.COMMON_BUTTON);
+            show(ContestSettingsSheet.newInstance(game));
+        } else {
+            ContestLauncher.start(requireContext(), game);
         }
     }
 
-    private void initializeServices(ConstraintLayout root) {
-        gamePrefs = AppPreferences.from(requireContext()).game();
-        sounds = SoundManager.from(root.getContext());
-        badgeService = new BadgeService(root.getContext());
+    private void show(DialogFragment sheet) {
+        Fragment open = getChildFragmentManager().findFragmentByTag(TAG_SHEET);
+        if (!getChildFragmentManager().isStateSaved() && (open == null || open.isRemoving())) {
+            sheet.show(getChildFragmentManager(), TAG_SHEET);
+        }
     }
 
-    // İnternet bağlantısı kontrolü için yardımcı metod
-    private boolean isNetworkAvailable(Context context) {
-        return NetworkServiceUtil.isConnected(context);
-    }
-
-
-    private void showHintPopup() {
-        // Yeni bir Dialog oluştur
-        mDialog = new Dialog(requireContext());
-        Objects.requireNonNull(mDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        // custom_popup.xml layoutunu dialog'a yükle
-        mDialog.setContentView(R.layout.custom_popup);
-        // Dialog dışına tıklanıldığında kapansın
-        mDialog.setCancelable(true);
-        // Kapat butonunu bul ve tıklama olayını ayarla
-        Button closeButton = mDialog.findViewById(R.id.closeButton);
-        closeButton.setOnClickListener(view -> {
-            sounds.play(AppSound.COMMON_BUTTON);
-            mDialog.dismiss();
-        });
-        //hint text set
-        TextView hitpouptext = mDialog.findViewById(R.id.hintPopUpText);
-        hitpouptext.setText(R.string.no_Internet);
-        // Dialog'u göster
-        mDialog.show();
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (pending != null) {
+            outState.putString(STATE_PENDING, pending.name());
+        }
     }
 
     @Override

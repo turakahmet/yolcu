@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zekat_unit_try">Türk lirası</string>
+    <string name="zekat_unit_usd">Amerikan doları (USD)</string>
+    <string name="zekat_unit_eur">Euro (EUR)</string>
+    <string name="zekat_unit_gbp">İngiliz sterlini (GBP)</string>
+    <string name="zekat_unit_chf">İsviçre frangı (CHF)</string>
+    <string name="zekat_unit_sar">Suudi riyali (SAR)</string>
+    <string name="zekat_unit_aed">BAE dirhemi (AED)</string>
+    <string name="zekat_unit_kwd">Kuveyt dinarı (KWD)</string>
+    <string name="zekat_unit_azn">Azerbaycan manatı (AZN)</string>
+    <string name="zekat_unit_aud">Avustralya doları (AUD)</string>
+    <string name="zekat_unit_cad">Kanada doları (CAD)</string>
+    <string name="zekat_unit_jpy">Japon yeni (JPY)</string>
+    <string name="zekat_unit_cny">Çin yuanı (CNY)</string>
+    <string name="zekat_unit_rub">Rus rublesi (RUB)</string>
+    <string name="zekat_unit_ron">Rumen leyi (RON)</string>
+    <string name="zekat_unit_gold24">Gram altın (24 ayar)</string>
+    <string name="zekat_unit_bracelet">22 ayar bilezik</string>
+    <string name="zekat_unit_gold22">22 ayar altın (hurda)</string>
+    <string name="zekat_unit_gold18">18 ayar altın</string>
+    <string name="zekat_unit_gold14">14 ayar altın</string>
+    <string name="zekat_unit_gold8">8 ayar altın</string>
+    <string name="zekat_unit_quarter">Çeyrek altın</string>
+    <string name="zekat_unit_half">Yarım altın</string>
+    <string name="zekat_unit_full">Tam altın</string>
+    <string name="zekat_unit_republic">Cumhuriyet (Ata) altını</string>
+    <string name="zekat_unit_gremse">Gremse altın</string>
+    <string name="zekat_unit_ata_five">Ata beşli</string>
+    <string name="zekat_unit_resat">Reşat altını</string>
+    <string name="zekat_unit_hamit">Hamit altını</string>
+    <string name="zekat_unit_silver">Gümüş (gram)</string>
+    <string name="zekat_category_cash">Türk lirası</string>
+    <string name="zekat_category_currency">Döviz</string>
+    <string name="zekat_category_gold">Altın</string>
+    <string name="zekat_category_silver">Gümüş</string>
+    <string name="zekat_category_trade">Ticari mal</string>
+    <string name="zekat_category_receivable">Alacak</string>
+    <string name="zekat_category_securities">Hisse, çek, senet</string>
+    <string name="zekat_category_crop">Tarım ürünü</string>
+    <string name="zekat_hint_cash">Nakit para ve banka hesaplarındaki birikim.</string>
+    <string name="zekat_hint_currency">Elindeki ya da hesabındaki yabancı para.</string>
+    <string name="zekat_hint_gold">Gramla ölçülen altında gramı, sikke altında adedi yaz.</string>
+    <string name="zekat_hint_silver">Gümüşün toplam gramı.</string>
+    <string name="zekat_hint_trade">Satmak için elinde bulunan malların bugünkü değeri. Kullandığın ev ve araba buraya girmez.</string>
+    <string name="zekat_hint_receivable">Geri alacağından emin olduğun borçlar.</string>
+    <string name="zekat_hint_securities">Çek, senet, sukuk, kira sertifikası ve hisse senetlerinin bugünkü değeri.</string>
+    <string name="zekat_hint_crop">Ürünün hasat değeri. Zekâtı (öşür) diğer varlıklardan ayrı hesaplanır. Ürünün, masrafları düşüldükten sonra yaklaşık 650 kg\'ı geçmiyorsa ekleme.</string>
+    <string name="zekat_hint_debt">Ödemen gereken borçlar varlıklarından düşülür.</string>
+    <string name="zekat_no_price">fiyat yok</string>
+    <string name="zekat_crop_rain" formatted="false">Yağmurla sulanan · %10</string>
+    <string name="zekat_crop_irrigated" formatted="false">Masraflı sulanan · %5</string>
+    <string name="zekat_quantity_gram">%1$s gr</string>
+    <string name="zekat_quantity_piece">%1$s adet</string>
+    <string name="zekat_rate_solar" formatted="false">%2,577</string>
+    <string name="zekat_rate_lunar" formatted="false">%2,5</string>
+    <string name="zekat_year_type">Yıl türü</string>
+    <string name="zekat_year_lunar" formatted="false">Ay yılı · %2,5</string>
+    <string name="zekat_year_solar" formatted="false">Güneş yılı · %2,577</string>
+    <string name="zekat_nisab">Nisap (80,18 gr altın)</string>
+    <string name="zekat_nisab_today">Bugünkü nisap · 80,18 gr altın</string>
+    <string name="zekat_nisab_unknown">Altın fiyatı bilinmediği için nisap hesaplanamadı.</string>
+    <string name="zekat_above_nisab">Nisabı %1$s aştın, zekât gerekir.</string>
+    <string name="zekat_below_nisab">Nisaba %1$s var, zekât gerekmez.</string>
+    <string name="zekat_today">bugün</string>
+    <string name="zekat_share_title">Zekât Hesabı</string>
+    <string name="zekat_assets">Varlıklar</string>
+    <string name="zekat_debts">Borçlar</string>
+    <string name="zekat_net">Net varlık</string>
+    <string name="zekat_net_value">Net %1$s</string>
+    <string name="zekat_due_with_rate">Verilecek zekât (%1$s)</string>
+    <string name="zekat_due_total">Verilecek toplam</string>
+    <string name="zekat_crop_due">Tarım ürünü zekâtı (öşür)</string>
+    <string name="zekat_result_split">Zekât %1$s + öşür %2$s</string>
+    <string name="zekat_disclaimer_short">Bilgi amaçlıdır. İslam Yolu uygulamasıyla hesaplandı.</string>
+    <string name="zekat_disclaimer">Hesap kuralları Türkiye Diyanet Vakfı\'nın zekât hesaplayıcısına göre hazırlanmıştır. Fiyatlar Altınkaynak\'ın alış fiyatlarıdır. Sonuç bilgi amaçlıdır; özel durumlar için müftülüğe danış.</string>
+    <string name="zekat_prices_from">Gram altın fiyatı: %1$s</string>
+    <string name="zekat_gold_price">Gram altın %1$s ₺ · %2$s</string>
+    <string name="zekat_price_loading">Altın fiyatı alınıyor…</string>
+    <string name="zekat_price_enter">Altın fiyatı alınamadı. Elle girmek için dokun.</string>
+    <string name="zekat_tag_loading">Alınıyor</string>
+    <string name="zekat_tag_manual">Elle girildi</string>
+    <string name="zekat_tag_stale">Eski fiyat</string>
+    <string name="zekat_tag_current">Güncel</string>
+    <string name="zekat_tag_due">Zekât gerekir</string>
+    <string name="zekat_tag_below">Nisabın altında</string>
+    <string name="zekat_record_info">%1$s · %2$s</string>
+    <string name="zekat_record_info_solar">%1$s · güneş yılı · %2$s</string>
+    <string name="zekat_records">Kayıtlarım</string>
+    <string name="zekat_import">Yedekten al</string>
+    <string name="zekat_new_button">+ Yeni kayıt</string>
+    <string name="zekat_debt_button">+ Borç</string>
+    <string name="zekat_asset_button">+ Varlık</string>
+    <string name="zekat_new_record">Yeni kayıt</string>
+    <string name="zekat_name_label">Kaydın adı</string>
+    <string name="zekat_default_name">Mal varlığım</string>
+    <string name="zekat_save">Kaydet</string>
+    <string name="zekat_empty_title">Henüz kaydın yok</string>
+    <string name="zekat_empty_text">Mal varlığını bir kez ekle; sonraki yıllarda yalnızca değişenleri düzelt.</string>
+    <string name="zekat_record_empty_title">Bu kayıt boş</string>
+    <string name="zekat_record_empty_text">Önce varlıklarını, varsa sonra borçlarını ekle. Zekâtın kendiliğinden hesaplanır.</string>
+    <string name="zekat_add_asset">Varlık ekle</string>
+    <string name="zekat_add_debt">Borç ekle</string>
+    <string name="zekat_edit_asset">Varlığı değiştir</string>
+    <string name="zekat_edit_debt">Borcu değiştir</string>
+    <string name="zekat_unit">Türü</string>
+    <string name="zekat_label_gram">Gram</string>
+    <string name="zekat_label_piece">Adet</string>
+    <string name="zekat_label_amount_try">Tutar (₺)</string>
+    <string name="zekat_label_amount">Miktar</string>
+    <string name="zekat_label_gram_price">Gram fiyatı (₺)</string>
+    <string name="zekat_label_piece_price">Adet fiyatı (₺)</string>
+    <string name="zekat_label_rate">Kur (₺)</string>
+    <string name="zekat_use_current">Güncel fiyatı kullan</string>
+    <string name="zekat_note">Not (isteğe bağlı)</string>
+    <string name="zekat_note_hint">Ör. düğün takıları</string>
+    <string name="zekat_value">Değeri</string>
+    <string name="zekat_error_quantity">Sıfırdan büyük bir miktar yaz.</string>
+    <string name="zekat_error_price">Sıfırdan büyük bir fiyat yaz.</string>
+    <string name="zekat_item_delete">Kalemi sil</string>
+    <string name="zekat_item_deleted">Kalem silindi</string>
+    <string name="zekat_undo">Geri al</string>
+    <string name="zekat_price_title">Altın fiyatı alınamadı</string>
+    <string name="zekat_price_text">Nisabı hesaplamak için 24 ayar gram altının bugünkü alış fiyatını yaz. İnternet gelince fiyat kendiliğinden yenilenir.</string>
+    <string name="zekat_price_label">Gram altın alış fiyatı (₺)</string>
+    <string name="zekat_price_use">Bu fiyatla devam et</string>
+    <string name="zekat_price_retry">Yeniden dene</string>
+    <string name="zekat_actions">Kayıt işlemleri</string>
+    <string name="zekat_action_pdf">PDF olarak indir</string>
+    <string name="zekat_action_pdf_text">Yazdırmaya uygun tam döküm</string>
+    <string name="zekat_action_share">Sonucu paylaş</string>
+    <string name="zekat_action_share_text">Yalnızca verilecek zekât; mal varlığın görünmez</string>
+    <string name="zekat_action_share_all">Bütün dökümü paylaş</string>
+    <string name="zekat_action_share_all_text">Varlıkların ve borçların da görünür</string>
+    <string name="zekat_action_copy">Kopyasını oluştur</string>
+    <string name="zekat_action_copy_text">Bu yılın hesabını geçen yıldan başlat</string>
+    <string name="zekat_action_backup">Yedek dosyası kaydet</string>
+    <string name="zekat_action_backup_text">Bütün kayıtların tek dosyada</string>
+    <string name="zekat_rename">Adını değiştir</string>
+    <string name="zekat_action_delete">Kaydı sil</string>
+    <string name="zekat_delete_title">Kayıt silinsin mi?</string>
+    <string name="zekat_delete_message">“%1$s” ve içindeki bütün varlık ve borçlar silinir. Bu işlem geri alınamaz.</string>
+    <string name="zekat_copy_name">%1$s (kopya)</string>
+    <string name="zekat_copied">Kopya oluşturuldu</string>
+    <string name="zekat_pdf_file">zekat-%1$s.pdf</string>
+    <string name="zekat_backup_file">zekat-yedek-%1$s.json</string>
+    <string name="zekat_file_saved">Dosya kaydedildi</string>
+    <string name="zekat_file_failed">Dosya kaydedilemedi</string>
+    <string name="zekat_import_failed">Bu dosya zekât yedeği değil ya da bozuk</string>
+    <string name="zekat_import_known">Dosyadaki kayıtlar zaten var</string>
+    <string name="zekat_privacy_short">Kayıtların yalnızca bu telefonda. Mal varlığın hiçbir sunucuya gönderilmez.</string>
+    <string name="zekat_guide_link">Zekât rehberi</string>
+    <string name="zekat_guide">Zekât Rehberi</string>
+    <string name="zekat_privacy_title">Bilgilerin sende kalır</string>
+    <string name="zekat_privacy_text">• Kayıtların yalnızca bu telefonda saklanır; bize ya da başka bir sunucuya gönderilmez.\n• İnternetten yalnızca altın ve döviz fiyatları alınır.\n• Kayıtlar Google yedeğine de eklenmez. Uygulamayı kaldırırsan ya da verilerini temizlersen silinir; önce “Yedek dosyası kaydet” ile dosyaya al.\n• PDF, yedek ve paylaşım yalnızca sen istediğinde oluşur. Bu dosyalar şifreli değildir, güvendiğin bir yerde sakla.</string>
+    <string name="zekat_steps_title">Nasıl hesaplanır?</string>
+    <string name="zekat_faq_title">Merak edilenler</string>
+    <string name="zekat_state_open">Açık</string>
+    <string name="zekat_state_closed">Kapalı</string>
+    <plurals name="zekat_assets_count">
+        <item quantity="one">%d varlık</item>
+        <item quantity="other">%d varlık</item>
+    </plurals>
+    <plurals name="zekat_debts_count">
+        <item quantity="one">%d borç</item>
+        <item quantity="other">%d borç</item>
+    </plurals>
+    <plurals name="zekat_imported">
+        <item quantity="one">%d kayıt eklendi</item>
+        <item quantity="other">%d kayıt eklendi</item>
+    </plurals>
+    <plurals name="zekat_missing_prices">
+        <item quantity="one">%d kalemin fiyatı bilinmiyor, hesaba katılmadı.</item>
+        <item quantity="other">%d kalemin fiyatı bilinmiyor, hesaba katılmadı.</item>
+    </plurals>
+    <plurals name="zekat_records_count">
+        <item quantity="one">%d kayıt</item>
+        <item quantity="other">%d kayıt</item>
+    </plurals>
+    <string-array name="zekat_answers">
+        <item>Zekât vermeyi gerektiren en az zenginlik ölçüsüdür. Temel ihtiyaçlar ve borçlar dışında 80,18 gram altın ya da bu değerde mal varlığı olan kişi, üzerinden bir yıl geçince zekât verir.</item>
+        <item>Oturduğun ev, kullandığın araba, ev eşyan, giysilerin ve mesleğinde kullandığın aletler temel ihtiyaç sayılır; zekâta girmez. Satmak için alınan mallar ise girer.</item>
+        <item>Zekât yılı, ay (hicrî) takvimine göre hesaplanır ve oranı %2,5\'tir. Hesabını miladi takvimle yapıyorsan yıl yaklaşık 11 gün uzun olduğu için oran %2,577 olur.</item>
+        <item>Geri alacağından emin olduğun alacaklar varlık sayılır ve hesaba katılır. Geri alma umudun olmayanları, eline geçene kadar ekleme.</item>
+        <item>Ürünün zekâtına öşür denir ve hasatta verilir; bir yıl geçmesi beklenmez. Yağmurla ya da masrafsız sulanan üründe onda bir, masraflı sulananda yirmide bir verilir. Masraflar düşüldükten sonra ürünün yaklaşık 650 kg\'ı geçmesi aranır; bu ölçüyü uygulama denetlemez, sen değerlendir.</item>
+        <item>Tevbe suresinin 60. ayetinde sayılanlara verilir: yoksullar, düşkünler, borcunu ödeyemeyenler, yolda kalanlar ve Allah yolunda olanlar bunlardandır. İhtiyaç sahibi kardeş, amca, hala, dayı ve teyzeye de verilebilir.</item>
+        <item>Anne, baba, büyükanne ve büyükbabaya; çocuk ve torunlara; eşe; nisap miktarı malı olanlara ve Müslüman olmayanlara verilmez.</item>
+    </string-array>
+    <string-array name="zekat_questions">
+        <item>Nisap nedir?</item>
+        <item>Hangi mallar hesaba katılmaz?</item>
+        <item>Ay yılı mı, güneş yılı mı?</item>
+        <item>Alacaklarım için zekât verir miyim?</item>
+        <item>Tarım ürünlerinde nasıl hesaplanır?</item>
+        <item>Zekât kimlere verilir?</item>
+        <item>Zekât kimlere verilmez?</item>
+    </string-array>
+    <string-array name="zekat_steps">
+        <item>Paranı, altınını, dövizini, ticari mallarını ve alacaklarını topla.</item>
+        <item>Borçlarını düş. Kalan, net varlığındır.</item>
+        <item>Net varlığın 80,18 gr altının değerine ulaşıyor ve üzerinden bir yıl geçtiyse ay yılında %2,5, güneş yılında %2,577 ver.</item>
+    </string-array>
+</resources>

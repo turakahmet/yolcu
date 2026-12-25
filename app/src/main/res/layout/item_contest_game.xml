@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    app:cardBackgroundColor="@color/color_surface"
+    app:cardCornerRadius="@dimen/ibadet_card_radius"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/color_border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/contestImage"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+
+        <TextView
+            android:id="@+id/contestTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/color_text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="Kur’an Yolculuğu" />
+
+        <TextView
+            android:id="@+id/contestInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="12dp"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="13sp"
+            tools:text="1–3 dakika · Normal, Zor" />
+
+        <!-- Rozet satırı kartın altına yaslanır: komşu kartlar hizalı kalır -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/contestProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:importantForAccessibility="no"
+            app:indicatorColor="@color/color_highlight"
+            app:trackColor="@color/color_border"
+            app:trackCornerRadius="2dp"
+            app:trackThickness="4dp" />
+
+        <TextView
+            android:id="@+id/contestBadge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="12sp"
+            tools:text="Rozete 7 katılım" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardBackgroundColor="@color/color_surface"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/color_border"
+    app:strokeWidth="@dimen/religious_stroke">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:padding="11dp">
+
+        <LinearLayout
+            android:id="@+id/religiousDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_religious_date"
+            android:gravity="center"
+            android:minWidth="50dp"
+            android:minHeight="50dp"
+            android:orientation="vertical"
+            android:padding="5dp">
+
+            <TextView
+                android:id="@+id/religiousDay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:textColor="@color/color_religious_date"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                tools:text="4" />
+
+            <TextView
+                android:id="@+id/religiousMonth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:textColor="@color/color_religious_date"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="OCA" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/religiousName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Miraç Kandili" />
+
+            <TextView
+                android:id="@+id/religiousDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="13sp"
+                tools:text="Pazartesi" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/religiousRemaining"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_religious_remaining"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="5dp"
+            android:textColor="@color/color_calendar_slot_name"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="10 gün kaldı" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

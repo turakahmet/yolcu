@@ -49,7 +49,7 @@
         android:id="@+id/nav_muze"
         android:name="com.islamyolu.app.muze.DigitalMuzeFragment"
         android:label="@string/menu_muze"
-        tools:layout="@layout/digital_muze_detail" />
+        tools:layout="@layout/fragment_muze" />
 
     <fragment
         android:id="@+id/navigation_local_products"

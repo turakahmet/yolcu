@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_qibla_tile" android:orientation="vertical" android:paddingHorizontal="14dp" android:paddingVertical="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="28dp">
+        <TextView android:id="@+id/zekatQuestion" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/color_text_primary" android:textSize="15sp" android:textStyle="bold" />
+        <ImageView android:id="@+id/zekatArrow" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginStart="8dp" android:importantForAccessibility="no" android:src="@drawable/baseline_keyboard_arrow_down_24" app:tint="@color/color_icon" />
+    </LinearLayout>
+    <TextView android:id="@+id/zekatAnswer" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_text_primary" android:textSize="14sp" android:layout_marginTop="8dp" android:lineSpacingMultiplier="1.2" />
+</LinearLayout>

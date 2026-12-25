@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_zekat_result" android:orientation="vertical" android:padding="18dp">
+        <TextView android:id="@+id/zekatResultLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_on_header_secondary" android:textSize="14sp"  />
+        <TextView android:id="@+id/zekatResultAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_on_header" android:textSize="30sp" android:layout_marginTop="2dp" android:textStyle="bold" />
+        <TextView android:id="@+id/zekatResultCrop" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_on_header_secondary" android:textSize="13sp" android:layout_marginTop="2dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/zekat_net" android:textColor="@color/color_on_header_secondary" android:textSize="14sp" />
+            <TextView android:id="@+id/zekatResultNet" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/color_on_header" android:textSize="16sp" android:layout_marginStart="8dp" android:textStyle="bold" />
+        </LinearLayout>
+        <ProgressBar android:id="@+id/zekatResultBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="10dp" android:importantForAccessibility="no" android:max="100" android:progressDrawable="@drawable/bg_zekat_progress" />
+        <TextView android:id="@+id/zekatResultStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_on_header" android:textSize="13sp" android:layout_marginTop="8dp" />
+        <TextView android:id="@+id/zekatResultMissing" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_highlight" android:textSize="13sp" android:layout_marginTop="6dp" android:textStyle="bold" />
+    </LinearLayout>
+    <RadioGroup android:id="@+id/zekatYear" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:baselineAligned="false" android:contentDescription="@string/zekat_year_type" android:orientation="horizontal">
+        <RadioButton android:id="@+id/zekatYearLunar" style="@style/ChoiceButton" android:layout_marginEnd="10dp" android:saveEnabled="false" android:text="@string/zekat_year_lunar" android:textSize="14sp" />
+        <RadioButton android:id="@+id/zekatYearSolar" style="@style/ChoiceButton" android:saveEnabled="false" android:text="@string/zekat_year_solar" android:textSize="14sp" />
+    </RadioGroup>
+</LinearLayout>

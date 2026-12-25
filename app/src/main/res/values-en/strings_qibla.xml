@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="qibla_cardinals">
+        <item>N</item>
+        <item>E</item>
+        <item>S</item>
+        <item>W</item>
+    </string-array>
+    <string name="qibla_status_right">Turn right</string>
+    <string name="qibla_status_left">Turn left</string>
+    <string name="qibla_status_turn_sub">Until the Kaaba mark reaches the arrow at the top</string>
+    <string name="qibla_status_aligned">You are facing the qibla</string>
+    <string name="qibla_status_aligned_sub">Keep the phone in this direction</string>
+    <string name="qibla_status_searching">Finding your location</string>
+    <string name="qibla_status_searching_sub">The qibla angle depends on where you are</string>
+    <string name="qibla_status_no_location">Your location is unknown</string>
+    <string name="qibla_status_no_location_sub">Refresh the location below to see the qibla</string>
+    <string name="qibla_status_no_sensor_sub">Your qibla angle is shown relative to north</string>
+    <string name="qibla_status_preparing">Preparing the compass</string>
+    <string name="qibla_status_preparing_sub">Hold the phone parallel to the ground</string>
+    <string name="qibla_center_right">turn right</string>
+    <string name="qibla_center_left">turn left</string>
+    <string name="qibla_center_aligned">Qibla</string>
+    <string name="qibla_center_aligned_sub">straight ahead</string>
+    <string name="qibla_center_from_north">clockwise from north</string>
+    <string name="qibla_dial_cd">Qibla compass. Qibla angle is %d degrees clockwise from north</string>
+    <string name="qibla_bearing_label">Qibla angle</string>
+    <string name="qibla_distance_label">To the Kaaba</string>
+    <string name="qibla_accuracy_label">Compass</string>
+    <string name="qibla_km">%s km</string>
+    <string name="qibla_accuracy_high">Good</string>
+    <string name="qibla_accuracy_medium">Fair</string>
+    <string name="qibla_accuracy_low">Weak</string>
+    <string name="qibla_place_current">Current location</string>
+    <string name="qibla_place_saved">Last saved location</string>
+    <string name="qibla_place_found">Location found</string>
+    <string name="qibla_place_none">No location</string>
+    <string name="qibla_place_none_note">Tap Refresh</string>
+    <string name="qibla_place_searching">Searching…</string>
+    <string name="qibla_refresh">Refresh</string>
+    <string name="qibla_refresh_cd">Refresh location</string>
+    <string name="qibla_help">How to use</string>
+    <string name="qibla_help_title">How to find the qibla</string>
+    <string-array name="qibla_help_steps">
+        <item>Turn on location and check that your city below is correct.</item>
+        <item>Hold the phone parallel to the ground, away from metal objects and magnetic cases.</item>
+        <item>Turn slowly in the direction shown.</item>
+        <item>When the Kaaba mark reaches the arrow at the top, the ring turns gold and the phone vibrates lightly.</item>
+    </string-array>
+    <string name="qibla_help_warning">A phone compass may not always be exact. To be sure, follow a nearby mosque.</string>
+    <string name="qibla_permission_message">The qibla angle depends on where you are. An approximate location is enough.</string>
+    <string name="qibla_permission_allow">Allow</string>
+    <string name="qibla_permission_later">Not now</string>
+    <string name="qibla_no_sensor_title">Your phone has no compass</string>
+    <string name="qibla_no_sensor_message">The direction cannot be shown, but your qibla angle is %d° clockwise from north. You can turn to it with another compass.</string>
+    <string name="qibla_calibrate_title">Calibrate the compass</string>
+    <string name="qibla_calibrate_message">Move the phone in a figure 8 a few times, away from metal objects and magnetic cases.</string>
+</resources>

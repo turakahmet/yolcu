@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_museum_viewer">
+    <androidx.viewpager2.widget.ViewPager2 android:id="@+id/museumPager" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <LinearLayout android:id="@+id/museumBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingHorizontal="8dp" android:paddingVertical="8dp">
+        <ImageButton android:id="@+id/museumBack" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_museum_button" android:contentDescription="@string/museum_close" android:src="@drawable/ic_museum_close" />
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <TextView android:id="@+id/museumCounter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:background="@drawable/bg_museum_counter" android:paddingHorizontal="12dp" android:paddingVertical="6dp" android:textColor="@color/color_on_header" android:textSize="14sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/museumCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:background="@drawable/bg_museum_scrim" android:gravity="center_horizontal" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingTop="28dp" android:paddingBottom="14dp">
+        <TextView android:id="@+id/museumTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textColor="@color/color_on_header" android:textSize="17sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:text="@string/museum_zoom_hint" android:textColor="@color/color_on_header_secondary" android:textSize="13sp" />
+    </LinearLayout>
+</FrameLayout>

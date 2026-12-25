@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="color_calendar_friday">#FFF6DC</color>
+    <!-- Manzara resminin üstünde beyaz yazı okunsun diye; resimler her iki temada aynı -->
+    <color name="color_calendar_scrim_start">#E60B2A1F</color>
+    <color name="color_calendar_scrim_mid">#800B2A1F</color>
+    <color name="color_calendar_scrim_end">#1A0B2A1F</color>
+</resources>

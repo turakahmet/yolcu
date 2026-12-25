@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Geniş pencerede satırlar aşırı uzamasın -->
+    <dimen name="zekat_side">16dp</dimen>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/museumContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/museum_side" android:paddingTop="12dp" android:paddingBottom="20dp">
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+        <LinearLayout android:id="@+id/museumThumbs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+    </HorizontalScrollView>
+    <TextView android:id="@+id/museumTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:textColor="@color/color_text_primary" android:textSize="24sp" android:textStyle="bold" />
+    <LinearLayout android:id="@+id/museumText" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:baselineAligned="false">
+        <LinearLayout android:id="@+id/museumPrevious" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp" android:layout_weight="1" android:background="@drawable/bg_game_chip" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical" android:minHeight="56dp" android:orientation="vertical" android:paddingHorizontal="14dp" android:paddingVertical="10dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start" android:text="@string/museum_previous" android:textColor="@color/color_text_secondary" android:textSize="13sp" />
+            <TextView android:id="@+id/museumPreviousName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="start" android:textColor="@color/color_text_primary" android:textSize="15sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/museumNext" android:layout_width="0dp" android:layout_height="match_parent"  android:layout_weight="1" android:background="@drawable/bg_game_chip" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical" android:minHeight="56dp" android:orientation="vertical" android:paddingHorizontal="14dp" android:paddingVertical="10dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:text="@string/museum_next" android:textColor="@color/color_text_secondary" android:textSize="13sp" />
+            <TextView android:id="@+id/museumNextName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="end" android:textColor="@color/color_text_primary" android:textSize="15sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

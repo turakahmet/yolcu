@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="religious_stroke">1dp</dimen>
+    <dimen name="religious_stroke_next">2dp</dimen>
+</resources>

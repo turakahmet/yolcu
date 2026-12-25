@@ -1,169 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Dini günler (dikey): sıradaki gün kayar, yıl seçimi üstte kalır -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:background="@color/color_background"
+    android:orientation="vertical"
+    tools:context=".islamicDays.IslamicDayActivity">
 
-    <!-- Header Layout -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/header_layout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="parent">
+    <include layout="@layout/view_religious_header" />
 
-        <TextView
-            android:id="@+id/yearSelectSpinner_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/yilLabel"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:layout_marginStart="5dp"
-            app:layout_constraintBottom_toBottomOf="@+id/yearSelectSpinner"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/yearSelectSpinner" />
-
-        <Spinner
-            android:id="@+id/yearSelectSpinner"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_margin="5dp"
-            android:padding="8dp"
-            android:background="@drawable/spinner_background"
-            android:spinnerMode="dropdown"
-            android:textColor="@color/themeTextColor"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/hijri_date"
-            app:layout_constraintStart_toEndOf="@id/yearSelectSpinner_label"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/hijri_date"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="5dp"
-            android:text="@string/testTarihi"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@+id/hicriDateIcon"
-            app:layout_constraintEnd_toStartOf="@+id/hicriDateIcon"
-            app:layout_constraintTop_toTopOf="@+id/hicriDateIcon" />
-
-        <ImageView
-            android:id="@+id/hicriDateIcon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="5dp"
-            android:contentDescription="@string/tarih_icon"
-            android:src="@drawable/baseline_calendar_month_24"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <!-- Prayer Time Image -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardView"
-        android:layout_width="match_parent"
-        android:layout_height="280dp"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="8dp"
-        app:cardUseCompatPadding="true"
-        app:layout_constraintTop_toBottomOf="@id/header_layout">
-
-        <ImageView
-            android:id="@+id/islamic_day_image"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/prayer_time_image_desc"
-            android:scaleType="centerCrop"
-            android:src="@drawable/islamic_day_5" />
-
-    </androidx.cardview.widget.CardView>
-
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardView_current_time"
-        android:layout_width="350dp"
-        android:layout_height="110dp"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="8dp"
-        app:cardUseCompatPadding="true"
-        app:layout_constraintBottom_toBottomOf="@+id/cardView"
-        app:layout_constraintEnd_toEndOf="@id/cardView"
-        app:layout_constraintStart_toStartOf="@+id/cardView"
-        app:layout_constraintTop_toBottomOf="@+id/cardView">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:baselineAligned="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="3dp">
-
-            <!-- İmsak -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical"
-                tools:ignore="UselessParent">
-
-                <TextView
-                    android:id="@+id/yaklasanaTarihLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/yaklasan_tarih"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/yaklasanaTarih"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/baglaniyor_etiket"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/yaklasanaTarihDetay"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/testTarihi"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
-
-    <ProgressBar
-        android:id="@+id/loadingDialog"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:indeterminate="true"
-        android:visibility="visible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardView_current_time" />
-
-    <!-- Prayer Times RecyclerView -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/dini_gunler_recycler"
+    <!-- Durumu saklanmaz: yatay düzende aynı kimlik başka türde bir görünüm, geri yükleme çökerdi -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/religiousContent"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:paddingStart="5dp"
-        android:paddingEnd="5dp"
-        android:paddingBottom="5dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cardView_current_time"
-        app:layout_constraintVertical_bias="0.0"
-        tools:layout_editor_absoluteX="16dp" />
+        android:layout_weight="1"
+        android:saveEnabled="false">
 
-</androidx.constraintlayout.widget.ConstraintLayout> 
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/color_background"
+            android:paddingHorizontal="@dimen/calendar_side"
+            app:elevation="0dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="14dp"
+                app:layout_scrollFlags="scroll">
+
+                <include layout="@layout/view_religious_hero" />
+            </FrameLayout>
+
+            <HorizontalScrollView
+                android:id="@+id/religiousYearScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="6dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/religiousYears"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </HorizontalScrollView>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/religiousList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/calendar_side"
+            android:paddingBottom="16dp"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            tools:listitem="@layout/item_religious_day" />
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

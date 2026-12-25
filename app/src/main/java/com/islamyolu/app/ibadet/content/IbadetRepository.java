@@ -10,17 +10,15 @@ import androidx.lifecycle.MutableLiveData;
 import com.google.gson.JsonParseException;
 import com.islamyolu.app.Utils.APIUrl;
 import com.islamyolu.app.Utils.AppLogger;
+import com.islamyolu.app.Utils.ContentFiles;
 import com.islamyolu.app.Utils.GithubClient;
 import com.islamyolu.app.preferences.AppPreferences;
 import com.islamyolu.app.preferences.ReadingPreferences;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -68,14 +66,14 @@ public final class IbadetRepository {
     private static IbadetContent loadLocal(Context context) {
         IbadetContent bundled = null;
         try (InputStream in = context.getAssets().open(ASSET)) {
-            bundled = IbadetContent.parse(readText(in));
+            bundled = IbadetContent.parse(ContentFiles.read(in));
         } catch (IOException | JsonParseException e) {
             AppLogger.error(TAG, "Uygulamayla gelen içerik okunamadı", e);
         }
         File cache = cacheFile(context);
         if (cache.exists()) {
             try (InputStream in = new FileInputStream(cache)) {
-                IbadetContent downloaded = IbadetContent.parse(readText(in));
+                IbadetContent downloaded = IbadetContent.parse(ContentFiles.read(in));
                 if (bundled == null || downloaded.getRevision() > bundled.getRevision()) {
                     return downloaded;
                 }
@@ -104,7 +102,7 @@ public final class IbadetRepository {
             }
             IbadetContent remote = IbadetContent.parse(body);
             if (remote.getRevision() > current.getRevision()) {
-                save(context, body);
+                ContentFiles.write(cacheFile(context), body);
                 CONTENT.postValue(remote);
             }
             prefs.setLastContentCheck(now);
@@ -116,29 +114,7 @@ public final class IbadetRepository {
         }
     }
 
-    /** Yarım kalan yazma eldeki kopyayı bozmasın diye önce geçici dosyaya yazılır. */
-    private static void save(Context context, String json) throws IOException {
-        File target = cacheFile(context);
-        File temp = new File(target.getPath() + ".tmp");
-        try (FileOutputStream out = new FileOutputStream(temp)) {
-            out.write(json.getBytes(StandardCharsets.UTF_8));
-        }
-        if (!temp.renameTo(target)) {
-            throw new IOException("İçerik dosyası yerine taşınamadı");
-        }
-    }
-
     private static File cacheFile(Context context) {
         return new File(context.getFilesDir(), CACHE_FILE);
-    }
-
-    private static String readText(InputStream in) throws IOException {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        byte[] buffer = new byte[8192];
-        int read;
-        while ((read = in.read(buffer)) != -1) {
-            out.write(buffer, 0, read);
-        }
-        return new String(out.toByteArray(), StandardCharsets.UTF_8);
     }
 }

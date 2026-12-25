@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingTop="10dp" android:paddingBottom="20dp">
+        <View android:layout_width="36dp" android:layout_height="4dp" android:layout_gravity="center_horizontal" android:layout_marginBottom="14dp" android:background="@drawable/bg_sheet_handle" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_text_primary" android:textSize="19sp" android:text="@string/zekat_price_title" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_text_secondary" android:textSize="14sp" android:layout_marginTop="6dp" android:lineSpacingMultiplier="1.15" android:text="@string/zekat_price_text" />
+        <TextView style="@style/ZekatLabel" android:labelFor="@id/zekatPriceField" android:text="@string/zekat_price_label" />
+        <EditText android:id="@+id/zekatPriceField" style="@style/ZekatField.Amount" android:hint="0" />
+        <TextView android:id="@+id/zekatPriceError" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_error" android:textSize="13sp" android:layout_marginTop="6dp" android:accessibilityLiveRegion="polite" android:text="@string/zekat_error_price" android:visibility="gone" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/zekat_nisab" android:textColor="@color/color_text_secondary" android:textSize="14sp" />
+            <TextView android:id="@+id/zekatPriceNisab" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/color_text_primary" android:textSize="17sp" android:layout_marginStart="8dp" android:textStyle="bold" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/zekatPriceSave" style="@style/Widget.Yolcu.Game.Button.Filled" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/zekat_price_use" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/zekatPriceRetry" style="@style/Widget.Yolcu.Game.Button.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/zekat_price_retry" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kıble yönü (yatay): kadran solda hep görünür, bilgiler sağda kayar -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    tools:context=".pusula.QiblaCompassFragment">
+
+    <com.islamyolu.app.pusula.QiblaDialView
+        android:id="@+id/qiblaDial"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginVertical="8dp"
+        android:layout_weight="1" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1.2"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingVertical="12dp">
+
+            <include layout="@layout/view_qibla_status" />
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="12dp" />
+
+            <include layout="@layout/view_qibla_info" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

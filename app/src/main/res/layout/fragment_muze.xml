@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Sütun sayısı pencere genişliğine göre belirlenir (DigitalMuzeFragment) -->
+<androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/museumList"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools">
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerViewMuze"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="8dp"
-        tools:listitem="@layout/card_layout" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+    android:background="@color/color_background"
+    android:clipToPadding="false"
+    android:paddingHorizontal="11dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="16dp" />

@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.islamyolu.app.ui.GridColumns;
 import com.islamyolu.app.Entity.Ibadet;
 import com.islamyolu.app.R;
 import com.islamyolu.app.ibadet.content.KirkHadis;

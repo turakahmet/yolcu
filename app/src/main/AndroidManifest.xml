@@ -103,7 +103,16 @@
         <activity android:name=".ibadet.IbadetDetailActivity" />
         <activity android:name=".ibadet.IbadetContentActivity" />
         <activity android:name=".ibadet.IbadetArapcaContentActivity" />
-        <activity android:name=".muze.MuzeDetailActivity" />
+        <activity
+            android:name=".muze.MuzeDetailActivity"
+            android:exported="false"
+            android:label="@string/menu_muze"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
+        <activity
+            android:name=".muze.MuseumViewerActivity"
+            android:exported="false"
+            android:label="@string/menu_muze"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
         <activity android:name=".feedback.FeedbackActivity" />
         <activity android:name=".feedback.PrivacyActivity" />
         <activity android:name=".feedback.BilgilendirmeActivity" />
@@ -113,10 +122,22 @@
             android:theme="@style/Theme.Yolcu.Settings" />
         <activity
             android:name=".monthlyCalender.MonthlyPrayerActivity"
-            android:label="@string/aylikNamazTakvim" />
+            android:label="@string/aylikNamazTakvim"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
         <activity
             android:name=".islamicDays.IslamicDayActivity"
-            android:label="@string/islamicDays" />
+            android:label="@string/islamicDays"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
+        <activity
+            android:name=".zekat.ZekatRecordActivity"
+            android:exported="false"
+            android:label="@string/zekat_share_title"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
+        <activity
+            android:name=".zekat.ZekatGuideActivity"
+            android:exported="false"
+            android:label="@string/zekat_guide"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
 
 
         <meta-data

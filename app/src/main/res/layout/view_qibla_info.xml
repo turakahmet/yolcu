@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-5dp"
+        android:layout_marginEnd="-5dp"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/qiblaBearingTile"
+            style="@style/QiblaTile">
+
+            <TextView
+                android:id="@+id/qiblaBearing"
+                style="@style/QiblaTileValue"
+                android:text="@string/qibla_unknown" />
+
+            <TextView
+                style="@style/QiblaTileLabel"
+                android:text="@string/qibla_bearing_label" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/qiblaDistanceTile"
+            style="@style/QiblaTile">
+
+            <TextView
+                android:id="@+id/qiblaDistance"
+                style="@style/QiblaTileValue"
+                android:text="@string/qibla_unknown" />
+
+            <TextView
+                style="@style/QiblaTileLabel"
+                android:text="@string/qibla_distance_label" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/qiblaAccuracyTile"
+            style="@style/QiblaTile">
+
+            <TextView
+                android:id="@+id/qiblaAccuracy"
+                style="@style/QiblaTileValue"
+                android:text="@string/qibla_unknown" />
+
+            <TextView
+                style="@style/QiblaTileLabel"
+                android:text="@string/qibla_accuracy_label" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_qibla_tile"
+        android:gravity="center_vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="4dp">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/baseline_location_on_24"
+            app:tint="@color/color_icon"
+            xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/qiblaPlace"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="Çankaya, Ankara" />
+
+            <TextView
+                android:id="@+id/qiblaPlaceNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_text_secondary"
+                android:textSize="12sp"
+                tools:text="Güncel konum" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/qiblaRefresh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:contentDescription="@string/qibla_refresh_cd"
+            android:gravity="center"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:paddingHorizontal="12dp"
+            android:text="@string/qibla_refresh"
+            android:textColor="@color/color_icon"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/qiblaHelp"
+        style="@style/Widget.Yolcu.Game.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="48dp"
+        android:text="@string/qibla_help" />
+</LinearLayout>

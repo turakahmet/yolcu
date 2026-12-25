@@ -35,7 +35,6 @@
     <string name="aksam_kalan">time left to Maghrib</string>
     <string name="yatsi_kalan">time left to Isha</string>
     <string name="imsak_kalan">time left to Fajr</string>
-    <string name="kalan_label">remaining time</string>
     <string name="sabah_namazi">Morning Prayer</string>
     <string name="ogle_namazi">Dhuhr Prayer</string>
     <string name="ikindi_namazi">Asr Prayer</string>
@@ -49,11 +48,9 @@
     <string name="aksam_vakit_notification_body">## minutes left until Maghrib!</string>
     <string name="yatsi_vakit_notification_body">## minutes left until Isha!</string>
     <string name="imsak_vakit_notification_body">## minutes left until Fajr time!</string>
-    <string name="play">Play</string>
     <string name="default_cost_coin">000</string>
     <string name="default_timer">00</string>
     <string name="default_value">0</string>
-    <string name="default_time_clock">00:01</string>
     <string name="soru_yukleniyor">Question is loading</string>
     <string name="tamam">OK</string>
     <string name="uyariLabel">Warning</string>
@@ -80,16 +77,7 @@
     <string name="kirkhadis">Let\'s Learn 40 Hadiths</string>
     <string name="yetersiz_kaynak_label">You don\'t have enough resources!  You can earn gold by answering questions correctly</string>
     <string name="find_location_label">Searching for location...</string>
-    <string name="compassInfo_bottom">Warning: Direction finding with electronic devices may not always give accurate results. For accurate results, please refer to the Masjids and Mosques near you.</string>
-    <string name="compassInfo_header">"1. Turn on your location permission and location settings for correct direction.\n2. Wait for your device to find your location information.\n3. When your location is found, city / district / neighborhood information will be written under the compass.\n4. Make sure you have accurate location information.\n5. Place your device on a flat surface.\n6. Turn your device to the right or left according to the Kaaba symbol.\n7.When you enter the approximate degree range, the compass degree will turn green and you can head in this direction."</string>
     <string name="location_permission_required_header">Location Permission Required</string>
-    <string name="location_permission_required_message">To use the location service, you need to provide location permission.</string>
-    <string name="dovizTuru">Currency Type</string>
-    <string name="altinTuru">Gold Type</string>
-    <string name="nisapMiktarHeader">Nisap amount could not be received from the service! You can continue the transaction by entering the gram gold purchase price value.</string>
-    <string name="nisapTutarUser">Enter gram gold price</string>
-    <string name="nisapMiktarInfo">The calculations and values ​​are for informational purposes only and the responsibility belongs to the user.</string>
-    <string name="muzeInfo">INFORMATION</string>
     <string name="kerahat_vakti">Show Kerahat Times</string>
     <string name="sound_setting">App Sounds</string>
     <string name="vakit_sound_setting">Vibrate During Prayer</string>
@@ -102,7 +90,6 @@
     <string name="aylikNamazTakvim">Prayer Calendar</string>
     <string name="diniTakvim">Religious Days</string>
     <string name="islamicDays">Religious Days</string>
-    <string name="yaklasanTarihYok">No Upcoming Dates Found!</string>
     <string name="introStartButton">Start</string>
     <string name="feedBackHeader">Contact and Support</string>
     <string name="feedBackAd">Your name</string>
@@ -119,7 +106,6 @@
     <string name="jokerler_label">Jokers</string>
     <string name="joker_icon">joker icon</string>
     <string name="joker_2">hint</string>
-    <string name="yaklasan_tarih">Upcoming Important Date</string>
     <string name="matches_game_info">Match the following names with their meanings.</string>
     <string name="medya_ses_seviyesini_etiket">(Uses Media Volume)</string>
     <string name="ezan_duasi_etiket">Adhan prayer</string>
@@ -136,8 +122,6 @@
     <string name="loadingProcess">Processing please wait...</string>
     <string name="sehirBulunamadi">City not found! Please grant location permissions, open location settings, and try again. If the error persists, please contact us.</string>
     <string name="share_button_description">Share button</string>
-    <string name="takvim_local_uyari">The calculation will be done automatically. Should I continue? Warning: system calculations may differ by +- 1 day depending on the Directorate of Religious Affairs.</string>
-    <string name="yilLabel">Year</string>
     <string name="menu_anasayfa">Home</string>
     <!-- Diyanet prayer times city selection -->
     <string name="city_selection_title">Prayer Times City</string>

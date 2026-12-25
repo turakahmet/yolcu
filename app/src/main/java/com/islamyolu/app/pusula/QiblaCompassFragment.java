@@ -1,330 +1,365 @@
 package com.islamyolu.app.pusula;
 
-import android.annotation.SuppressLint;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.location.Address;
+import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.location.Location;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
+import android.view.Display;
+import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
+import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.RotateAnimation;
-import android.widget.Button;
 import android.widget.ImageView;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.ColorRes;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.card.MaterialCardView;
 import com.islamyolu.app.R;
-import com.islamyolu.app.Service.AddressResolver;
 import com.islamyolu.app.Service.LocationAccess;
 import com.islamyolu.app.Service.LocationService;
 import com.islamyolu.app.sound.AppSound;
 import com.islamyolu.app.sound.SoundManager;
+import com.islamyolu.app.ui.MessageSheetFragment;
 
-import java.util.Locale;
-import java.util.Objects;
+import java.text.NumberFormat;
 
-public class QiblaCompassFragment extends Fragment implements SensorEventListener {
+/**
+ * Kıble yönü. Konum yönü belirler ({@link QiblaViewModel}), sensör telefonun yönünü verir
+ * ({@link CompassSensor}), kadran ikisini gösterir ({@link QiblaDialView}).
+ */
+public class QiblaCompassFragment extends Fragment implements CompassSensor.Listener, QiblaDialView.Listener {
 
-    private static final int LOCATION_PERMISSION_REQUEST_CODE = 100;
-    private TextView degreeTextView, degreeAdressDetailTextView; // Dereceyi göstermek için TextView
-    private SensorManager sensorManager;
-    private Sensor accelerometer;
-    private Sensor magnetometer;
+    private static final String KEY_PERMISSION = "qibla_permission";
+    private static final String KEY_NOTICE = "qibla_notice";
+    private static final String TAG_CALIBRATION = "qibla_calibration";
+    /** Pusula ilk anda düşük güvenilirlik bildirebilir; pencere ancak bu süre sürerse açılır */
+    private static final long CALIBRATION_DELAY_MS = 3_000;
 
-
-    private float currentAzimuth = 0f;
-    private ImageView compassImageView;
-    private float azimuth = 0f;
-
-    // Kıble için koordinatlar (Mekke)
-    private static final double MECCA_LAT = 21.4225;
-    private static final double MECCA_LON = 39.8262;
-
-    //    private FusedLocationProviderClient fusedLocationProviderClient;
-    private double userLatitude = 0;
-    private double userLongitude = 0;
-    private Animation animation;
-    private float[] mGravity = new float[3];
-    private float[] mGeomagnetic = new float[3];
-    private SoundManager sounds;
-    private Address addressDetail;
-    private ProgressBar loadingLocationCompass;
-    private QiblaDirectionView qiblaDirectionView;
-    private Button compassInfoButton;
-    private Dialog mDialog;
-    private boolean locationCheckDone = false;
+    private QiblaViewModel model;
 
     /**
      * Kıble için yaklaşık konum yeterli: ~2 km sapma Kâbe yönünde 0,1°'nin altında hata verir,
      * pusula sensörünün kendi hatası bundan büyüktür. İzin, konum açık/kapalı ve ayarlara
      * yönlendirme merkezi LocationAccess'te.
      */
-    private final LocationAccess locationAccess = LocationAccess.register(this,
-            new LocationAccess.Options(),
+    private final LocationAccess.Options locationOptions = new LocationAccess.Options();
+    private final LocationAccess locationAccess = LocationAccess.register(this, locationOptions,
             new LocationAccess.Callback() {
                 @Override
                 public void onLocation(@NonNull Location location) {
                     if (isAdded()) {
-                        onCompassLocation(location);
+                        model.onLocation(location.getLatitude(), location.getLongitude());
                     }
                 }
 
                 @Override
                 public void onUnavailable(@NonNull LocationService.Unavailable reason) {
-                    onCompassLocationUnavailable(reason);
+                    if (isAdded()) {
+                        onLocationUnavailable(reason);
+                    }
                 }
             });
 
+    private final Runnable showCalibration = () -> {
+        if (!model.calibrationShown) {
+            model.calibrationShown = true;
+            openCalibration();
+        }
+    };
+
+    private CompassSensor compass;
+    private double declination;
+    private boolean headingReceived;
+    @Nullable
+    private QiblaGuide.Turn turn;
+
+    private QiblaDialView dial;
+    private MaterialCardView statusCard;
+    private ImageView statusIcon;
+    private TextView statusTitle;
+    private TextView statusSubtitle;
+    private TextView bearingText;
+    private TextView distanceText;
+    private TextView accuracyText;
+    private TextView placeText;
+    private TextView placeNote;
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        model = new ViewModelProvider(this).get(QiblaViewModel.class);
+        compass = new CompassSensor(requireContext(), this::displayRotation, this);
+        getChildFragmentManager().setFragmentResultListener(KEY_PERMISSION, this, (key, result) -> {
+            if (result.getBoolean(MessageSheetFragment.RESULT_ACCEPTED)) {
+                askPermissionAgain();
+            }
+        });
+    }
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_compass, container, false);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-        initializeViews(view);
-        initializeServices();
-    }
+        SoundManager.from(requireContext()).play(AppSound.COMMON_BUTTON);
+        dial = view.findViewById(R.id.qiblaDial);
+        statusCard = view.findViewById(R.id.qiblaStatusCard);
+        statusIcon = view.findViewById(R.id.qiblaStatusIcon);
+        statusTitle = view.findViewById(R.id.qiblaStatusTitle);
+        statusSubtitle = view.findViewById(R.id.qiblaStatusSubtitle);
+        bearingText = view.findViewById(R.id.qiblaBearing);
+        distanceText = view.findViewById(R.id.qiblaDistance);
+        accuracyText = view.findViewById(R.id.qiblaAccuracy);
+        placeText = view.findViewById(R.id.qiblaPlace);
+        placeNote = view.findViewById(R.id.qiblaPlaceNote);
+        headingReceived = false;
+        turn = null;
 
-    private void initializeServices() {
-        sounds = SoundManager.from(requireContext());
-        sounds.play(AppSound.COMMON_BUTTON);
-    }
-
-    private void initializeLocationService() {
-        if (locationCheckDone) return; // Tekrar girmesini engelle
-        locationCheckDone = true;
-        locationAccess.requestSingleLocation(true);
-    }
-
-    private void onCompassLocation(Location location) {
-        userLatitude = location.getLatitude();
-        userLongitude = location.getLongitude();
-        loadingLocationCompass.setVisibility(View.GONE);
-        // Adres yalnızca ekranda gösterilir; cihaz dilinde çözümlenir
-        new AddressResolver(requireContext()).resolveAsync(userLatitude, userLongitude, Locale.getDefault(),
-                address -> {
-                    if (isAdded()) {
-                        addressDetail = address;
-                    }
-                });
-    }
-
-    private void onCompassLocationUnavailable(LocationService.Unavailable reason) {
-        if (!isAdded()) return;
-        switch (reason) {
-            case PERMISSION_DENIED:
-                showPermissionDialog();
-                break;
-            case SERVICES_OFF:
-                // Kullanıcı konumu açmadı: önceki davranış gibi geri dön
-                navigateToPreviousScreen();
-                break;
-            default:
-                loadingLocationCompass.setVisibility(View.GONE);
-                Toast.makeText(requireContext(), R.string.location_no_fix, Toast.LENGTH_LONG).show();
-                break;
+        dial.setKeepScreenOn(true);
+        dial.setListener(this);
+        dial.setCompassAvailable(compass.isAvailable());
+        view.findViewById(R.id.qiblaRefresh).setOnClickListener(v -> refreshLocation());
+        view.findViewById(R.id.qiblaHelp).setOnClickListener(v -> show(new QiblaHelpSheet(), QiblaHelpSheet.TAG));
+        if (compass.isAvailable()) {
+            view.findViewById(R.id.qiblaAccuracyTile).setOnClickListener(v -> openCalibration());
         }
-    }
-
-    private void showPermissionDialog() {
-        if (getContext() == null) return;
-        // Konum izni verilmediyse, izin istemek için kullanıcıyı bilgilendirin.
-        new AlertDialog.Builder(requireContext())
-                .setTitle(getString(R.string.location_permission_required_header))
-                .setMessage(getString(R.string.location_permission_required_message))
-                .setPositiveButton(getString(R.string.tamam), (dialog, which) -> {
-                    // Sadece geri dön
-                    navigateToPreviousScreen();
-                })
-                .setCancelable(false)
-                .show();
-    }
-
-    private void initializeViews(View view) {
-        compassImageView = view.findViewById(R.id.compassImageView);
-        degreeAdressDetailTextView = view.findViewById(R.id.degreeAdressDetailTextView);
-        degreeTextView = view.findViewById(R.id.degreeTextView);
-        sensorManager = (SensorManager) requireContext().getSystemService(Context.SENSOR_SERVICE);
-        accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
-        magnetometer = sensorManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
-        if (accelerometer == null || magnetometer == null) {
-            // Uyarı ver ve kıble bulucu özelliğini pasifleştir
-            new AlertDialog.Builder(view.getContext())
-                    .setTitle(R.string.compassHardwareInfoHeader)
-                    .setMessage(R.string.compassHardwareInfo)
-                    .setPositiveButton(R.string.tamam, (dialog, which) -> {
-                        navigateToPreviousScreen();
-                    })
-                    .setCancelable(false)
-                    .show();
-        }
-        loadingLocationCompass = view.findViewById(R.id.loadingLocationCompass);
-        qiblaDirectionView = view.findViewById(R.id.qiblaDirectionView);
-        compassInfoButton = view.findViewById(R.id.compassInfoButton);
-        compassInfoButton.setOnClickListener(view1 -> showInfoPopup());
-    }
-
-    private void showInfoPopup() {
-        // Yeni bir Dialog oluştur
-        mDialog = new Dialog(requireContext());
-        Objects.requireNonNull(mDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        // custom_popup.xml layoutunu dialog'a yükle
-        mDialog.setContentView(R.layout.compass_info_popup);
-        // Dialog dışına tıklanıldığında kapansın
-        mDialog.setCancelable(true);
-        Button closeButton = mDialog.findViewById(R.id.closeButton);
-        closeButton.setOnClickListener(view -> mDialog.dismiss());
-
-        mDialog.show();
+        model.getPlace().observe(getViewLifecycleOwner(), this::showPlace);
+        updateStatus();
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        if (!locationCheckDone) {
-            initializeLocationService();
-        }
-        if (sensorManager != null) {
-            sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI);
-            sensorManager.registerListener(this, magnetometer, SensorManager.SENSOR_DELAY_UI);
+        compass.start();
+        boolean permitted = LocationService.getInstance(requireContext()).hasLocationPermission();
+        if (!model.requested || (model.waitingForSettings && permitted)) {
+            model.requested = true;
+            model.waitingForSettings = false;
+            // Kayıtlı konum varsa ekran zaten çalışıyor; konum kapalıyken pencere açılmaz
+            locationAccess.requestSingleLocation(!model.hasPlace());
         }
     }
 
     @Override
     public void onPause() {
         super.onPause();
-        if (sensorManager != null) {
-            sensorManager.unregisterListener(this);
+        compass.stop();
+        if (dial != null) {
+            dial.removeCallbacks(showCalibration);
         }
     }
 
-    @SuppressLint({"DefaultLocale", "SetTextI18n"})
     @Override
-    public void onSensorChanged(SensorEvent sensorEvent) {
-        // Sensör verilerini alıyoruz
-        final float alpha = 0.97f;
-        synchronized (this) {
-            if (sensorEvent.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
-                mGravity[0] = alpha * mGravity[0] + (1 - alpha) * sensorEvent.values[0];
-                mGravity[1] = alpha * mGravity[1] + (1 - alpha) * sensorEvent.values[1];
-                mGravity[2] = alpha * mGravity[2] + (1 - alpha) * sensorEvent.values[2];
-            }
-            if (sensorEvent.sensor.getType() == Sensor.TYPE_MAGNETIC_FIELD) {
-                mGeomagnetic[0] = alpha * mGeomagnetic[0] + (1 - alpha) * sensorEvent.values[0];
-                mGeomagnetic[1] = alpha * mGeomagnetic[1] + (1 - alpha) * sensorEvent.values[1];
-                mGeomagnetic[2] = alpha * mGeomagnetic[2] + (1 - alpha) * sensorEvent.values[2];
-            }
-            float[] RI = new float[9];
-            float[] I = new float[9];
-            boolean succcess = SensorManager.getRotationMatrix(RI, I, mGravity, mGeomagnetic);
-            if (succcess) {
-                float[] orientation = new float[3]; // Cihazın yönelim verilerini al
-                SensorManager.getOrientation(RI, orientation);
+    public void onDestroyView() {
+        super.onDestroyView();
+        dial.setListener(null);
+        dial = null;
+    }
 
-                azimuth = (float) Math.toDegrees(orientation[0]);
-                azimuth = (azimuth + 360) % 360; // 0-360 derece arasında
+    // --- Konum ---
 
-                // Kıble yönünü hesaplıyoruz
-                double qiblaDegree = calculateQiblaDirection(userLatitude, userLongitude);
-                qiblaDirectionView.updateDegrees(azimuth, (float) qiblaDegree); //
+    private void refreshLocation() {
+        SoundManager.from(requireContext()).play(AppSound.COMMON_BUTTON);
+        // Kullanıcı yer değiştirmiş olabilir: hazır konum yerine taze konum istenir
+        locationOptions.fresh(true);
+        model.locationFailed = false;
+        placeNote.setText(R.string.qibla_place_searching);
+        updateStatus();
+        locationAccess.requestSingleLocation(true);
+    }
 
-                updateCompassSmoothly(); // Compass okunu güncelle
-                degreeTextView.setText(String.format("%.0f°", azimuth));
-                // Dereceyi TextView'de göster
-                if (addressDetail != null) {
-                    StringBuilder sb = getStringBuilder();
-
-                    degreeAdressDetailTextView.setText("Kıble Açısı: " + ((int) qiblaDegree) + "°" + sb);
-                    qiblaDirectionView.setVisibility(View.VISIBLE);
-                }
-
-                float threshold = 5f;
-
-                // Azimut ve kıble açısını karşılaştır
-                if (Math.abs(azimuth - qiblaDegree) < threshold) {
-                    degreeTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.colorPrimary));
-                } else {
-                    degreeTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.compassTextColor));
-                }
-            }
+    private void onLocationUnavailable(LocationService.Unavailable reason) {
+        model.locationFailed = true;
+        if (reason == LocationService.Unavailable.PERMISSION_DENIED && !model.hasPlace()) {
+            show(MessageSheetFragment.newInstance(MessageSheetFragment.args(KEY_PERMISSION,
+                    R.drawable.baseline_location_on_24, R.string.location_permission_required_header,
+                    getString(R.string.qibla_permission_message),
+                    R.string.qibla_permission_allow, R.string.qibla_permission_later)), KEY_PERMISSION);
+        } else if (reason == LocationService.Unavailable.NO_FIX) {
+            Toast.makeText(requireContext(), R.string.location_no_fix, Toast.LENGTH_LONG).show();
+        }
+        if (dial != null) {
+            showPlace(model.getPlace().getValue());
         }
     }
 
-    private @NonNull StringBuilder getStringBuilder() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("\n");
-        if (addressDetail.getSubAdminArea() != null)
-            sb.append(addressDetail.getSubAdminArea()).append(" ");
-        if (addressDetail.getSubLocality() != null)
-            sb.append(addressDetail.getSubLocality()).append("\n");
-        if (addressDetail.getAdminArea() != null)
-            sb.append(addressDetail.getAdminArea()).append(", ");
-        if (addressDetail.getCountryName() != null) sb.append(addressDetail.getCountryName());
-        return sb;
+    /** Android izin penceresini artık göstermiyorsa (iki kez reddedilmiş) uygulama ayarları açılır. */
+    private void askPermissionAgain() {
+        if (shouldShowRequestPermissionRationale(android.Manifest.permission.ACCESS_COARSE_LOCATION)) {
+            locationAccess.requestSingleLocation(true);
+            return;
+        }
+        model.waitingForSettings = true;
+        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", requireContext().getPackageName(), null)));
     }
 
-
-    private void updateCompassSmoothly() {
-        // Ok animasyonunu uygula
-        animation = new RotateAnimation(-currentAzimuth, -azimuth, Animation.RELATIVE_TO_SELF, 0.5f, Animation.RELATIVE_TO_SELF, 0.5f);
-
-
-        // Yavaş dönüş sağlamak için animasyon süresini artır
-        animation.setDuration(500); // Animasyon süresi 2 saniye
-        animation.setFillAfter(true);
-        animation.setRepeatCount(0);
-
-        // Ok simgesini döndür
-        currentAzimuth = azimuth;
-        compassImageView.startAnimation(animation);
-    }
-
-
-    @Override
-    public void onAccuracyChanged(Sensor sensor, int accuracy) {
-        // Gerekli değil
-    }
-
-
-    // Kıble yönünü hesaplamak için Haversine algoritmasını kullanıyoruz
-    private double calculateQiblaDirection(double userLat, double userLon) {
-        double deltaLon = Math.toRadians(MECCA_LON - userLon);
-        double lat1 = Math.toRadians(userLat);
-        double lat2 = Math.toRadians(MECCA_LAT);
-
-        double y = Math.sin(deltaLon) * Math.cos(lat2);
-        double x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(deltaLon);
-
-        double qiblaDirection = Math.toDegrees(Math.atan2(y, x));
-        qiblaDirection = (qiblaDirection + 360) % 360; // 0-360 derece arasında tutuyoruz
-        return qiblaDirection;
-    }
-
-    private void navigateToPreviousScreen() {
-        if (getParentFragmentManager().getBackStackEntryCount() > 0) {
-            getParentFragmentManager().popBackStack(); // Önceki fragment'e dön
+    private void showPlace(@Nullable QiblaViewModel.Place place) {
+        if (place == null) {
+            dial.setQibla(Double.NaN);
+            placeText.setText(model.locationFailed ? R.string.qibla_place_none : R.string.find_location_label);
+            placeNote.setText(model.locationFailed ? R.string.qibla_place_none_note : R.string.qibla_place_searching);
         } else {
-            requireActivity().finish(); // Eğer geri yığın yoksa activity'i kapat
+            declination = place.declination;
+            dial.setQibla(place.bearing);
+            NumberFormat number = NumberFormat.getIntegerInstance();
+            bearingText.setText(getString(R.string.qibla_degrees, Math.round(place.bearing)));
+            distanceText.setText(getString(R.string.qibla_km, number.format(Math.round(place.distanceKm))));
+            placeText.setText(place.label != null ? place.label : getString(R.string.qibla_place_found));
+            placeNote.setText(place.saved ? R.string.qibla_place_saved : R.string.qibla_place_current);
+            dial.setContentDescription(getString(R.string.qibla_dial_cd, Math.round(place.bearing)));
+            showNoSensorOnce(place);
+        }
+        updateStatus();
+    }
+
+    private void showNoSensorOnce(QiblaViewModel.Place place) {
+        if (!compass.isAvailable() && !model.noSensorShown) {
+            model.noSensorShown = true;
+            show(notice(R.drawable.ic_qibla_compass, R.string.qibla_no_sensor_title,
+                    getString(R.string.qibla_no_sensor_message, Math.round(place.bearing))), KEY_NOTICE);
+        }
+    }
+
+    // --- Pusula ---
+
+    @Override
+    public void onHeading(double magneticHeading) {
+        if (dial == null) {
+            return;
+        }
+        // Sensör manyetik kuzeyi, kıble açısı gerçek kuzeyi esas alır
+        dial.setHeading(magneticHeading + declination);
+        if (!headingReceived) {
+            headingReceived = true;
+            updateStatus();
+        }
+    }
+
+    @Override
+    public void onAccuracy(@NonNull CompassSensor.Accuracy accuracy) {
+        if (dial == null) {
+            return;
+        }
+        boolean low = accuracy == CompassSensor.Accuracy.LOW;
+        accuracyText.setText(low ? R.string.qibla_accuracy_low
+                : accuracy == CompassSensor.Accuracy.MEDIUM ? R.string.qibla_accuracy_medium
+                : R.string.qibla_accuracy_high);
+        accuracyText.setTextColor(color(low ? R.color.color_error : R.color.color_text_primary));
+        dial.removeCallbacks(showCalibration);
+        if (low) {
+            dial.postDelayed(showCalibration, CALIBRATION_DELAY_MS);
+        } else {
+            Fragment sheet = getChildFragmentManager().findFragmentByTag(TAG_CALIBRATION);
+            if (sheet instanceof DialogFragment) {
+                ((DialogFragment) sheet).dismissAllowingStateLoss();
+            }
+        }
+    }
+
+    private void openCalibration() {
+        show(notice(R.drawable.ic_qibla_calibrate, R.string.qibla_calibrate_title,
+                getString(R.string.qibla_calibrate_message)), TAG_CALIBRATION);
+    }
+
+    @Override
+    public void onTurnChanged(@NonNull QiblaGuide.Turn next) {
+        if (dial == null) {
+            return;
+        }
+        turn = next;
+        if (next == QiblaGuide.Turn.ALIGNED) {
+            dial.performHapticFeedback(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                    ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.LONG_PRESS);
+        }
+        updateStatus();
+    }
+
+    private int displayRotation() {
+        View view = getView();
+        Display display = view == null ? null : view.getDisplay();
+        return display == null ? Surface.ROTATION_0 : display.getRotation();
+    }
+
+    // --- Durum kartı ---
+
+    private void updateStatus() {
+        if (!model.hasPlace()) {
+            dial.setMessage(getString(model.locationFailed ? R.string.qibla_place_none : R.string.find_location_label));
+            if (model.locationFailed) {
+                status(R.drawable.baseline_location_on_24, false, R.string.qibla_status_no_location,
+                        R.string.qibla_status_no_location_sub, false);
+            } else {
+                status(R.drawable.baseline_location_on_24, false, R.string.qibla_status_searching,
+                        R.string.qibla_status_searching_sub, false);
+            }
+        } else if (!compass.isAvailable()) {
+            status(R.drawable.ic_qibla_compass, false, R.string.qibla_no_sensor_title,
+                    R.string.qibla_status_no_sensor_sub, false);
+        } else if (!headingReceived || turn == null) {
+            dial.setMessage(getString(R.string.qibla_status_preparing));
+            status(R.drawable.ic_qibla_compass, false, R.string.qibla_status_preparing,
+                    R.string.qibla_status_preparing_sub, false);
+        } else if (turn == QiblaGuide.Turn.ALIGNED) {
+            status(R.drawable.ic_qibla_check, false, R.string.qibla_status_aligned,
+                    R.string.qibla_status_aligned_sub, true);
+        } else {
+            boolean left = turn == QiblaGuide.Turn.LEFT;
+            status(R.drawable.ic_qibla_turn, left, left ? R.string.qibla_status_left : R.string.qibla_status_right,
+                    R.string.qibla_status_turn_sub, false);
+        }
+    }
+
+    private void status(@DrawableRes int icon, boolean mirrored, @StringRes int title, @StringRes int subtitle,
+                        boolean aligned) {
+        statusIcon.setImageResource(icon);
+        statusIcon.setScaleX(mirrored ? -1 : 1);
+        statusTitle.setText(title);
+        statusSubtitle.setText(subtitle);
+        // Yeşil zemin her iki temada koyu yeşildir, yazı beyaz kalır
+        statusCard.setCardBackgroundColor(color(aligned ? R.color.color_header_end : R.color.color_surface));
+        statusTitle.setTextColor(color(aligned ? R.color.color_on_header : R.color.color_text_primary));
+        statusSubtitle.setTextColor(color(aligned
+                ? R.color.color_on_header_secondary : R.color.color_text_secondary));
+        statusIcon.setImageTintList(ColorStateList.valueOf(
+                color(aligned ? R.color.color_on_header : R.color.color_icon)));
+        statusIcon.setBackgroundTintList(ColorStateList.valueOf(
+                color(aligned ? R.color.color_header_glass_stroke : R.color.color_surface_variant)));
+    }
+
+    private int color(@ColorRes int id) {
+        return ContextCompat.getColor(requireContext(), id);
+    }
+
+    private static MessageSheetFragment notice(@DrawableRes int icon, @StringRes int title, String message) {
+        return MessageSheetFragment.newInstance(
+                MessageSheetFragment.args(KEY_NOTICE, icon, title, message, R.string.tamam, 0));
+    }
+
+    /** Aynı pencere üst üste açılmaz; ekran arka plandayken açılmaz. */
+    private void show(DialogFragment sheet, String tag) {
+        FragmentManager manager = getChildFragmentManager();
+        if (!manager.isStateSaved() && manager.findFragmentByTag(tag) == null) {
+            sheet.show(manager, tag);
         }
     }
 }

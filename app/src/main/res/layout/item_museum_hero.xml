@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="200dp"
+    android:layout_margin="5dp"
+    app:cardBackgroundColor="@color/color_surface_variant"
+    app:cardCornerRadius="@dimen/ibadet_card_radius"
+    app:cardElevation="0dp">
+    <ImageView android:id="@+id/museumCardImage" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="centerCrop" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:background="@drawable/bg_museum_scrim" android:orientation="vertical" android:paddingHorizontal="14dp" android:paddingTop="56dp" android:paddingBottom="12dp">
+        <TextView android:id="@+id/museumCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:shadowColor="@color/color_museum_scrim" android:shadowDy="1" android:shadowRadius="6" android:textColor="@color/color_on_header" android:textSize="20sp" android:textStyle="bold" />
+        <TextView android:id="@+id/museumCardCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/color_on_header_secondary" android:textSize="13sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

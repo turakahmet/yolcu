@@ -35,7 +35,6 @@
     <string name="aksam_kalan">Akşam vaktine kalan</string>
     <string name="yatsi_kalan">Yatsı vaktine kalan</string>
     <string name="imsak_kalan">İmsak vaktine kalan</string>
-    <string name="kalan_label">vaktine kalan</string>
 
     <string name="sabah_namazi">Sabah Namazı</string>
     <string name="ogle_namazi">Öğle Namazı</string>
@@ -51,11 +50,9 @@
     <string name="aksam_vakit_notification_body">Akşam namazına ## dakika kaldı!</string>
     <string name="yatsi_vakit_notification_body">Yatsı namazına ## dakika kaldı!</string>
     <string name="imsak_vakit_notification_body">İmsak vaktine ## dakika kaldı!</string>
-    <string name="play">KATIL</string>
     <string name="default_cost_coin">000</string>
     <string name="default_timer">00</string>
     <string name="default_value">0</string>
-    <string name="default_time_clock">00:01</string>
     <string name="soru_yukleniyor">Soru yükleniyor</string>
     <string name="tamam">TAMAM</string>
     <string name="uyariLabel">Uyarı</string>
@@ -243,16 +240,7 @@
     <string name="basiret_K" translatable="false">Riyâzü’s-Sâlihîn, Hadis No: 1838 (Buhârî, Edeb 83; Müslim Zühd 63. Ayrıca bk. Ebû Dâvûd, Edeb 29; İbni Mâce, Fiten 13)</string>
     <string name="basiret_T" translatable="false">1. Müslüman, her konuda dikkatli ve uyanık olmalıdır. Kendisini aldatmak isteyenlerin oyununa gelmemelidir.\n\n2. Bir defa yanılmış, aldatılmış, oyuna getirilmiş olsa bile, ikinci defa aynı oyuna gelmemelidir</string>
     <string name="find_location_label">Konum aranıyor...</string>
-    <string name="compassInfo_bottom">Uyarı: Elektronik cihazlar ile yön bulma her zaman doğru sonuç vermeyebilir. Kesin sonuç için yakınınızda bulunan Mescit ve Camileri referans alınız </string>
-    <string name="compassInfo_header">1.\tDoğru yön için konum izni ve konum ayarlarınızı açınız. \n2.\tCihazınızın konum bilginizi bulmasını bekleyiniz. \n3.\tKonumunuz bulunduğunda pusula altında il /ilçe /mahalle bilgileri yazacaktır.\n4.\tDoğru konum bilgisi olduğundan emin olun. \n5.\tCihazınızı düz bir zemine yerleştiriniz. \n6.\tKâbe sembolüne göre cihazınızı sağa veya sola çeviriniz. \n7.\tYaklaşık derece aralığına girdiğinizde pusula derecesi yeşil renk olacaktır bu yöne doğru yönelebilirsiniz.</string>
     <string name="location_permission_required_header">Konum İzni Gerekli</string>
-    <string name="location_permission_required_message">Konum servisini kullanabilmek için konum izni vermeniz gerekiyor.</string>
-    <string name="dovizTuru">Döviz Türü</string>
-    <string name="altinTuru">Altın Türü</string>
-    <string name="nisapMiktarHeader">Nisap tutarı servisten alınamadı! İşleme gram altın alış fiyatı değeri girerek devam edebilirsiniz.</string>
-    <string name="nisapTutarUser">Gram altın fiyat giriniz</string>
-    <string name="nisapMiktarInfo">Yapılan hesaplamalar ve değerler bilgi amaçlıdır sorumluluk kullanıcı aittir.</string>
-    <string name="muzeInfo">BİLGİ</string>
     <string name="sakaliserif" translatable="false">
         Sakalı Şerif, İslam dünyasında Peygamber Efendimiz Hz. Muhammed’in (s.a.v.) sakalından alınan ve muhafaza edilen kutsal bir hatıradır. Müslümanlar için büyük bir manevi öneme sahiptir ve genellikle Ramazan ayında veya özel günlerde ziyaretçilere gösterilir.
         \n\n ❖Tarihi ve Önemi\n
@@ -465,11 +453,9 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="app_logo_description" translatable="false">widget logo</string>
     <string name="tempatura_default" translatable="false">0°C</string>
     <string name="testYazisiVakit">Vakit Hesaplanıyor</string>
-    <string name="prayer_time_image_desc" translatable="false">Aylik vakit arkaplan resim</string>
     <string name="aylikNamazTakvim">Namaz Takvimi</string>
     <string name="diniTakvim">Dini Günler</string>
     <string name="islamicDays">Dini Günler</string>
-    <string name="yaklasanTarihYok">Yaklaşan Tarih Bulunamadı!</string>
     <string name="introTitle" translatable="false">Giriş Başlık</string>
     <string name="introDescription" translatable="false">Giriş Açıklama</string>
     <string name="introStartButton">Başla</string>
@@ -499,7 +485,6 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="privacy_info" translatable="false">Bu Gizlilik Politikası, İslam Yolu mobil uygulamasının nasıl kişisel bilgilerinizi topladığını, kullandığını ve koruduğunu açıklamaktadır. Uygulama, kullanıcıların gizliliğine saygı duyar ve kullanıcı bilgilerini yalnızca belirtilen amaçlarla kullanır. Uygulama, kullanıcıların verilerini güvenli bir şekilde saklamak için gerekli önlemleri alır.\n\n1. Toplanan Bilgiler\nUygulama, aşağıdaki bilgileri toplayabilir:\n\n• Kişisel Bilgiler: Uygulama, herhangi bir kişisel hesap oluşturma işlemine ihtiyaç duymadan çalışmaktadır. Ancak, kullanıcılar profil bilgilerini (ad, yaş vb.) SharedPreferences aracılığıyla cihazın kendi hafızasında saklayabilirler.\n\n• Konum Verisi: Uygulama, kullanıcının namaz saati ve kıble yönü gibi bilgiler için konum verisini toplayabilir. Bu veriler, yalnızca kullanıcının bulunduğu konumda doğru namaz saati ve kıble yönünü sağlamak amacıyla kullanılır.\n\n• Cihaz Bilgileri: Uygulama, cihazın özelliklerine bağlı olarak bazı anonim cihaz bilgilerini (örneğin, cihaz türü, işletim sistemi versiyonu) toplayabilir.\n\n2. Verilerin Kullanımı\nToplanan veriler şu amaçlarla kullanılabilir:\n\n• Namaz saatleri ve kıble yönü gibi bilgilerin doğru şekilde gösterilmesi.\n\n• Uygulamanın performansını ve kullanıcı deneyimini iyileştirmek.\n\n• Kullanıcıların uygulamayı daha verimli kullanabilmesi için özelleştirme yapmak.\n\n3. Verilerin Paylaşımı\nUygulama, kullanıcıların kişisel bilgilerini hiçbir şekilde üçüncü taraflarla paylaşmaz. Kullanıcı verileri yalnızca yukarıda belirtilen amaçlarla kullanılacak olup, üçüncü şahıslarla herhangi bir veri paylaşımı yapılmaz.\n\n4. Verilerin Saklanması ve Güvenliği\nUygulama, kullanıcı bilgilerini cihazın yerel depolama alanında saklar. Bu veriler, yalnızca uygulamanın düzgün çalışması için gereklidir ve kullanıcılar tarafından manuel olarak silinebilir.\n\n5. Çerezler, Bildirimler ve Diğer İzleme Teknolojileri\nUygulama, kullanıcılara daha iyi bir deneyim sunabilmek amacıyla çerezler veya benzeri izleme teknolojileri kullanmaz.\n\n6. Üçüncü Taraf Bağlantıları\nUygulama, başka web siteleri veya üçüncü taraf servislerine bağlantılar içerebilir. Bu bağlantılar yalnızca bilgilendirme amacıyla sağlanmıştır. Uygulama, bu üçüncü taraf sitelerin gizlilik politikalarından sorumlu değildir.\n\n7. Çocukların Gizliliği\nUygulama, 13 yaş altındaki çocuklardan bilinçli olarak kişisel bilgi toplamaz. Eğer çocuğunuzun kişisel bilgilerini topladığımızı fark ederseniz, lütfen bizimle iletişime geçin. Bu durumda, ilgili bilgileri hemen sileceğiz.\n\n8. Politika Değişiklikleri\nBu gizlilik politikası, zaman zaman güncellenebilir. Herhangi bir değişiklik durumunda, güncellenmiş politika uygulamaya konulacaktır. Gizlilik politikasındaki değişiklikleri takip etmek için düzenli olarak bu sayfayı kontrol etmenizi öneririz. Kullanıcılar, uygulamayı kullanarak bu gizlilik politikasını kabul etmiş sayılırlar.\n\n9. İletişim\nGizlilik politikası ile ilgili herhangi bir sorunuz veya endişeniz varsa, lütfen bizimle iletişime geçin:\n\ne-posta Adresi\ntechturak@gmail.com</string>
     <string name="bilgilendirmeHeader">Bilgilendirme ve Sorumluluk Reddi</string>
     <string name="bilgilendirmeInfo" translatable="false">İslam Yolu uygulaması, İslami değerler ışığında kullanıcılara çeşitli dini bilgiler, namaz saatleri, kıble yönü, zekat hesaplama, İslami yarışmalar ve dini günler gibi içerikler sunmak amacıyla geliştirilmiştir. Kullanıcılarımıza en iyi deneyimi sağlamak için çaba sarf etsek de, aşağıdaki durumlar için sorumluluk kabul etmediğimizi belirtmek isteriz:\n\n1. Bilgilerin Doğruluğu\nİslam Yolu uygulaması, kullanıcılarına İslami Yarışmalar, İslami bilgier, namaz saatleri, kıble yönü, dini günler ve zekat hesaplamaları gibi bilgiler sunmaktadır. Ancak, bu bilgiler yalnızca bilgilendirme amaçlıdır ve kesin doğruluğu garanti edilmemektedir. Namaz saatleri, yerel değişiklikler ve takvim farkları nedeniyle farklılık gösterebilir. Kullanıcıların doğru bilgilere ulaşabilmesi için, yerel dini otoritelerden veya resmi kaynaklardan teyit etmeleri önerilir.\n\n2. Konum Verisi ve Gizlilik\nUygulama, kullanıcının bulunduğu konum verisini kullanarak doğru namaz saatlerini ve kıble yönünü sağlamaktadır. Kullanıcıların konum verileri yalnızca uygulamanın bu özelliklerini sağlamak amacıyla kullanılmakta olup, üçüncü şahıslarla paylaşılmamaktadır. Ancak, konum verisinin doğruluğu, cihazın konum servislerinin doğru çalışmasına bağlıdır. İslam Yolu uygulaması, cihazın konum servislerinden kaynaklanabilecek hatalardan sorumlu değildir.\n\n3. Sorumluluk Reddi\nİslam Yolu uygulaması, sağladığı içeriklerin doğruluğunu sağlamak için çaba sarf etse de, herhangi bir yanlış bilgi veya hatalı içerik nedeniyle doğacak zararlardan sorumlu tutulamaz. Kullanıcılar, uygulamayı kullanırken oluşabilecek herhangi bir zarar veya kayıptan İslam Yolu uygulaması sahipleri ve geliştiricileri sorumlu tutulamaz.\n\n4. Teknik Hatalar ve Kesintiler\nUygulama, en iyi kullanıcı deneyimini sağlamak için sürekli olarak güncellenmekte ve iyileştirilmektedir. Ancak, zaman zaman teknik arızalar, sunucu kesintileri veya yazılım hataları nedeniyle uygulamanın bazı özelliklerinde geçici aksaklıklar yaşanabilir. Bu tür durumlar, İslam Yolu uygulamasının kontrolü dışındaki sebeplerden kaynaklanabilir ve uygulama geliştiricileri bu tür aksaklıklar için sorumluluk kabul etmez.\n\n5. Kullanıcı İçerikleri\nUygulama, kullanıcılar tarafından içerik paylaşımına olanak sağlamamaktadır. Uygulamanın sunduğu içerikler yalnızca uygulama geliştiricileri tarafından sağlanmakta olup, kullanıcıların içerik eklemeleri veya paylaşmaları mümkün değildir.\n\n6. Uygulamanın Amacı\nİslam Yolu uygulaması, İslam\'ın temel öğretilerini, namaz saatlerini, dini günleri ve diğer İslami içerikleri kullanıcılara sunmayı amaçlamaktadır. Ancak, uygulama herhangi bir dini otorite veya dinî bir kurum tarafından onaylanmış bir uygulama değildir ve bu nedenle içerikler, yalnızca genel bilgilendirme amaçlıdır.\n\n7. Kullanıcı Geri Bildirimleri ve Veriler\nKullanıcılar, İslam Yolu uygulamasındaki iletişim bölümünden öneri, şikayet, hata bildirimi ve genel bilgiler sağlayabilirler. Kullanıcıların sunduğu geri bildirimler, uygulamanın geliştirilmesi amacıyla kullanılabilir. Ancak, sağlanan geri bildirimlerin gizliliği ve güvenliği konusunda gerekli önlemler alınacaktır. Geri bildirimler, yalnızca uygulamanın iyileştirilmesi için kullanılacak olup, kullanıcı kimlikleri paylaşılmadan anonim şekilde değerlendirilebilir.\n\n8. Bildirimler\nİslam Yolu uygulaması, kullanıcıları önemli gelişmeler, dini günler, yeni içerikler veya hatırlatmalar hakkında bilgilendirmek amacıyla bildirimler gönderebilir. Kullanıcılar, bu bildirimleri diledikleri zaman kapatabilir veya özelleştirebilir. Ancak, bazı bildirimler uygulamanın doğru çalışabilmesi için gerekli olabilir.\n\n9. Widget Kullanımı\nUygulama, kullanıcılara widget özelliği sunar. Bu özellik, kullanıcıların uygulamayı her zaman açmadan, ekrandan hızlı bir şekilde namaz saatlerini, konum bilgisi, hava durumu veya diğer bilgileri görmelerini sağlar. Widget kullanımı, cihazın özelliklerine ve kullanıcının widget ayarlarına bağlıdır. Widget, kullanıcının cihazındaki verileri toplamaz veya dışa aktarmaz.\n\n10. Değişiklikler\nİslam Yolu uygulamasının içeriğinde ve bu bilgilendirme beyanında değişiklikler yapılabilir. Herhangi bir değişiklik durumunda, güncel beyan metni uygulama içinde yer alacak ve kullanıcıların bilgisine sunulacaktır. Kullanıcılar, uygulamayı kullanarak bu bilgilendirme ve sorumluluk reddi beyanını kabul etmiş sayılırlar.\n\nİletişim Bilgileri:\nEğer Bilgilendirme ve Sorumluluk Reddi Beyanı veya uygulamanın içeriği hakkında herhangi bir sorunuz veya öneriniz varsa, lütfen bizimle iletişime geçin:\n\ne-posta Adresi\ntechturak@gmail.com</string>
-    <string name="zekatInfo" translatable="false">\nZekât Nedir?\nZekât, İslam\'ın beş temel şartından biridir ve Müslümanların maddi varlıklarından belirli bir kısmını ihtiyaç sahiplerine vermesi farz kılınmıştır. Kelime anlamı olarak temizlik, artış ve bereket anlamına gelir. Zekât, kişinin malını temizler, bereketini artırır ve toplumsal dayanışmayı güçlendirir.\n\n📊 Zekât Kimlere Farzdır?\nZekât, şu şartları taşıyan Müslümanlara farzdır:\n✅ Müslüman olmak\n✅ Akıl ve baliğ olmak\n✅ Nisap miktarına ulaşan mala sahip olmak (Nisap, temel ihtiyaçlar ve borçlar çıkarıldıktan sonra geriye kalan servetin 80.18gr Altın yada değerinde mala sahip olmak)\n✅ Malların üzerinden bir yıl geçmiş olması (Zekât, genellikle yıllık olarak hesaplanır.)\n\n🔣 Zekât Miktarı Nasıl Hesaplanır?\nZekât oranı mal türüne göre değişebilir. En yaygın oranlar şunlardır:\n🔹 Altın ve gümüş: %2,5 (40’ta 1)\n🔹 Nakit para ve ticaret malları: %2,5\n🔹 Tarım ürünleri: %5 - %10 (Sulama yöntemine bağlı olarak değişir.)\n🔹 Küçükbaş ve büyükbaş hayvanlar: Hayvanların zekâtı, kendi cinsinden verilebileceği gibi değerleri üzerinden para olarak da verilebilir. Ancak fakirin yararına olanı tercih etmek daha uygundur.\n\n🎯 Zekât Kimlere Verilir?\nKur\'an-ı Kerim\'de Tevbe Suresi 60. ayette zekâtın verilmesi gereken 8 sınıf belirlenmiştir:\n✅Fakirler\n✅Yoksullar\n✅Borçlular\n✅Yolcular\n✅Köle ve esirlerin özgürlüğüne kavuşması için\n✅Allah yolunda olanlar\n✅Zekât toplamakla görevli memurlar\n✅Kalpleri İslam’a ısındırılması gerekenler\n\n🕌 Zekâtın Önemi\nZekât, bireyin malını temizlediği gibi, toplum içinde yardımlaşma, sosyal adalet ve ekonomik dengeyi sağlamaya yardımcı olur. Müslümanlar, zekât vererek hem ibadetlerini yerine getirir hem de ihtiyaç sahiplerine destek olur.\n\n⚠️ Bu hesaplama aracı bilgi amaçlıdır ve veriler güncel döviz kurlarıyla (altinkaynak.com servislerinden) hesaplanmaktadır. Gerekli veriler servisten çekilmektedir; ancak servis geçici olarak çalışmazsa, manuel giriş yaparak hesaplama yapabilirsiniz ve hesaplanan verileri paylaşabilirsiniz.\n\n⚠️ Uygulama, sağlanan bilgilerin doğruluğu veya eksiksizliği konusunda herhangi bir yasal sorumluluk kabul etmez. Kullanıcılar, zekât hesaplama sonuçlarını kendi sorumlulukları doğrultusunda değerlendirmelidir. Hesaplamalar kullanıcı sorumluluğunda olup uygulama sahipleri ve geliştiricileri sorumlu tutulamaz. Hesaplanan veriler anlık olarak hesaplanıp kaydetme işlemi yapılmamaktadır. \n\n⚠️ Önemli Not: Zekât hesaplamalarında, güncel altın ve döviz kurlarına göre hareket edilmelidir. Emin olmadığınız durumlarda bir İslam alimine veya uzmanına danışmanız tavsiye edilir.\n</string>
     <string name="top_image" translatable="false">Üst başlık resmi</string>
     <string name="altin_icon" translatable="false">Altın ikonu</string>
     <string name="gerisayim_icon">Geri sayım saat ikonu</string>
@@ -509,12 +494,8 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="joker_2">İpucu</string>
     <string name="joker_3" translatable="false">x2</string>
     <string name="testYazisiButton" translatable="false">Seçenek</string>
-    <string name="konum_icon" translatable="false">Konum ikonu</string>
     <string name="testTarihi" translatable="false">12 Şaban 1446</string>
-    <string name="tarih_icon" translatable="false">tarih ikonu</string>
-    <string name="yaklasan_tarih">Yaklaşan Önemli Tarih</string>
     <string name="matches_game_info">Aşağıdaki isimleri anlamları ile eşletiriniz</string>
-    <string name="testVakit_icon" translatable="false">Vakit icon</string>
     <string name="bildirim_icon" translatable="false">Bildirim ikonu</string>
     <string name="medya_ses_seviyesini_etiket">(Medya Ses seviyesini kullanır)</string>
     <string name="ezan_duasi_etiket">Ezan duası</string>
@@ -522,26 +503,7 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="harf_kutucugu" translatable="false">Harf Kutuları</string>
     <string name="onay_icon" translatable="false">Onay ikon</string>
     <string name="confirm">Onayla</string>
-    <string name="previous_slide" translatable="false">Previous Slide</string>
-    <string name="next_slide" translatable="false">Next Slide</string>
     <string name="dropdown_icon" translatable="false">Dropdown icon</string>
-    <string name="compass_arrow" translatable="false">pusula oku</string>
-    <string name="nasil_kullanilir_etiket" translatable="false">Nasıl Kullanılır?</string>
-    <string name="bilgi_oyunu_resmi" translatable="false">Bilgi Oyunu Resmi</string>
-    <string name="kelime_oyunu_resmi" translatable="false">kelime oyunu resmi</string>
-    <string name="eslestirme_oyunu_resmi" translatable="false">eslestirme oyunu resmi</string>
-    <string name="varlik_tipi" translatable="false">Varlık Tipi</string>
-    <string name="varliklar" translatable="false">Varlıklar</string>
-    <string name="borclar" translatable="false">Borçlar</string>
-    <string name="varlik_turu" translatable="false">Varlık Türü</string>
-    <string name="doviz_turu" translatable="false">Döviz Türü</string>
-    <string name="kur_degeri" translatable="false">Kur Değeri</string>
-    <string name="degistir" translatable="false">Değiştir</string>
-    <string name="tutar_etiket" translatable="false">Tutar</string>
-    <string name="varlik_ekle" translatable="false">Varlık Ekle</string>
-    <string name="liste_paylas" translatable="false">Listeyi paylaş ikon</string>
-    <string name="zekatYazisi_etiket" translatable="false">Zekat tutar: 0</string>
-    <string name="varlikYazisi_etiket" translatable="false">Varlık Toplam: 0</string>
     <string name="loading" translatable="false">Yükleniyor, lütfen bekleyin...</string>
     <string name="intro_logo" translatable="false">giriş logosu</string>
     <string name="profil_resmi" translatable="false">Profil resmi</string>
@@ -552,8 +514,6 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="widget_settings_title" translatable="false">Widget Ayarları</string>
     <string name="transparency_value" translatable="false">Şeffaflık: %0</string>
     <string name="test_rozeti" translatable="false">Test Rozeti</string>
-    <string name="compassHardwareInfo" translatable="false">Kıble Bulucu özelliğini kullanabilmek için cihazınızda pusula (compass) sensörü bulunması gerekmektedir. Ancak cihazınız bu özelliği desteklemiyor. Diğer tüm özellikleri kullanmaya devam edebilirsiniz.</string>
-    <string name="compassHardwareInfoHeader" translatable="false">Kıble Bulucu Desteklenmiyor</string>
     <string name="badgeInfo">Henüz bu rozeti kazanmadın</string>
     <string name="isimtagAnlam" translatable="false">"Anlamı: "</string>
     <string name="isim_aciklama" translatable="false">%1$s\n%2$s%3$s</string>
@@ -579,11 +539,6 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="gold_status_minus_text" translatable="false">-%1$d</string>
     <string name="dogru_yanit_sayisi" translatable="false">dogru yanit sayisi</string>
     <string name="setting_sure" translatable="false">Yarışma Süresi</string>
-    <string name="seviye_normal" translatable="false">Seviye: Normal</string>
-    <string name="_60s" translatable="false">60s</string>
-    <string name="_120s" translatable="false">120s</string>
-    <string name="_180s" translatable="false">180s</string>
-    <string name="seviye" translatable="false">Seviye</string>
     <string name="devam_et">Devam Et</string>
     <string name="pes_et">Pes Et</string>
     <string name="total_gold_fail_popup">Sahip olduğun altın</string>
@@ -595,8 +550,6 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="loadingProcess">İşlem Yapılıyor lütfen bekleyin...</string>
     <string name="sehirBulunamadi">Şehir bulunamadı! Konum izni verin ve konum ayarlarını açarak tekrar deneyiniz. Hata devam ederse iletişime geçiniz.</string>
     <string name="share_button_description">Paylaş butonu</string>
-    <string name="takvim_local_uyari">Hesaplama otomatik olarak yapılacaktır devam edilsin mi? Uyarı, sistem hesaplamaları da diyanete göre +-1 gün farklılıklar olabilir.</string>
-    <string name="yilLabel">Yıl</string>
 
     <string-array name="ezan_sound_options">
         <item>Ezan</item>

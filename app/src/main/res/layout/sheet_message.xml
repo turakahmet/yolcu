@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ortak bilgi/soru penceresi (MessageSheetFragment) -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="20dp">
+
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_sheet_handle" />
+
+        <ImageView
+            android:id="@+id/sheetIcon"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/bg_sheet_icon"
+            android:importantForAccessibility="no"
+            android:padding="16dp"
+            app:tint="@color/color_icon"
+            tools:src="@drawable/baseline_location_on_24" />
+
+        <TextView
+            android:id="@+id/sheetTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:textColor="@color/color_text_primary"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            tools:text="Konum kapalı" />
+
+        <TextView
+            android:id="@+id/sheetMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="18dp"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.15"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="15sp"
+            tools:text="Açıklama" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sheetPrimary"
+            style="@style/Widget.Yolcu.Game.Button.Filled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Tamam" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sheetSecondary"
+            style="@style/Widget.Yolcu.Game.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            tools:text="Vazgeç" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

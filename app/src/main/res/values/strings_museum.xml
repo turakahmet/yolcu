@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="museum_intro">Mukaddes emanetler ve hikâyeleri. Görmek için bir esere dokun.</string>
+    <string name="museum_mushaf">Mushaf-ı Şerifler</string>
+    <string name="museum_hirka">Hırka-i Şerif</string>
+    <string name="museum_sakal">Sakal-ı Şerif</string>
+    <string name="museum_kisve">Kisve-i Şerif</string>
+    <string name="museum_kilic">Peygamberimizin Kılıç ve Yayı</string>
+    <string name="museum_kadem">Kadem-i Şerif</string>
+    <string name="museum_nal">Na‘l-i Şerif</string>
+    <string name="museum_sancak">Sancak-ı Şerif</string>
+    <string name="museum_ev">Peygamberimizin Evi</string>
+    <string name="museum_image_description">%1$s, görsel %2$d / %3$d</string>
+    <string name="museum_counter">%1$d / %2$d</string>
+    <string name="museum_previous">‹ Önceki</string>
+    <string name="museum_next">Sonraki ›</string>
+    <string name="museum_share">Paylaş</string>
+    <string name="museum_close">Kapat</string>
+    <string name="museum_zoom_hint">Yakınlaştırmak için iki parmağınla aç</string>
+    <string name="museum_bullet" translatable="false">•</string>
+    <plurals name="museum_images">
+        <item quantity="one">%d görsel</item>
+        <item quantity="other">%d görsel</item>
+    </plurals>
+</resources>

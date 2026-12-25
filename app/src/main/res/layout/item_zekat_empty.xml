@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="28dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_text_primary" android:textSize="17sp" android:gravity="center" android:text="@string/zekat_empty_title" android:textStyle="bold" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_text_secondary" android:textSize="14sp" android:layout_marginTop="6dp" android:gravity="center" android:lineSpacingMultiplier="1.15" android:text="@string/zekat_empty_text" />
+</LinearLayout>

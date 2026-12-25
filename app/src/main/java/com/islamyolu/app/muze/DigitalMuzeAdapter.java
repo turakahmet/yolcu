@@ -1,7 +1,5 @@
 package com.islamyolu.app.muze;
 
-import android.content.Context;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,70 +7,85 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.islamyolu.app.R;
-import com.islamyolu.app.sound.AppSound;
-import com.islamyolu.app.sound.SoundManager;
 
-import java.util.List;
+import java.util.function.Consumer;
 
-public class DigitalMuzeAdapter extends RecyclerView.Adapter<DigitalMuzeAdapter.DigitalMuzelViewHolder> {
-    private Context context;
-    private List<MuzeBilgi> muzeBilgiList;
-    private SoundManager sounds;
+/** Müze listesi: kısa açıklama ve eser kartları. İki sütunda ilk eser tam genişliktedir. */
+final class DigitalMuzeAdapter extends RecyclerView.Adapter<DigitalMuzeAdapter.Holder> {
 
-    public DigitalMuzeAdapter(Context context, List<MuzeBilgi> muzeBilgiList) {
-        this.context = context;
-        this.muzeBilgiList = muzeBilgiList;
-        this.sounds = SoundManager.from(context);
+    private static final int INTRO = 0;
+    private static final int CARD = 1;
+    private static final int HERO = 2;
+
+    private final MuseumExhibit[] exhibits = MuseumExhibit.values();
+    private final Consumer<MuseumExhibit> onClick;
+    private int columns = 2;
+
+    DigitalMuzeAdapter(@NonNull Consumer<MuseumExhibit> onClick) {
+        this.onClick = onClick;
+    }
+
+    void setColumns(int columns) {
+        this.columns = columns;
+        notifyItemChanged(1);
     }
 
     @NonNull
-    @Override
-    public DigitalMuzelViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.card_layout, parent, false);
-        return new DigitalMuzelViewHolder(view);
-    }
-
-    @Override
-    public void onBindViewHolder(@NonNull DigitalMuzelViewHolder holder, int position) {
-        MuzeBilgi muzeBilgi = muzeBilgiList.get(position);
-        holder.baslikTextView.setText(muzeBilgi.getBaslik());
-//        holder.aciklama1TextView.setText(ibadet.getAciklama1());
-//        holder.aciklama2TextView.setText(ibadet.getAciklama2());
-        holder.imageView.setImageResource(muzeBilgi.getResimKaynak()); // Örnek resim
-
-        // CardView'e tıklama dinleyici ekleme
-        holder.cardView.setOnClickListener(v -> {
-            sounds.play(AppSound.COMMON_BUTTON);
-            Intent intent = new Intent(context, MuzeDetailActivity.class);
-            intent.putExtra("baslik", muzeBilgi.getBaslik());
-            intent.putExtra("aciklama", muzeBilgi.getAciklama());
-            intent.putExtra("kapakResim", muzeBilgi.getResimKaynak());
-            intent.putIntegerArrayListExtra("gorselList", muzeBilgi.getDigerGorseller());
-            context.startActivity(intent);
-        });
+    GridLayoutManager.SpanSizeLookup spans() {
+        return new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                return getItemViewType(position) == CARD ? 1 : columns;
+            }
+        };
     }
 
     @Override
     public int getItemCount() {
-        return muzeBilgiList.size();
+        return exhibits.length + 1;
     }
 
-    public static class DigitalMuzelViewHolder extends RecyclerView.ViewHolder {
-        private TextView baslikTextView, aciklama1TextView, aciklama2TextView;
-        private ImageView imageView;
-        private CardView cardView;
+    @Override
+    public int getItemViewType(int position) {
+        return position == 0 ? INTRO : position == 1 && columns <= 2 ? HERO : CARD;
+    }
 
-        public DigitalMuzelViewHolder(@NonNull View itemView) {
-            super(itemView);
-            baslikTextView = itemView.findViewById(R.id.idCardViewHeader);
-//            aciklama1TextView = itemView.findViewById(R.id.idCardViewAciklama1);
-//            aciklama2TextView = itemView.findViewById(R.id.idCardViewAciklama2);
-            imageView = itemView.findViewById(R.id.idCardViewImage);
-            cardView = itemView.findViewById(R.id.idCardView);
+    @NonNull
+    @Override
+    public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        int layout = viewType == INTRO ? R.layout.item_museum_intro
+                : viewType == HERO ? R.layout.item_museum_hero : R.layout.item_museum_card;
+        return new Holder(LayoutInflater.from(parent.getContext()).inflate(layout, parent, false));
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull Holder holder, int position) {
+        if (position == 0) {
+            return;
+        }
+        MuseumExhibit exhibit = exhibits[position - 1];
+        holder.title.setText(exhibit.title);
+        holder.count.setText(holder.itemView.getResources().getQuantityString(
+                R.plurals.museum_images, exhibit.images.length, exhibit.images.length));
+        Glide.with(holder.image).load(exhibit.images[0]).centerCrop().into(holder.image);
+        holder.itemView.setOnClickListener(v -> onClick.accept(exhibit));
+    }
+
+    static final class Holder extends RecyclerView.ViewHolder {
+        final ImageView image;
+        final TextView title;
+        final TextView count;
+
+        Holder(@NonNull View view) {
+            super(view);
+            image = view.findViewById(R.id.museumCardImage);
+            title = view.findViewById(R.id.museumCardTitle);
+            count = view.findViewById(R.id.museumCardCount);
         }
     }
 }

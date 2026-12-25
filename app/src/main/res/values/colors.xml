@@ -3,7 +3,6 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="current_namaz_time">#FFA726</color>
     <color name="colorPrimary">#9CCC65</color>
     <color name="infoGameText">#2E2E2E</color>
     <color name="wrongAnswer">#EF5350</color>
@@ -16,27 +15,15 @@
     <color name="colorCustomDarkGray">#A9834C00</color>
     <color name="pricarViewIbadetColor">#7CB342</color>
     <color name="pricarViewIbadetHeaderColor">#FFECB3</color>
-    <color name="compassTextColor">#16453E</color>
-    <color name="lightGreenColor">#DCEDC8</color>
-    <color name="lightGrayColor">#FAFAFA</color>
     <color name="lineColor">@color/black</color>
-    <color name="themeTextColor">@color/black</color>
-    <color name="themeTextColor_s">@color/black</color>
-    <color name="pastelRedColor">#EF9A9A</color>
     <color name="pastelRedColor_m">#EF5350</color>
-    <color name="pastelRedColor_close">#E57373</color>
     <!-- Widget Colors -->
     <color name="widget_background">#80FFFFFF</color>
     <color name="widget_text_color">#212121</color>
 
     <color name="current_prayer_widget">#212121</color>
     <color name="prayer_next_time_wigdet">#C85555</color>
-    <color name="monthly_row_gray">#F5F5F5</color>
-    <color name="monthly_row_orange">#FFCC80</color>
-    <color name="monthly_row_bg">#FFCC80</color>
-    <color name="monthly_row_text">#F5F5F5</color>
 
-    <color name="icon_color">#424242</color>
     <color name="widget_icon_color">#212121</color>
     <color name="current_prayer_widget_label">#D3D3D3</color>
 

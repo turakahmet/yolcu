@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_qibla_tile" android:orientation="vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:id="@+id/zekatRecordName" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/color_text_primary" android:textSize="17sp" android:textStyle="bold" />
+        <TextView android:id="@+id/zekatRecordTag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/bg_game_chip" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:textSize="12sp" android:textStyle="bold" />
+    </LinearLayout>
+    <TextView android:id="@+id/zekatRecordInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_text_secondary" android:textSize="13sp" android:layout_marginTop="4dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/zekatRecordNet" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/color_text_primary" android:textSize="14sp" />
+        <TextView android:id="@+id/zekatRecordAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/color_secondary" android:textSize="18sp" android:layout_marginStart="8dp" android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

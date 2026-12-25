@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fotoğraf üstündeki yazı ve düğmelerin zemini; iki temada da aynı -->
+    <color name="color_museum_overlay">#80000000</color>
+    <color name="color_museum_scrim">#D9000000</color>
+    <color name="color_museum_viewer">#000000</color>
+</resources>

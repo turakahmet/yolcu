@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:layout_marginTop="10dp" android:baselineAligned="false">
+    <TextView android:id="@+id/zekatStepNumber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_game_chip_gold" android:gravity="center" android:minWidth="32dp" android:paddingVertical="5dp" android:textColor="@color/color_game_on_gold" android:textSize="15sp" android:textStyle="bold" />
+    <TextView android:id="@+id/zekatStepText" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:lineSpacingMultiplier="1.15" android:textColor="@color/color_text_primary" android:textSize="15sp" />
+</LinearLayout>

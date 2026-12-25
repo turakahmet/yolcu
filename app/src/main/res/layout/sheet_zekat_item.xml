@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingTop="10dp" android:paddingBottom="20dp">
+        <View android:layout_width="36dp" android:layout_height="4dp" android:layout_gravity="center_horizontal" android:layout_marginBottom="14dp" android:background="@drawable/bg_sheet_handle" />
+        <TextView android:id="@+id/zekatItemTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_text_primary" android:textSize="19sp" android:layout_marginBottom="6dp" android:textStyle="bold" />
+        <com.google.android.material.chip.ChipGroup android:id="@+id/zekatCategories" android:layout_width="match_parent" android:layout_height="wrap_content" app:chipSpacingHorizontal="8dp" app:chipSpacingVertical="0dp" />
+        <TextView android:id="@+id/zekatHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_text_secondary" android:textSize="13sp" android:layout_marginTop="4dp" android:lineSpacingMultiplier="1.1" />
+        <LinearLayout android:id="@+id/zekatUnitRow" style="@style/ZekatField" android:layout_marginTop="14dp" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical" android:visibility="gone">
+            <TextView android:id="@+id/zekatUnitName" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/color_text_primary" android:textSize="17sp" android:textStyle="bold" />
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@string/zekat_unit" android:src="@drawable/baseline_keyboard_arrow_down_24" app:tint="@color/color_icon" />
+        </LinearLayout>
+        <RadioGroup android:id="@+id/zekatCrop" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:baselineAligned="false" android:checkedButton="@+id/zekatCropRain" android:orientation="horizontal">
+            <RadioButton android:id="@id/zekatCropRain" style="@style/ChoiceButton" android:layout_marginEnd="10dp" android:text="@string/zekat_crop_rain" android:textSize="14sp" />
+            <RadioButton android:id="@+id/zekatCropIrrigated" style="@style/ChoiceButton" android:text="@string/zekat_crop_irrigated" android:textSize="14sp" />
+        </RadioGroup>
+        <TextView android:id="@+id/zekatQuantityLabel" style="@style/ZekatLabel" android:labelFor="@id/zekatQuantity" />
+        <EditText android:id="@+id/zekatQuantity" style="@style/ZekatField.Amount" android:hint="0" />
+        <LinearLayout android:id="@+id/zekatPriceBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/zekatPriceLabel" style="@style/ZekatLabel" android:labelFor="@id/zekatPrice" />
+            <EditText android:id="@+id/zekatPrice" style="@style/ZekatField.Amount" android:hint="0" />
+            <TextView android:id="@+id/zekatUseCurrent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:gravity="center_vertical" android:minHeight="48dp" android:text="@string/zekat_use_current" android:textColor="@color/color_secondary" android:textSize="14sp" android:textStyle="bold" android:visibility="gone" />
+        </LinearLayout>
+        <TextView style="@style/ZekatLabel" android:labelFor="@id/zekatNote" android:text="@string/zekat_note" />
+        <EditText android:id="@+id/zekatNote" style="@style/ZekatField" android:hint="@string/zekat_note_hint" android:imeOptions="actionDone" android:inputType="textCapSentences" android:maxLength="80" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_game_chip" android:gravity="center_vertical" android:padding="14dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/zekat_value" android:textColor="@color/color_text_secondary" android:textSize="14sp" />
+            <TextView android:id="@+id/zekatValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/color_text_primary" android:textSize="18sp" android:layout_marginStart="8dp" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:id="@+id/zekatError" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/color_error" android:textSize="13sp" android:layout_marginTop="8dp" android:accessibilityLiveRegion="polite" android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/zekatItemSave" style="@style/Widget.Yolcu.Game.Button.Filled" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/zekat_save" />
+        <TextView android:id="@+id/zekatItemDelete" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="?attr/selectableItemBackground" android:gravity="center" android:minHeight="48dp" android:text="@string/zekat_item_delete" android:textColor="@color/color_error" android:textSize="15sp" android:textStyle="bold" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

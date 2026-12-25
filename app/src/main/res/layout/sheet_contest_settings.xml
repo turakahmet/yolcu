@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Konu yarışması ayarı (ContestSettingsSheet) -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="20dp">
+
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_sheet_handle" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/contestSettingsImage"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/contest_settings_image"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Yolcu.Ibadet.Thumb" />
+
+        <TextView
+            android:id="@+id/contestSettingsTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:textColor="@color/color_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            tools:text="Siyer-i Nebi" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:text="@string/contest_settings_text"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="14sp" />
+        <TextView
+            android:id="@+id/contestDurationLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/setting_sure"
+            android:textColor="@color/color_text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+        <RadioGroup
+            android:id="@+id/contestDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+            <RadioButton
+                android:id="@+id/contestDuration1"
+                style="@style/ChoiceButton"
+                android:checked="true"
+                android:layout_marginEnd="8dp"
+                android:text="@string/contest_minutes_1" />
+            <RadioButton
+                android:id="@+id/contestDuration2"
+                style="@style/ChoiceButton"
+                android:layout_marginEnd="8dp"
+                android:text="@string/contest_minutes_2" />
+            <RadioButton
+                android:id="@+id/contestDuration3"
+                style="@style/ChoiceButton"
+                android:text="@string/contest_minutes_3" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/contestLevelLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/contest_level"
+            android:textColor="@color/color_text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+        <RadioGroup
+            android:id="@+id/contestLevel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+            <RadioButton
+                android:id="@+id/contestLevelNormal"
+                style="@style/ChoiceButton"
+                android:checked="true"
+                android:layout_marginEnd="8dp"
+                android:text="@string/contest_level_normal" />
+            <RadioButton
+                android:id="@+id/contestLevelHard"
+                style="@style/ChoiceButton"
+                android:text="@string/game_difficulty_hard" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/contestSettingsBadge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_game_box_gold"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp"
+            android:textColor="@color/color_game_on_gold"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="Rozet için 9 katılım kaldı" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/contestStart"
+            style="@style/Widget.Yolcu.Game.Button.Filled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/introStartButton" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

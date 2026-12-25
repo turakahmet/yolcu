@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.islamyolu.app.ui.GridColumns;
 import com.islamyolu.app.databinding.FragmentIbadetBinding;
 import com.islamyolu.app.ibadet.content.IbadetContent;
 import com.islamyolu.app.ibadet.content.IbadetRepository;

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="color_qibla_center">#19221D</color>
+    <color name="color_qibla_tick">#6F8377</color>
+</resources>
