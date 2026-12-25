@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ibadet_hero_title">40 Hadiths</string>
+    <string name="ibadet_hero_subtitle">Text, source and lessons for daily life</string>
+    <string name="ibadet_hero_button">Read the hadiths</string>
+    <plurals name="ibadet_topic_count">
+        <item quantity="one">%d topic</item>
+        <item quantity="other">%d topics</item>
+    </plurals>
+    <string name="ibadet_text_smaller">Smaller text</string>
+    <string name="ibadet_text_larger">Larger text</string>
+    <string name="ibadet_ayah_label">Verse · %s</string>
+    <string name="ibadet_hadith_label">Hadith · %s</string>
+    <string name="ibadet_reading_label">TRANSLITERATION</string>
+    <string name="ibadet_meaning_label">MEANING</string>
+    <string name="ibadet_share">Share</string>
+    <string name="ibadet_share_item_cd">Share %s</string>
+    <string name="ibadet_share_failed">Could not prepare the share image</string>
+    <string name="ibadet_hadith_number">Hadith %d</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ibadet_side">16dp</dimen>
+    <dimen name="ibadet_gap">12dp</dimen>
+    <dimen name="ibadet_card_radius">18dp</dimen>
+    <!-- Okuma satırları geniş ekranda bu genişlikte ortalanır -->
+    <dimen name="ibadet_reading_max_width">680dp</dimen>
+    <!-- Basık pencere (yatay telefon, bölünmüş ekran); yükseği values-h600dp'de -->
+    <dimen name="ibadet_header_height">168dp</dimen>
+</resources>

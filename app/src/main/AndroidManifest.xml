@@ -94,7 +94,12 @@
         <activity
             android:name=".game.GenericGameActivity"
             android:theme="@style/Theme.Yolcu.NoActionBar" />
-        <activity android:name=".ibadet.KirkHadisActivity" />
+        <activity
+            android:name=".ibadet.KirkHadisActivity"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
+        <activity
+            android:name=".ibadet.IbadetTopicActivity"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
         <activity android:name=".ibadet.IbadetDetailActivity" />
         <activity android:name=".ibadet.IbadetContentActivity" />
         <activity android:name=".ibadet.IbadetArapcaContentActivity" />

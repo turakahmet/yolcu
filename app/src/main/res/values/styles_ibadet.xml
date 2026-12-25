@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Okuma metni: boyutu ReadingPreferences yüzdesiyle kodda ölçeklenir -->
+    <style name="IbadetText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:textIsSelectable">false</item>
+    </style>
+    <style name="IbadetLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/color_icon</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- Harekeli Arapça: harekeler sığsın diye geniş satır aralığı ve yazı tipi boşluğu korunur -->
+    <style name="IbadetArabic">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/scheherazade_new</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">true</item>
+        <item name="android:textColor">@color/color_hadith_text</item>
+        <item name="android:textDirection">rtl</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+    <style name="IbadetNumber">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">28dp</item>
+        <item name="android:minHeight">28dp</item>
+        <item name="android:background">@drawable/bg_ibadet_number</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">6dp</item>
+        <item name="android:textColor">@color/color_icon</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="IbadetHeaderButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">@drawable/bg_ibadet_header_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/color_on_header</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="ShapeAppearance.Yolcu.Ibadet" parent="" />
+    <style name="ShapeAppearance.Yolcu.Ibadet.Thumb">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+</resources>

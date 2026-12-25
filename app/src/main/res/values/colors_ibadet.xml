@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fotoğraf üstündeki geçişler ve düğmeler: her iki temada aynı, yazı hep beyaz -->
+    <color name="color_ibadet_header_button">#590B2F24</color>
+    <color name="color_ibadet_scrim_top">#990B2F24</color>
+    <color name="color_ibadet_scrim_mid">#1A0B2F24</color>
+    <color name="color_ibadet_scrim_bottom">#E60B2F24</color>
+</resources>

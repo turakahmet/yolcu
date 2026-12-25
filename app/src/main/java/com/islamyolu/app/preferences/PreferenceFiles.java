@@ -18,6 +18,7 @@ final class PreferenceFiles {
     static final String WIDGET = "com.islamyolu.app.widget.PrayerTimesWidget";
     static final String INTRO = "IntroPrefs";
     static final String SENT_NOTIFICATIONS = "SentNotifications";
+    static final String READING = "ReadingPrefs";
 
     private PreferenceFiles() {
     }

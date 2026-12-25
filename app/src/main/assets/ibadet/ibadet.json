@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "revision": 1,
+  "arabicSource": "Kur'an metni: Tanzil Project (tanzil.net), CC BY 3.0",
+  "groups": [
+    { "title": "İslam'ın Esasları", "topics": ["islam-iman", "sehadet", "namaz", "oruc", "zekat", "hac"] },
+    { "title": "Dua ve Zikir", "topics": ["dualar", "zikir"] }
+  ],
+  "topics": [
+    {
+      "id": "islam-iman", "title": "İslam'ın ve İmanın Şartları", "subtitle": "İslam'ın 5, imanın 6 şartı",
+      "image": "https://raw.githubusercontent.com/turakahmet/yolcu-db/refs/heads/main/temp_card/img/card2.jpg",
+      "sections": [
+        { "title": "İslam'ın şartları", "blocks": [
+          { "type": "text", "text": "İslam'ın şartları beştir. Bunlar, Müslümanın yerine getirmesi gereken temel ibadetlerdir." },
+          { "type": "item", "title": "Kelime-i şehadet getirmek", "text": "Allah'tan başka ilah olmadığına ve Hz. Muhammed'in (s.a.v.) O'nun kulu ve elçisi olduğuna şahitlik etmektir. Bu sözü kalpten inanarak söyleyen kişi Müslüman olur." },
+          { "type": "item", "title": "Namaz kılmak", "text": "Günde beş vakit namaz farzdır: sabah, öğle, ikindi, akşam ve yatsı. Namaz insanı kötülüklerden alıkoyar ve Allah'a yakınlaştırır." },
+          { "type": "item", "title": "Oruç tutmak", "text": "Ramazan ayında oruç tutmak farzdır. İmsaktan güneş batıncaya kadar yemekten, içmekten ve cinsel ilişkiden uzak durulur. Oruç nefsi terbiye eder ve sabrı artırır." },
+          { "type": "item", "title": "Zekât vermek", "text": "Dinen zengin sayılan Müslümanların, mallarının belirli bir kısmını ihtiyaç sahiplerine vermesidir. Para, altın ve ticaret malında oran kırkta birdir (%2,5)." },
+          { "type": "item", "title": "Hacca gitmek", "text": "Maddi durumu ve sağlığı elveren Müslümanların ömründe bir kez hacca gitmesi farzdır." }
+        ] },
+        { "title": "İmanın şartları", "blocks": [
+          { "type": "text", "text": "İmanın şartları altıdır ve Müslümanın inanç esaslarını oluşturur. Bu esasları bildiren metne “Âmentü” denir." },
+          { "type": "item", "title": "Allah'a inanmak", "text": "Allah'ın varlığına ve birliğine inanmak, O'na hiçbir şeyi ortak koşmamaktır. Allah ezelî ve ebedîdir, hiçbir şeye muhtaç değildir." },
+          { "type": "item", "title": "Meleklere inanmak", "text": "Melekler nurdan yaratılmış, Allah'ın emirlerini yerine getiren ve günah işlemeyen varlıklardır. Dört büyük melek; vahiy getiren Cebrail, tabiat olaylarıyla görevli Mikâil, sûra üfleyecek olan İsrafil ve ölüm meleği Azrail'dir." },
+          { "type": "item", "title": "Kitaplara inanmak", "text": "Allah insanlara doğru yolu göstermek için kitaplar göndermiştir: Tevrat Hz. Musa'ya, Zebur Hz. Davud'a, İncil Hz. İsa'ya, Kur'an-ı Kerim Hz. Muhammed'e (s.a.v.) indirilmiştir. Kur'an son ilahî kitaptır ve değişmeden korunmuştur." },
+          { "type": "item", "title": "Peygamberlere inanmak", "text": "İlk peygamber Hz. Âdem, son peygamber Hz. Muhammed'dir (s.a.v.). Peygamberler doğru sözlüdür (sıdk), güvenilirdir (emanet), akıllı ve zekidir (fetanet), günah işlemez (ismet) ve aldıkları vahyi eksiksiz bildirir (tebliğ)." },
+          { "type": "item", "title": "Âhirete inanmak", "text": "Ölümden sonra diriliş, hesap günü, cennet ve cehennem haktır. İnsanlar dünyada yaptıklarından sorumlu tutulacaktır." },
+          { "type": "item", "title": "Kadere ve kazaya inanmak", "text": "Kader, Allah'ın olacak her şeyi ezelî ilmiyle bilip takdir etmesidir. Kaza, takdir edilenin zamanı gelince gerçekleşmesidir. İnsan, iradesiyle yaptıklarından sorumludur." }
+        ] },
+        { "title": "Allah'ın sıfatları", "blocks": [
+          { "type": "text", "text": "Allah'ı isimleri ve sıfatlarıyla tanırız." },
+          { "type": "heading", "text": "Zâtî sıfatlar" },
+          { "type": "item", "title": "Vücûd", "text": "Allah vardır, yokluğu düşünülemez." },
+          { "type": "item", "title": "Kıdem", "text": "Varlığının başlangıcı yoktur." },
+          { "type": "item", "title": "Bekâ", "text": "Varlığının sonu yoktur." },
+          { "type": "item", "title": "Vahdâniyet", "text": "Tektir, eşi ve benzeri yoktur." },
+          { "type": "item", "title": "Muhâlefetün li'l-havâdis", "text": "Yaratılmış hiçbir şeye benzemez." },
+          { "type": "item", "title": "Kıyâm bi-nefsihî", "text": "Varlığı kendindendir, hiçbir şeye muhtaç değildir." },
+          { "type": "heading", "text": "Sübûtî sıfatlar" },
+          { "type": "item", "title": "Hayat", "text": "Allah diridir." },
+          { "type": "item", "title": "İlim", "text": "Her şeyi bilir." },
+          { "type": "item", "title": "Semi'", "text": "Gizli ve açık bütün sesleri işitir." },
+          { "type": "item", "title": "Basar", "text": "Küçük büyük her şeyi görür." },
+          { "type": "item", "title": "İrade", "text": "Dilediği olur, dilemediği olmaz." },
+          { "type": "item", "title": "Kudret", "text": "Her şeye gücü yeter." },
+          { "type": "item", "title": "Kelâm", "text": "Peygamberlerine vahiy yoluyla konuşmuştur." },
+          { "type": "item", "title": "Tekvîn", "text": "Her şeyi yaratandır. Yaratmak, rızık vermek, hayat vermek ve öldürmek gibi fiilî sıfatlar tekvîn sıfatıyla ifade edilir." },
+          { "type": "heading", "text": "Haberî sıfatlar" },
+          { "type": "text", "text": "Ayet ve hadislerde geçen, mahiyetini insanın tam kavrayamayacağı ifadelerdir. Arşa istivâ bunlardandır. Bunlara, Allah'ın yaratılmışlara benzemediği bilinerek iman edilir." },
+          { "type": "ayet", "ref": "İhlâs Suresi, 1-4", "ar": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝١ اللَّهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝٣ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ۝٤", "text": "De ki: O Allah birdir. Allah Samed'dir (her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir). O doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir." }
+        ] },
+        { "title": "İmanın kabul şartları", "blocks": [
+          { "type": "item", "title": "Şüpheden uzak olmalı", "text": "İmanda kesinlik gerekir." },
+          { "type": "item", "title": "Bütün olmalı", "text": "İman edilecek esasların tamamına inanılır; birini inkâr eden iman etmiş sayılmaz." },
+          { "type": "item", "title": "Şirk karışmamalı", "text": "Allah'a hiçbir şey ortak koşulmaz." },
+          { "type": "item", "title": "Son nefese bırakılmamalı", "text": "Ölüm anında, çaresizlik içinde edilen iman makbul değildir." },
+          { "type": "item", "title": "Kalp ile tasdik edilmeli", "text": "İman esasları içtenlikle kabul edilmelidir." },
+          { "type": "item", "title": "Dinî hükümlerle alay edilmemeli", "text": "Allah'ın ayetleri ve dinin hükümleri küçümsenmez." },
+          { "type": "text", "text": "Kur'an'da pek çok ayette iman ve sâlih amel birlikte anılır. İbadetle beslenmeyen iman zayıflar." },
+          { "type": "ayet", "ref": "Bakara Suresi, 62 (meali)", "text": "…Kim Allah'a ve âhiret gününe iman eder ve sâlih amel işlerse onların Rableri katında mükâfatları vardır. Onlara korku yoktur, onlar üzülmeyeceklerdir." }
+        ] }
+      ]
+    },
+    {
+      "id": "sehadet", "title": "Kelime-i Şehadet", "subtitle": "İslam'a girişin ilk adımı",
+      "image": "https://raw.githubusercontent.com/turakahmet/yolcu-db/refs/heads/main/temp_card/img/card5.jpg",
+      "sections": [
+        { "title": "Söylenişi", "blocks": [
+          { "type": "text", "text": "Kelime-i şehadet, İslam'a girişin temel şartıdır. Dil ile söylenir, kalp ile tasdik edilir." },
+          { "type": "arapca", "title": "Kelime-i Şehadet", "ar": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "read": "Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve resûlüh.", "text": "Şahitlik ederim ki Allah'tan başka ilah yoktur. Yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir." }
+        ] },
+        { "title": "Anlamı", "blocks": [
+          { "type": "item", "title": "Allah'ın birliği (tevhid)", "text": "İlk bölüm Allah'ın tek olduğunu, ortağı ve benzeri bulunmadığını ilan eder." },
+          { "type": "ayet", "ref": "İhlâs Suresi, 1-4", "ar": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝١ اللَّهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝٣ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ۝٤", "text": "De ki: O Allah birdir. Allah Samed'dir (her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir). O doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir." },
+          { "type": "item", "title": "Hz. Muhammed'in (s.a.v.) peygamberliği", "text": "İkinci bölüm, Hz. Muhammed'in Allah'ın kulu ve son peygamberi olduğunu tasdik eder. Müslüman, ibadetinde ve yaşayışında onun sünnetini rehber edinir." },
+          { "type": "ayet", "ref": "Ahzâb Suresi, 40", "ar": "مَا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِنْ رِجَالِكُمْ وَلَٰكِنْ رَسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ ۗ وَكَانَ اللَّهُ بِكُلِّ شَيْءٍ عَلِيمًا", "text": "Muhammed, sizin erkeklerinizden hiçbirinin babası değildir. Fakat o, Allah'ın Resûlü ve peygamberlerin sonuncusudur. Allah her şeyi hakkıyla bilendir." }
+        ] },
+        { "title": "Fazileti", "blocks": [
+          { "type": "hadis", "ref": "Müslim, Îmân, 45", "text": "Kim Allah'tan başka ilah olmadığına ve Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederse, Allah ona cennetin sekiz kapısını da açar, dilediğinden girer." },
+          { "type": "hadis", "ref": "Tirmizî, Deavât, 9", "text": "Zikrin en faziletlisi lâ ilâhe illallah'tır." },
+          { "type": "text", "text": "Sadece dilde tekrar etmek yeterli değildir; kalpten inanmak ve bu inanç üzere yaşamak gerekir." }
+        ] }
+      ]
+    },
+    {
+      "id": "namaz", "title": "Namaz", "subtitle": "12 farzı ve hikmetleri",
+      "image": "https://raw.githubusercontent.com/turakahmet/yolcu-db/refs/heads/main/temp_card/img/card3.jpg",
+      "sections": [
+        { "title": "Dışındaki farzlar", "blocks": [
+          { "type": "text", "text": "Namaz, her Müslümana farz olan ve kulu Rabbine yaklaştıran temel ibadettir. Hanefî mezhebine göre namazın on iki farzı vardır: altısı namaza başlamadan önce (şartlar), altısı namazın içindedir (rükünler)." },
+          { "type": "item", "title": "Hadesten tahâret", "text": "Abdesti olmayanın abdest alması, gusül gerekenin gusletmesidir." },
+          { "type": "item", "title": "Necâsetten tahâret", "text": "Bedenin, elbisenin ve namaz kılınacak yerin temiz olmasıdır." },
+          { "type": "item", "title": "Setr-i avret", "text": "Örtülmesi gereken yerleri örtmektir. Erkekler göbek altından diz kapağının altına kadar; kadınlar yüz, eller ve ayaklar dışında bütün vücudunu örter." },
+          { "type": "item", "title": "İstikbâl-i kıble", "text": "Namazı kıbleye, Kâbe yönüne dönerek kılmaktır." },
+          { "type": "item", "title": "Vakit", "text": "Her namazı kendi vakti içinde kılmaktır." },
+          { "type": "item", "title": "Niyet", "text": "Hangi namazı kıldığını kalben bilmek ve istemektir." }
+        ] },
+        { "title": "İçindeki farzlar", "blocks": [
+          { "type": "item", "title": "İftitah tekbiri", "text": "Namaza “Allâhü ekber” diyerek başlamaktır." },
+          { "type": "item", "title": "Kıyam", "text": "Gücü yetenin farz ve vacip namazlarda ayakta durmasıdır. Ayakta duramayan oturarak kılar." },
+          { "type": "item", "title": "Kıraat", "text": "Kur'an okumaktır. Farz namazların iki rekâtında, vitir ve nafile namazların her rekâtında farzdır. Fâtiha'yı ve ardından bir sure ya da en az üç kısa ayet okumak ise vaciptir." },
+          { "type": "item", "title": "Rükû", "text": "Eller dizlere erişecek şekilde eğilmektir." },
+          { "type": "item", "title": "Secde", "text": "Alın, burun, eller, dizler ve ayak uçları yere değecek şekilde kapanmaktır. Her rekâtta iki kez yapılır." },
+          { "type": "item", "title": "Ka'de-i ahîre", "text": "Namazın sonunda “Tahiyyât” duasını okuyacak kadar oturmaktır." },
+          { "type": "text", "text": "Namazın sonunda selam vermek, Hanefî mezhebinde farz değil vaciptir." }
+        ] },
+        { "title": "Hikmetleri", "blocks": [
+          { "type": "item", "title": "Allah'a yakınlık", "text": "Kulun Rabbine en yakın olduğu an secde hâlidir." },
+          { "type": "item", "title": "Günahlardan arınma", "text": "Peygamber Efendimiz (s.a.v.) beş vakit namazı, günde beş kez yıkanıp kirinden arınmaya benzetmiştir. Namaz küçük günahların affına vesile olur." },
+          { "type": "item", "title": "Düzen", "text": "Belirli vakitlerde kılınması hayata düzen ve disiplin getirir." },
+          { "type": "item", "title": "Sabır", "text": "Zorluklar karşısında sabırlı olmayı ve Allah'a tevekkül etmeyi öğretir." },
+          { "type": "item", "title": "Birlik", "text": "Cemaatle kılınan namaz, Müslümanlar arasındaki kardeşliği güçlendirir." },
+          { "type": "item", "title": "Huzur", "text": "İnsanın ruhuna huzur ve sükûnet verir." },
+          { "type": "item", "title": "Güzel ahlak", "text": "İnsanı kötülüklerden alıkoyar, iyi davranışlara yöneltir." }
+        ] }
+      ]
+    },
+    {
+      "id": "oruc", "title": "Oruç", "subtitle": "Farzları, hikmetleri ve kavramları",
+      "image": "https://raw.githubusercontent.com/turakahmet/yolcu-db/refs/heads/main/temp_card/img/card4.jpg",
+      "sections": [
+        { "title": "Orucun esasları", "blocks": [
+          { "type": "text", "text": "Oruç, ibadet niyetiyle imsaktan iftara kadar yemekten, içmekten ve cinsel ilişkiden uzak durmaktır. Ramazan orucu, akıllı ve ergen her Müslümana farzdır. Hastalar ve yolcular oruçlarını sonra kaza edebilir." },
+          { "type": "item", "title": "Niyet", "text": "Kalben niyet etmek yeterlidir. Hanefî mezhebine göre Ramazan orucuna ve nafile oruca, imsaktan sonra bir şey yiyip içilmemişse kuşluk vaktine kadar niyet edilebilir. Kaza ve kefaret oruçlarına imsaktan önce niyet etmek gerekir." },
+          { "type": "item", "title": "İmsak ve iftar", "text": "Oruç imsak vaktiyle başlar, güneşin batmasıyla sona erer. Bu vakitlere titizlikle uyulur." },
+          { "type": "item", "title": "Orucu bozan şeylerden kaçınmak", "text": "Bilerek yemek, içmek ve cinsel ilişki orucu bozar. Unutarak yiyip içenin orucu bozulmaz; hatırladığı anda bırakır ve orucuna devam eder." },
+          { "type": "ayet", "ref": "Bakara Suresi, 183", "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ", "text": "Ey iman edenler! Sizden öncekilere farz kılındığı gibi size de oruç farz kılındı. Umulur ki korunursunuz." }
+        ] },
+        { "title": "Hikmetleri", "blocks": [
+          { "type": "item", "title": "Allah'ın emrine itaat", "text": "Oruç, Allah'a kulluğun göstergesidir." },
+          { "type": "item", "title": "Nefis terbiyesi", "text": "İnsana isteklerine hâkim olmayı ve sabrı öğretir." },
+          { "type": "item", "title": "Hâlden anlamak", "text": "Açlık çeken insanların hâlini anlamaya yardım eder." },
+          { "type": "item", "title": "Şükür", "text": "Sahip olunan nimetlerin kıymetini hatırlatır." },
+          { "type": "item", "title": "Ruhun arınması", "text": "Kötü alışkanlıklardan uzaklaşmaya ve manevi gelişime katkı sağlar." },
+          { "type": "item", "title": "Dayanışma", "text": "Ramazan ayı paylaşmayı ve yardımlaşmayı artırır." },
+          { "type": "hadis", "ref": "Buhârî, Îmân, 28", "text": "Kim inanarak ve sevabını Allah'tan umarak Ramazan orucunu tutarsa, geçmiş günahları bağışlanır." }
+        ] },
+        { "title": "Kavramlar", "blocks": [
+          { "type": "item", "title": "Sahur", "text": "İmsaktan önce yenen yemektir. Sahura kalkmak sünnettir." },
+          { "type": "hadis", "ref": "Buhârî, Savm, 20", "text": "Sahur yapınız, zira sahurda bereket vardır." },
+          { "type": "item", "title": "İftar", "text": "Güneş battıktan sonra orucun açılmasıdır. Vakit girince iftarı geciktirmemek sünnettir." },
+          { "type": "item", "title": "Kaza", "text": "Tutulamayan orucun Ramazan'dan sonra gününe gün tutulmasıdır." },
+          { "type": "item", "title": "Fidye", "text": "Oruç tutmaya gücü yetmeyen yaşlıların ve iyileşme ümidi olmayan hastaların, tutamadıkları her gün için bir yoksulu doyurmasıdır." }
+        ] }
+      ]
+    },
+    {
+      "id": "zekat", "title": "Zekât", "subtitle": "Şartları, oranları ve verileceği yerler",
+      "image": "https://raw.githubusercontent.com/turakahmet/yolcu-db/refs/heads/main/temp_card/img/card6.jpg",
+      "sections": [
+        { "title": "Zekât nedir?", "blocks": [
+          { "type": "text", "text": "Zekât sözlükte artma, bereket ve temizlenme demektir. Dinen zengin sayılan Müslümanların, mallarının belirli bir kısmını Kur'an'da sayılan kimselere vermesi farzdır." },
+          { "type": "ayet", "ref": "Tevbe Suresi, 103", "ar": "خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِمْ بِهَا وَصَلِّ عَلَيْهِمْ ۖ إِنَّ صَلَاتَكَ سَكَنٌ لَهُمْ ۗ وَاللَّهُ سَمِيعٌ عَلِيمٌ", "text": "Onların mallarından sadaka (zekât) al ki onunla kendilerini temizleyesin ve arındırasın. Onlara dua et; çünkü senin duan onlar için bir huzurdur. Allah işitendir, bilendir." },
+          { "type": "hadis", "ref": "Buhârî, Îmân, 1", "text": "İslam beş temel üzerine kurulmuştur: Allah'tan başka ilah olmadığına ve Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik etmek, namaz kılmak, zekât vermek, Ramazan orucunu tutmak ve gücü yetenin haccetmesi." }
+        ] },
+        { "title": "Şartları", "blocks": [
+          { "type": "item", "title": "Müslüman olmak", "text": "Zekât Müslümanlara farzdır." },
+          { "type": "item", "title": "Akıllı ve ergen olmak", "text": "Hanefî mezhebine göre çocukların ve akıl hastalarının parasından ve ticaret malından zekât gerekmez." },
+          { "type": "item", "title": "Hür olmak", "text": "Kişinin malına kendisinin sahip olması gerekir." },
+          { "type": "item", "title": "Nisaba ulaşmak", "text": "Mal, borçlar ve temel ihtiyaçlar çıktıktan sonra nisap miktarına ulaşmalıdır." },
+          { "type": "item", "title": "Malın artıcı (nâmî) olması", "text": "Altın, gümüş, para, ticaret malı ve otlayan hayvanlar bu niteliktedir." },
+          { "type": "item", "title": "Üzerinden bir yıl geçmesi", "text": "Nisaba ulaşan malın üzerinden bir kamerî yıl geçmelidir (havelân-ı havl). Toprak ürünlerinde bu şart aranmaz." }
+        ] },
+        { "title": "Nisap", "blocks": [
+          { "type": "item", "title": "Altın", "text": "80,18 gram (20 miskal)" },
+          { "type": "item", "title": "Gümüş", "text": "595 gram (200 dirhem)" },
+          { "type": "item", "title": "Para ve ticaret malı", "text": "Altın nisabının değeri esas alınır; oran kırkta birdir (%2,5)." },
+          { "type": "item", "title": "Sığır ve manda", "text": "30 adet" },
+          { "type": "item", "title": "Koyun ve keçi", "text": "40 adet" },
+          { "type": "item", "title": "Deve", "text": "5 adet" },
+          { "type": "item", "title": "Toprak ürünleri", "text": "Emek ve masrafla sulanmıyorsa ürünün onda biri, sulanıyorsa yirmide biri verilir." }
+        ] },
+        { "title": "Kimlere verilir?", "blocks": [
+          { "type": "ayet", "ref": "Tevbe Suresi, 60", "ar": "۞ إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ ۖ فَرِيضَةً مِنَ اللَّهِ ۗ وَاللَّهُ عَلِيمٌ حَكِيمٌ", "text": "Sadakalar (zekâtlar) Allah'tan bir farz olarak ancak fakirler, düşkünler, zekât işinde çalışan görevliler, kalpleri İslam'a ısındırılacak olanlar, köleler, borçlular, Allah yolunda olanlar ve yolda kalmışlar içindir. Allah bilendir, hikmet sahibidir." },
+          { "type": "item", "title": "Fakirler", "text": "Nisap miktarı malı olmayan, geçimini karşılamakta zorlanan kimseler." },
+          { "type": "item", "title": "Düşkünler (miskinler)", "text": "Hiçbir şeyi bulunmayan yoksullar." },
+          { "type": "item", "title": "Zekât memurları", "text": "Zekât toplama ve dağıtma işinde görevli olanlar." },
+          { "type": "item", "title": "Kalpleri ısındırılacak olanlar", "text": "İslam'a yakınlaşması umulan kimseler (müellefe-i kulûb)." },
+          { "type": "item", "title": "Köleler", "text": "Hürriyetine kavuşturulacak olanlar. Günümüzde bu sınıf bulunmamaktadır." },
+          { "type": "item", "title": "Borçlular", "text": "Borcunu ödeyemeyecek durumda olanlar." },
+          { "type": "item", "title": "Allah yolunda olanlar", "text": "Fî sebîlillâh çalışanlar ve ilim tahsil eden ihtiyaç sahipleri." },
+          { "type": "item", "title": "Yolda kalmışlar", "text": "Memleketinden uzakta parasız kalmış yolcular." }
+        ] },
+        { "title": "Hikmetleri", "blocks": [
+          { "type": "item", "title": "Adalet", "text": "Toplumdaki gelir dengesizliğini azaltır." },
+          { "type": "item", "title": "Dayanışma", "text": "Zengin ile ihtiyaç sahibi arasındaki bağı güçlendirir." },
+          { "type": "item", "title": "Cimrilikten kurtulma", "text": "İnsanın mala olan aşırı bağlılığını azaltır." },
+          { "type": "item", "title": "Bereket", "text": "Allah rızası için verilen zekât malı eksiltmez, bereketlendirir." },
+          { "type": "item", "title": "Arınma", "text": "Malı ve verenin ruhunu temizler." }
+        ] }
+      ]
+    },
+    {
+      "id": "hac", "title": "Hac", "subtitle": "Şartları, farzları ve vacipleri",
+      "image": "https://raw.githubusercontent.com/turakahmet/yolcu-db/refs/heads/main/temp_card/img/card7.jpg",
+      "sections": [
+        { "title": "Hac nedir?", "blocks": [
+          { "type": "text", "text": "Hac sözlükte kastetmek, yönelmek demektir. Gücü yeten Müslümanların, belirli günlerde Kâbe'yi ve çevresindeki kutsal yerleri usulüne uygun olarak ziyaret etmesidir. Ömürde bir kez farzdır." },
+          { "type": "ayet", "ref": "Âl-i İmrân Suresi, 97", "ar": "فِيهِ آيَاتٌ بَيِّنَاتٌ مَقَامُ إِبْرَاهِيمَ ۖ وَمَنْ دَخَلَهُ كَانَ آمِنًا ۗ وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا ۚ وَمَنْ كَفَرَ فَإِنَّ اللَّهَ غَنِيٌّ عَنِ الْعَالَمِينَ", "text": "Orada apaçık deliller, İbrahim'in makamı vardır. Oraya giren emniyette olur. Yoluna gücü yetenlerin o evi haccetmesi, Allah'ın insanlar üzerindeki bir hakkıdır. Kim inkâr ederse, şüphesiz Allah bütün âlemlerden müstağnidir." },
+          { "type": "hadis", "ref": "Buhârî, Umre, 1", "text": "Kabul olunmuş bir haccın karşılığı ancak cennettir." }
+        ] },
+        { "title": "Şartları", "blocks": [
+          { "type": "item", "title": "Müslüman, akıllı ve ergen olmak", "text": "Ergen olmayan çocuğun yaptığı hac nafile sayılır." },
+          { "type": "item", "title": "Hür olmak", "text": "Hac, hür olan Müslümana farzdır." },
+          { "type": "item", "title": "Maddi gücü yetmek", "text": "Yol masraflarını ve dönünceye kadar ailesinin geçimini karşılayabilmektir." },
+          { "type": "item", "title": "Sağlığı elverişli olmak", "text": "Haccı yerine getirmeye engel bir hastalığı bulunmamaktır." },
+          { "type": "item", "title": "Yol güvenliği", "text": "Yolculukta can ve mal güvenliğinin bulunmasıdır." },
+          { "type": "item", "title": "Kadınlar için mahrem", "text": "Hanefî mezhebine göre kadının yanında eşinin veya bir mahreminin bulunması gerekir." }
+        ] },
+        { "title": "Farzları", "blocks": [
+          { "type": "text", "text": "Hanefî mezhebine göre haccın farzları üçtür." },
+          { "type": "item", "title": "İhram", "text": "Hacca niyet edip telbiye getirerek ihram yasaklarına uymaya başlamaktır." },
+          { "type": "item", "title": "Arafat vakfesi", "text": "Zilhicce'nin 9. günü öğle vaktinden bayramın birinci günü fecre kadar olan sürede Arafat'ta bulunmaktır." },
+          { "type": "hadis", "ref": "Tirmizî, Hac, 57", "text": "Hac Arafat'tır." },
+          { "type": "item", "title": "Ziyaret tavafı", "text": "Arafat vakfesinden sonra Kâbe'nin etrafında yedi kez dönmektir. İfâda tavafı da denir." }
+        ] },
+        { "title": "Vacipleri", "blocks": [
+          { "type": "item", "title": "Sa'y", "text": "Safa ile Merve arasında dört gidiş, üç geliş yapmaktır. Hz. Hacer'in, oğlu İsmail için su arayışını hatırlatır. Hanefî mezhebinde vaciptir." },
+          { "type": "item", "title": "Müzdelife vakfesi", "text": "Bayramın birinci günü fecirden güneşin doğuşuna kadar olan sürede Müzdelife'de bir miktar bulunmaktır." },
+          { "type": "item", "title": "Şeytan taşlamak", "text": "Mina'da belirlenen yerlere, belirlenen günlerde taş atmaktır." },
+          { "type": "item", "title": "Saçı tıraş etmek veya kısaltmak", "text": "İhramdan çıkmak için yapılır." },
+          { "type": "item", "title": "Kurban", "text": "Temettu ve kıran haccı yapanların şükür kurbanı kesmesidir." },
+          { "type": "item", "title": "Veda tavafı", "text": "Mekke dışından gelenlerin ayrılmadan önce Kâbe'yi son kez tavaf etmesidir." }
+        ] },
+        { "title": "Hikmetleri", "blocks": [
+          { "type": "item", "title": "Teslimiyet", "text": "Kulun Allah'ın emrine gönülden boyun eğdiğini gösterir." },
+          { "type": "item", "title": "Ümmet bilinci", "text": "Dünyanın dört yanından gelen Müslümanları aynı amaçta buluşturur." },
+          { "type": "item", "title": "Eşitlik", "text": "Zengin, fakir herkes aynı ihramla aynı safta durur." },
+          { "type": "item", "title": "Tevbe", "text": "Günahlardan arınmaya ve yeni bir başlangıca vesile olur." },
+          { "type": "item", "title": "Sabır ve fedakârlık", "text": "Zorluklara karşı dayanıklılığı öğretir." }
+        ] }
+      ]
+    },
+    {
+      "id": "zikir", "title": "Zikir", "subtitle": "Tesbih, tahmid, tekbir ve tehlil",
+      "image": "https://raw.githubusercontent.com/turakahmet/yolcu-db/refs/heads/main/temp_card/img/card8.jpg",
+      "sections": [
+        { "title": "Tesbih", "blocks": [
+          { "type": "text", "text": "Zikir anmak, hatırlamak demektir. Allah'ı (c.c.) övgü ve dualarla anmak, müminin Rabbiyle bağını canlı tutar." },
+          { "type": "arapca", "title": "Tesbih", "ar": "سُبْحَانَ اللَّهِ", "read": "Sübhânallâh", "text": "Allah her türlü eksiklikten münezzehtir." },
+          { "type": "ayet", "ref": "Haşr Suresi, 22-23", "ar": "هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۖ هُوَ الرَّحْمَٰنُ الرَّحِيمُ ۝٢٢ هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ ۚ سُبْحَانَ اللَّهِ عَمَّا يُشْرِكُونَ ۝٢٣", "text": "O, kendisinden başka hiçbir ilah bulunmayan Allah'tır. Gaybı da görüneni de bilendir. O, Rahmân'dır, Rahîm'dir. O, kendisinden başka hiçbir ilah bulunmayan Allah'tır. O; mülkün gerçek sahibi, kutsal, esenlik veren, güven veren, gözetip koruyan, mutlak güç sahibi, dilediğini yaptıran ve büyüklükte eşi olmayandır. Allah, onların ortak koştuklarından uzaktır." },
+          { "type": "hadis", "ref": "Müslim, Mesâcid, 146", "text": "Kim her namazdan sonra 33 kere sübhânallah, 33 kere elhamdülillah ve 33 kere Allâhü ekber der, yüzüncüde de “Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehül mülkü ve lehül hamdü ve hüve alâ külli şey'in kadîr” derse, günahları deniz köpüğü kadar olsa bile bağışlanır." }
+        ] },
+        { "title": "Tahmid", "blocks": [
+          { "type": "arapca", "title": "Tahmid", "ar": "الْحَمْدُ لِلَّهِ", "read": "Elhamdülillâh", "text": "Hamd Allah'a mahsustur." },
+          { "type": "text", "text": "Allah'a hamd etmek, verdiği bütün nimetler için O'na şükretmektir." },
+          { "type": "ayet", "ref": "Fâtiha Suresi, 2", "ar": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "text": "Hamd, âlemlerin Rabbi olan Allah'a mahsustur." },
+          { "type": "hadis", "ref": "Tirmizî, Deavât, 9", "text": "Duanın en faziletlisi elhamdülillah'tır." }
+        ] },
+        { "title": "Tekbir", "blocks": [
+          { "type": "arapca", "title": "Tekbir", "ar": "اللَّهُ أَكْبَرُ", "read": "Allâhü ekber", "text": "Allah en büyüktür." },
+          { "type": "text", "text": "Allah'ın her şeyden büyük olduğunu dile getirmektir. Ezanda, namazda ve bayramlarda okunur. Bakara Suresi'nin 185. ayetinde de Allah'ı tekbir etmek anılır." }
+        ] },
+        { "title": "Tehlil", "blocks": [
+          { "type": "arapca", "title": "Tehlil", "ar": "لَا إِلَٰهَ إِلَّا اللَّهُ", "read": "Lâ ilâhe illallâh", "text": "Allah'tan başka ilah yoktur." },
+          { "type": "text", "text": "Allah'ın birliğini dile getirir; İslam inancının temelidir." },
+          { "type": "ayet", "ref": "Muhammed Suresi, 19", "ar": "فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ وَاسْتَغْفِرْ لِذَنْبِكَ وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ ۗ وَاللَّهُ يَعْلَمُ مُتَقَلَّبَكُمْ وَمَثْوَاكُمْ", "text": "Bil ki Allah'tan başka hiçbir ilah yoktur. Hem kendi günahın için hem de mümin erkekler ve mümin kadınlar için bağışlanma dile. Allah, sizin dönüp dolaşacağınız yeri de varacağınız yeri de bilir." },
+          { "type": "hadis", "ref": "Tirmizî, Deavât, 9", "text": "Zikrin en faziletlisi lâ ilâhe illallah'tır." }
+        ] },
+        { "title": "Zikrin önemi", "blocks": [
+          { "type": "ayet", "ref": "Ahzâb Suresi, 41-42", "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا ۝٤١ وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا ۝٤٢", "text": "Ey iman edenler! Allah'ı çokça zikredin. O'nu sabah akşam tesbih edin." },
+          { "type": "ayet", "ref": "Ra'd Suresi, 28", "ar": "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُمْ بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", "text": "Onlar, iman edenler ve kalpleri Allah'ı anmakla huzura kavuşanlardır. Bilin ki kalpler ancak Allah'ı anmakla huzur bulur." },
+          { "type": "hadis", "ref": "Tirmizî, Deavât, 60", "text": "Kim “Sübhânallâhi ve bi-hamdihî” derse, onun için cennette bir hurma ağacı dikilir." },
+          { "type": "text", "text": "Mümin, namazlardan sonra ve gün içinde bu zikirlerle Allah'ı anmaya gayret eder." }
+        ] }
+      ]
+    },
+    {
+      "id": "dualar", "title": "Kur'an'dan Dualar", "subtitle": "24 dua: Arapçası, okunuşu ve anlamı",
+      "image": "https://raw.githubusercontent.com/turakahmet/yolcu-db/refs/heads/main/temp_card/img/card9.jpg",
+      "sections": [
+        { "title": "", "blocks": [
+          { "type": "text", "text": "Kur'an-ı Kerim'de geçen dualardan örnekler. Okunuşlar kolaylık içindir; Arapça harfleri tam karşılamaz, mümkünse Arapça metinden okuyunuz." },
+          { "type": "dua", "title": "Bakara Suresi, 127", "ar": "رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ", "read": "Rabbenâ tekabbel minnâ, inneke entes-semîul-alîm.", "text": "Ey Rabbimiz! Bizden kabul buyur. Şüphesiz sen hakkıyla işitensin, hakkıyla bilensin." },
+          { "type": "dua", "title": "Bakara Suresi, 128", "ar": "رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِنْ ذُرِّيَّتِنَا أُمَّةً مُسْلِمَةً لَكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَا ۖ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ", "read": "Rabbenâ vec'alnâ müslimeyni leke ve min zürriyyetinâ ümmeten müslimeten leke ve erinâ menâsikenâ ve tüb aleynâ, inneke entet-tevvâbür-rahîm.", "text": "Ey Rabbimiz! Bizi sana teslim olmuş kimseler kıl. Soyumuzdan da sana teslim olmuş bir ümmet çıkar. Bize ibadet yerlerimizi ve usullerimizi göster. Tövbemizi kabul et. Çünkü sen tövbeleri çok kabul edensin, çok merhametlisin." },
+          { "type": "dua", "title": "Bakara Suresi, 201", "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "read": "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr.", "text": "Ey Rabbimiz! Bize dünyada da iyilik ver, âhirette de iyilik ver ve bizi ateş azabından koru." },
+          { "type": "dua", "title": "Bakara Suresi, 286", "ar": "رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ", "read": "Rabbenâ lâ tüâhıznâ in nesînâ ev ahta'nâ. Rabbenâ ve lâ tahmil aleynâ ısran kemâ hameltehû alellezîne min kablinâ. Rabbenâ ve lâ tühammilnâ mâ lâ tâkate lenâ bih. Va'fü annâ, vağfir lenâ, verhamnâ, ente mevlânâ fensurnâ alel-kavmil-kâfirîn.", "text": "Ey Rabbimiz! Unutur ya da yanılırsak bizi sorumlu tutma. Ey Rabbimiz! Bize, bizden öncekilere yüklediğin gibi ağır yük yükleme. Ey Rabbimiz! Bize gücümüzün yetmediği şeyleri yükleme. Bizi affet, bizi bağışla, bize merhamet et. Sen bizim Mevlâmızsın; kâfirler topluluğuna karşı bize yardım et." },
+          { "type": "dua", "title": "A'râf Suresi, 47", "ar": "رَبَّنَا لَا تَجْعَلْنَا مَعَ الْقَوْمِ الظَّالِمِينَ", "read": "Rabbenâ lâ tec'alnâ meal-kavmiz-zâlimîn.", "text": "Ey Rabbimiz! Bizi zalimler topluluğuyla beraber kılma." },
+          { "type": "dua", "title": "A'râf Suresi, 126", "ar": "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَتَوَفَّنَا مُسْلِمِينَ", "read": "Rabbenâ efriğ aleynâ sabran ve teveffenâ müslimîn.", "text": "Ey Rabbimiz! Üzerimize sabır yağdır ve bizi Müslüman olarak vefat ettir." },
+          { "type": "dua", "title": "Hûd Suresi, 47", "ar": "رَبِّ إِنِّي أَعُوذُ بِكَ أَنْ أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ ۖ وَإِلَّا تَغْفِرْ لِي وَتَرْحَمْنِي أَكُنْ مِنَ الْخَاسِرِينَ", "read": "Rabbi innî eûzü bike en es'eleke mâ leyse lî bihî ilm, ve illâ tağfir lî ve terhamnî ekün minel-hâsirîn.", "text": "Ey Rabbim! Hakkında bilgim olmayan şeyi senden istemekten sana sığınırım. Eğer beni bağışlamaz ve bana merhamet etmezsen ziyana uğrayanlardan olurum." },
+          { "type": "dua", "title": "İbrâhîm Suresi, 40", "ar": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ", "read": "Rabbic'alnî mukîmes-salâti ve min zürriyyetî. Rabbenâ ve tekabbel duâ.", "text": "Ey Rabbim! Beni ve soyumdan gelecekleri namazı dosdoğru kılanlardan eyle. Ey Rabbimiz! Duamı kabul buyur." },
+          { "type": "dua", "title": "İbrâhîm Suresi, 41", "ar": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", "read": "Rabbenağfir lî ve li-vâlideyye ve lil-mü'minîne yevme yekûmül-hisâb.", "text": "Ey Rabbimiz! Hesabın görüleceği gün beni, anamı babamı ve müminleri bağışla." },
+          { "type": "dua", "title": "İsrâ Suresi, 80", "ar": "رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَلْ لِي مِنْ لَدُنْكَ سُلْطَانًا نَصِيرًا", "read": "Rabbi edhılnî müdhale sıdkın ve ahricnî muhrace sıdkın vec'al lî min ledünke sultânen nasîrâ.", "text": "Ey Rabbim! Gireceğim yere doğrulukla girdir, çıkacağım yerden doğrulukla çıkar. Bana katından yardımcı bir güç ver." },
+          { "type": "dua", "title": "Kehf Suresi, 10", "ar": "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا", "read": "Rabbenâ âtinâ min ledünke rahmeten ve heyyi' lenâ min emrinâ raşedâ.", "text": "Ey Rabbimiz! Bize katından bir rahmet ver ve içinde bulunduğumuz şu durumda bize kurtuluş ve doğruluğa ulaşmayı kolaylaştır." },
+          { "type": "dua", "title": "Tâhâ Suresi, 25-28", "ar": "رَبِّ اشْرَحْ لِي صَدْرِي ۝٢٥ وَيَسِّرْ لِي أَمْرِي ۝٢٦ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ۝٢٧ يَفْقَهُوا قَوْلِي ۝٢٨", "read": "Rabbişrah lî sadrî ve yessir lî emrî vahlül ukdeten min lisânî yefkahû kavlî.", "text": "Ey Rabbim! Göğsümü genişlet. İşimi kolaylaştır. Dilimdeki bağı çöz ki sözümü iyi anlasınlar." },
+          { "type": "dua", "title": "Tâhâ Suresi, 114", "ar": "رَبِّ زِدْنِي عِلْمًا", "read": "Rabbi zidnî ilmâ.", "text": "Ey Rabbim! Benim ilmimi artır." },
+          { "type": "dua", "title": "Mü'minûn Suresi, 97-98", "ar": "رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ ۝٩٧ وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُرُونِ ۝٩٨", "read": "Rabbi eûzü bike min hemezâtiş-şeyâtîn ve eûzü bike rabbi en yahdurûn.", "text": "Rabbim! Şeytanların kışkırtmalarından sana sığınırım. Onların yanımda bulunmalarından da sana sığınırım." },
+          { "type": "dua", "title": "Mü'minûn Suresi, 109", "ar": "رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنْتَ خَيْرُ الرَّاحِمِينَ", "read": "Rabbenâ âmennâ fağfir lenâ verhamnâ ve ente hayrur-râhimîn.", "text": "Ey Rabbimiz! Biz iman ettik; bizi bağışla ve bize merhamet et. Sen merhamet edenlerin en hayırlısısın." },
+          { "type": "dua", "title": "Furkân Suresi, 65", "ar": "رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا", "read": "Rabbenasrif annâ azâbe cehennem, inne azâbehâ kâne ğarâmâ.", "text": "Ey Rabbimiz! Cehennem azabını bizden uzaklaştır. Çünkü onun azabı sürekli bir helaktir." },
+          { "type": "dua", "title": "Furkân Suresi, 74", "ar": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", "read": "Rabbenâ heb lenâ min ezvâcinâ ve zürriyyâtinâ kurrate a'yünin vec'alnâ lil-müttekîne imâmâ.", "text": "Ey Rabbimiz! Bize gözümüzü aydınlatacak eşler ve nesiller bağışla ve bizi takva sahiplerine önder kıl." },
+          { "type": "dua", "title": "Şuarâ Suresi, 83-85", "ar": "رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ ۝٨٣ وَاجْعَلْ لِي لِسَانَ صِدْقٍ فِي الْآخِرِينَ ۝٨٤ وَاجْعَلْنِي مِنْ وَرَثَةِ جَنَّةِ النَّعِيمِ ۝٨٥", "read": "Rabbi heb lî hukmen ve elhıknî bis-sâlihîn. Vec'al lî lisâne sıdkın fil-âhirîn. Vec'alnî min veraseti cennetin-naîm.", "text": "Ey Rabbim! Bana hikmet ver ve beni salih kimseler arasına kat. Sonra gelecekler içinde beni doğrulukla anılanlardan kıl. Beni Naîm cennetinin vârislerinden eyle." },
+          { "type": "dua", "title": "Neml Suresi, 19", "ar": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ", "read": "Rabbi evzı'nî en eşküra ni'metekelletî en'amte aleyye ve alâ vâlideyye ve en a'mele sâlihan terdâhü ve edhılnî bi-rahmetike fî ıbâdikes-sâlihîn.", "text": "Ey Rabbim! Bana ve ana babama verdiğin nimetlere şükretmemi, razı olacağın salih ameller işlememi nasip et ve beni rahmetinle salih kullarının arasına kat." },
+          { "type": "dua", "title": "Kasas Suresi, 16", "ar": "رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي", "read": "Rabbi innî zalemtü nefsî fağfir lî.", "text": "Ey Rabbim! Ben nefsime zulmettim, beni bağışla." },
+          { "type": "dua", "title": "Mü'min Suresi, 7-8", "ar": "رَبَّنَا وَسِعْتَ كُلَّ شَيْءٍ رَحْمَةً وَعِلْمًا فَاغْفِرْ لِلَّذِينَ تَابُوا وَاتَّبَعُوا سَبِيلَكَ وَقِهِمْ عَذَابَ الْجَحِيمِ ۝٧ رَبَّنَا وَأَدْخِلْهُمْ جَنَّاتِ عَدْنٍ الَّتِي وَعَدْتَهُمْ وَمَنْ صَلَحَ مِنْ آبَائِهِمْ وَأَزْوَاجِهِمْ وَذُرِّيَّاتِهِمْ ۚ إِنَّكَ أَنْتَ الْعَزِيزُ الْحَكِيمُ ۝٨", "read": "Rabbenâ vesi'te külle şey'in rahmeten ve ılmen fağfir lillezîne tâbû vettebeû sebîleke ve kıhim azâbel-cahîm. Rabbenâ ve edhılhüm cennâti adninilletî veadtehüm ve men salaha min âbâihim ve ezvâcihim ve zürriyyâtihim, inneke entel-azîzül-hakîm.", "text": "Ey Rabbimiz! Rahmetin ve ilmin her şeyi kuşatmıştır. Tövbe edip senin yoluna uyanları bağışla ve onları cehennem azabından koru. Ey Rabbimiz! Onları ve atalarından, eşlerinden, nesillerinden salih olanları, kendilerine vaat ettiğin Adn cennetlerine koy. Şüphesiz sen mutlak güç ve hikmet sahibisin." },
+          { "type": "dua", "title": "Ahkâf Suresi, 15", "ar": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي ۖ إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ", "read": "Rabbi evzı'nî en eşküra ni'metekelletî en'amte aleyye ve alâ vâlideyye ve en a'mele sâlihan terdâhü ve aslıh lî fî zürriyyetî, innî tübtü ileyke ve innî minel-müslimîn.", "text": "Rabbim! Bana ve ana babama verdiğin nimetlere şükretmemi, razı olacağın salih ameller işlememi nasip et ve soyumu da benim için ıslah et. Şüphesiz ben sana döndüm ve ben Müslümanlardanım." },
+          { "type": "dua", "title": "Haşr Suresi, 10", "ar": "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَحِيمٌ", "read": "Rabbenağfir lenâ ve li-ihvâninellezîne sebekûnâ bil-îmâni ve lâ tec'al fî kulûbinâ ğıllen lillezîne âmenû rabbenâ inneke raûfün rahîm.", "text": "Ey Rabbimiz! Bizi ve bizden önce iman etmiş olan kardeşlerimizi bağışla. Kalplerimizde iman edenlere karşı hiçbir kin bırakma. Ey Rabbimiz! Şüphesiz sen çok şefkatli, çok merhametlisin." },
+          { "type": "dua", "title": "Mümtehine Suresi, 4-5", "ar": "رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ ۝٤ رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلَّذِينَ كَفَرُوا وَاغْفِرْ لَنَا رَبَّنَا ۖ إِنَّكَ أَنْتَ الْعَزِيزُ الْحَكِيمُ ۝٥", "read": "Rabbenâ aleyke tevekkelnâ ve ileyke enebnâ ve ileykel-masîr. Rabbenâ lâ tec'alnâ fitneten lillezîne keferû vağfir lenâ rabbenâ, inneke entel-azîzül-hakîm.", "text": "Ey Rabbimiz! Yalnız sana dayandık, yalnız sana yöneldik; dönüş de ancak sanadır. Ey Rabbimiz! Bizi inkâr edenler için bir imtihan konusu yapma ve bizi bağışla. Ey Rabbimiz! Şüphesiz sen mutlak güç ve hikmet sahibisin." }
+        ] }
+      ]
+    }
+  ]
+}

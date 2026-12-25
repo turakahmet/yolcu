@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Okuma ekranlarının ortak kabuğu: kayan içerik ve üstünde sabit başlık (IbadetTopBar yönetir) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/readingList"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false" />
+
+    <LinearLayout
+        android:id="@+id/readingTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_app_header"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="8dp">
+
+        <ImageButton
+            android:id="@+id/readingBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_ibadet_header_button"
+            android:contentDescription="@string/settings_navigate_up"
+            android:src="@drawable/baseline_keyboard_arrow_left_24" />
+
+        <TextView
+            android:id="@+id/readingTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:layout_weight="1"
+            android:textColor="@color/color_on_header"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Namaz" />
+
+        <TextView
+            android:id="@+id/readingSmaller"
+            style="@style/IbadetHeaderButton"
+            android:contentDescription="@string/ibadet_text_smaller"
+            android:text="@string/ibadet_text_smaller_label" />
+
+        <TextView
+            android:id="@+id/readingLarger"
+            style="@style/IbadetHeaderButton"
+            android:contentDescription="@string/ibadet_text_larger"
+            android:text="@string/ibadet_text_larger_label" />
+    </LinearLayout>
+</FrameLayout>

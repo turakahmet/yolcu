@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- İbadet bölümünün arayüz metinleri; konu yazıları assets/ibadet/ibadet.json dosyasındadır -->
+<resources>
+    <string name="ibadet_hero_title">40 Hadis-i Şerif</string>
+    <string name="ibadet_hero_subtitle">Metni, kaynağı ve hayatımıza yansıması</string>
+    <string name="ibadet_hero_button">Hadisleri oku</string>
+    <plurals name="ibadet_topic_count">
+        <item quantity="one">%d konu</item>
+        <item quantity="other">%d konu</item>
+    </plurals>
+    <string name="ibadet_text_smaller">Yazıyı küçült</string>
+    <string name="ibadet_text_larger">Yazıyı büyüt</string>
+    <string name="ibadet_text_smaller_label" translatable="false">A−</string>
+    <string name="ibadet_text_larger_label" translatable="false">A+</string>
+    <string name="ibadet_ayah_label">Âyet · %s</string>
+    <string name="ibadet_hadith_label">Hadis-i Şerif · %s</string>
+    <string name="ibadet_reading_label">OKUNUŞU</string>
+    <string name="ibadet_meaning_label">ANLAMI</string>
+    <string name="ibadet_share">Paylaş</string>
+    <string name="ibadet_share_item_cd">%s, paylaş</string>
+    <string name="ibadet_share_failed">Paylaşım hazırlanamadı</string>
+    <string name="ibadet_hadith_number">%d. hadis</string>
+    <string name="ibadet_source_url" translatable="false">https://tanzil.net</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bölüm kartındaki başlık, ara başlık ya da paragraf -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rowText"
+    style="@style/IbadetText"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="10dp" />

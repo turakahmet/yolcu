@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/ibadet_gap"
+    app:cardBackgroundColor="@color/color_surface"
+    app:cardCornerRadius="@dimen/ibadet_card_radius"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/color_border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="48dp">
+
+            <TextView
+                android:id="@+id/arabicNumber"
+                style="@style/IbadetNumber"
+                android:layout_marginEnd="10dp"
+                tools:text="1" />
+
+            <TextView
+                android:id="@+id/arabicTitle"
+                style="@style/IbadetText"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:textStyle="bold"
+                tools:text="Bakara Suresi, 127" />
+
+            <TextView
+                android:id="@+id/arabicShare"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="4dp"
+                android:text="@string/ibadet_share"
+                android:textColor="@color/color_icon"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/arabicText"
+            style="@style/IbadetArabic"
+            android:background="@drawable/bg_ibadet_arabic"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp" />
+
+        <TextView
+            style="@style/IbadetLabel"
+            android:layout_marginTop="12dp"
+            android:text="@string/ibadet_reading_label" />
+
+        <TextView
+            android:id="@+id/arabicReading"
+            style="@style/IbadetText"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="15sp"
+            android:textStyle="italic" />
+
+        <TextView
+            style="@style/IbadetLabel"
+            android:layout_marginTop="10dp"
+            android:text="@string/ibadet_meaning_label" />
+
+        <TextView
+            android:id="@+id/arabicMeaning"
+            style="@style/IbadetText"
+            android:textSize="15sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

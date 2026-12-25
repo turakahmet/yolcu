@@ -84,6 +84,12 @@ public final class AppPreferences {
         return new SentNotificationPreferences(open(PreferenceFiles.SENT_NOTIFICATIONS));
     }
 
+    /** Okuma ekranlarının yazı boyutu ve içerik denetim zamanı. */
+    @NonNull
+    public ReadingPreferences reading() {
+        return new ReadingPreferences(open(PreferenceFiles.READING));
+    }
+
     private SharedPreferences open(String name) {
         return appContext.getSharedPreferences(name, Context.MODE_PRIVATE);
     }
