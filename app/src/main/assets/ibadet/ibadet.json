@@ -77,7 +77,7 @@
           { "type": "ayet", "ref": "Ahzâb Suresi, 40", "ar": "مَا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِنْ رِجَالِكُمْ وَلَٰكِنْ رَسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ ۗ وَكَانَ اللَّهُ بِكُلِّ شَيْءٍ عَلِيمًا", "text": "Muhammed, sizin erkeklerinizden hiçbirinin babası değildir. Fakat o, Allah'ın Resûlü ve peygamberlerin sonuncusudur. Allah her şeyi hakkıyla bilendir." }
         ] },
         { "title": "Fazileti", "blocks": [
-          { "type": "hadis", "ref": "Müslim, Îmân, 45", "text": "Kim Allah'tan başka ilah olmadığına ve Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederse, Allah ona cennetin sekiz kapısını da açar, dilediğinden girer." },
+          { "type": "hadis", "ref": "Müslim, Îmân, 46", "text": "Kim Allah'tan başka ilah olmadığına, O'nun tek olduğuna ve ortağı bulunmadığına; Muhammed'in O'nun kulu ve elçisi olduğuna; İsa'nın Allah'ın kulu, O'nun kulu Meryem'in oğlu, Meryem'e ulaştırdığı kelimesi ve O'ndan bir ruh olduğuna; cennetin ve cehennemin hak olduğuna şahitlik ederse, Allah onu cennetin sekiz kapısından dilediğinden içeri alır." },
           { "type": "hadis", "ref": "Tirmizî, Deavât, 9", "text": "Zikrin en faziletlisi lâ ilâhe illallah'tır." },
           { "type": "text", "text": "Sadece dilde tekrar etmek yeterli değildir; kalpten inanmak ve bu inanç üzere yaşamak gerekir." }
         ] }
@@ -164,7 +164,7 @@
         ] },
         { "title": "Nisap", "blocks": [
           { "type": "item", "title": "Altın", "text": "80,18 gram (20 miskal)" },
-          { "type": "item", "title": "Gümüş", "text": "595 gram (200 dirhem)" },
+          { "type": "item", "title": "Gümüş", "text": "561,2 gram (200 dirhem)" },
           { "type": "item", "title": "Para ve ticaret malı", "text": "Altın nisabının değeri esas alınır; oran kırkta birdir (%2,5)." },
           { "type": "item", "title": "Sığır ve manda", "text": "30 adet" },
           { "type": "item", "title": "Koyun ve keçi", "text": "40 adet" },
@@ -261,7 +261,7 @@
         { "title": "Zikrin önemi", "blocks": [
           { "type": "ayet", "ref": "Ahzâb Suresi, 41-42", "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا ۝٤١ وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا ۝٤٢", "text": "Ey iman edenler! Allah'ı çokça zikredin. O'nu sabah akşam tesbih edin." },
           { "type": "ayet", "ref": "Ra'd Suresi, 28", "ar": "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُمْ بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", "text": "Onlar, iman edenler ve kalpleri Allah'ı anmakla huzura kavuşanlardır. Bilin ki kalpler ancak Allah'ı anmakla huzur bulur." },
-          { "type": "hadis", "ref": "Tirmizî, Deavât, 60", "text": "Kim “Sübhânallâhi ve bi-hamdihî” derse, onun için cennette bir hurma ağacı dikilir." },
+          { "type": "hadis", "ref": "Tirmizî, Deavât, 60", "text": "Kim “Sübhânallâhi'l-azîm ve bi-hamdihî” derse, onun için cennette bir hurma ağacı dikilir." },
           { "type": "text", "text": "Mümin, namazlardan sonra ve gün içinde bu zikirlerle Allah'ı anmaya gayret eder." }
         ] }
       ]
