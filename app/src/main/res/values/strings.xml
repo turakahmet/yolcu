@@ -70,7 +70,6 @@
     <string name="harf_iste">Harf iste</string>
     <string name="joker_label">Joker</string>
     <string name="edit_username">Kullanıcı Adını Düzenle</string>
-    <string name="badge_icon">rozet simge</string>
     <string name="bilgi_yarisma">Kim hidayete erişmek ister?</string>
     <string name="kelime_yarismasi">Kelime-i Hikmet</string>
     <string name="yetersiz_kaynak_label">Yeterli kaynağınız yok!  Sorulara doğru yanıt vererek altın kazanabilirsin</string>
@@ -507,14 +506,11 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="loading" translatable="false">Yükleniyor, lütfen bekleyin...</string>
     <string name="intro_logo" translatable="false">giriş logosu</string>
     <string name="profil_resmi" translatable="false">Profil resmi</string>
-    <string name="rozet_icon" translatable="false">Rozet ikon</string>
     <string name="loading_data" translatable="false">yükleniyor…</string>
     <string name="baglaniyor_etiket">Bağlanıyor…</string>
     <string name="wdiget_test_city" translatable="false">ANKARA</string>
     <string name="widget_settings_title" translatable="false">Widget Ayarları</string>
     <string name="transparency_value" translatable="false">Şeffaflık: %0</string>
-    <string name="test_rozeti" translatable="false">Test Rozeti</string>
-    <string name="badgeInfo">Henüz bu rozeti kazanmadın</string>
     <string name="isimtagAnlam" translatable="false">"Anlamı: "</string>
     <string name="isim_aciklama" translatable="false">%1$s\n%2$s%3$s</string>
     <string name="konum_verisi_bekliyor">Hava durumu için şehir seçin</string>

@@ -27,9 +27,6 @@
     <dimen name="home_shortcut_height">150dp</dimen>
     <dimen name="home_shortcut_text">20sp</dimen>
     <dimen name="home_shortcut_panel_padding">8dp</dimen>
-    <dimen name="home_badge_icon">88dp</dimen>
-    <dimen name="home_badge_text">15sp</dimen>
-    <dimen name="home_badge_padding">20dp</dimen>
     <dimen name="home_glass_corner">112dp</dimen>
     <dimen name="home_glass_corner_small">54dp</dimen>
     <dimen name="home_date_icon">30dp</dimen>

@@ -7,10 +7,11 @@ import androidx.annotation.StringRes;
 
 import com.islamyolu.app.Entity.SoruTip;
 import com.islamyolu.app.R;
+import com.islamyolu.app.Rozet.BadgeGroup;
 import com.islamyolu.app.Rozet.BadgeType;
 
 /** Yarışma menüsündeki oyunlar: görseli, bilgisi, katılım sayacı ve katılım rozeti. */
-enum ContestGame {
+public enum ContestGame {
     INFO("infoGameCount", R.string.bilgi_yarisma, R.string.contest_info_quiz,
             R.drawable.bilgi_oyunu, BadgeType.BILGI_YARISMA_5, null),
     WORD("wordGameCount", R.string.kelime_yarismasi, R.string.contest_info_word,
@@ -27,20 +28,20 @@ enum ContestGame {
             R.drawable.islam_tarihi, BadgeType.ISLAMTARIHI_YARISMA_3, SoruTip.ISLAM_TARIHI);
 
     /** Katılım rozeti için gereken oyun sayısı */
-    static final int BADGE_JOINS = 10;
+    public static final int BADGE_JOINS = 10;
 
     /** Kayıtlı sayaç anahtarı; değişirse kullanıcının katılımları sıfırlanır */
     @NonNull
-    final String countKey;
+    public final String countKey;
     @StringRes
-    final int title;
+    public final int title;
     @StringRes
     final int info;
     @DrawableRes
     final int image;
     /** Katılım rozeti; yoksa null */
     @Nullable
-    final BadgeType badge;
+    public final BadgeType badge;
     /** Konu yarışmasının soru türü; süre ve seviye yalnızca bunlarda seçilir */
     @Nullable
     final SoruTip category;
@@ -55,8 +56,14 @@ enum ContestGame {
         this.category = category;
     }
 
+    /** Rozet grubunun yarışması */
+    @NonNull
+    public static ContestGame of(@NonNull BadgeGroup group) {
+        return valueOf(group.name());
+    }
+
     /** Rozete kalan katılım; kazanıldıysa 0. */
-    static int joinsLeft(int joins) {
+    public static int joinsLeft(int joins) {
         return Math.max(0, BADGE_JOINS - joins);
     }
 }

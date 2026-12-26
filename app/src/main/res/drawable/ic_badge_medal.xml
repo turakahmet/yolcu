@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yan paneldeki küçük petek rozet -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <path
+        android:fillColor="@color/badge_info_start"
+        android:pathData="M13,2.5L22,7.7V18.3L13,23.5L4,18.3V7.7z"
+        android:strokeWidth="2.4"
+        android:strokeColor="@color/color_highlight"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="@color/color_on_header"
+        android:pathData="M13,16.3l3.4,2 -0.9,-3.85 3,-2.6 -3.95,-0.35L13,7.9l-1.55,3.6 -3.95,0.35 3,2.6 -0.9,3.85z" />
+</vector>

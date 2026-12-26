@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_info_1">Traveller of Islam</string>
+    <string name="badge_info_2">Seeker of Knowledge</string>
+    <string name="badge_info_3">Pioneer</string>
+    <string name="badge_info_4">Righteous Deed</string>
+    <string name="badge_info_5">Path of Guidance</string>
+    <string name="badge_info_win">Guidance</string>
+    <string name="badge_word_1">Traveller of Tawhid</string>
+    <string name="badge_word_2">Lover of Knowledge</string>
+    <string name="badge_word_3">Seeker of Benefit</string>
+    <string name="badge_word_4">Ihsan</string>
+    <string name="badge_word_5">Traveller of Taqwa</string>
+    <string name="badge_word_win">Success with Patience</string>
+    <string name="badge_esma_1">The Thankful</string>
+    <string name="badge_esma_2">Grace and Blessing</string>
+    <string name="badge_esma_3">Path of Light</string>
+    <string name="badge_esma_4">On the Path of Truth</string>
+    <string name="badge_esma_5">Contemplation</string>
+    <string name="badge_esma_win">Path of Dhikr</string>
+    <string name="badge_kuran_1">Traveller of Wisdom</string>
+    <string name="badge_kuran_2">Taqwa</string>
+    <string name="badge_kuran_3">Key of the Heart</string>
+    <string name="badge_siyer_1">Dar al-Arqam</string>
+    <string name="badge_siyer_2">Farewell Sermon</string>
+    <string name="badge_siyer_3">Ashab al-Suffa</string>
+    <string name="badge_prophets_1">Scholar of the Flood</string>
+    <string name="badge_prophets_2">End Times</string>
+    <string name="badge_prophets_3">In the Footsteps of the Prophets</string>
+    <string name="badge_history_1">Student of Suffa</string>
+    <string name="badge_history_2">Scholar of Kufa</string>
+    <string name="badge_history_3">Age of Bliss</string>
+
+    <!-- Rozetin hedefi: önce kazanılmamış, sonra kazanılmış hâli; %1$s yarışmanın adı -->
+    <string-array name="badge_goal_first_three">
+        <item>Answer the first 3 questions in “%1$s”.</item>
+        <item>You answered the first 3 questions in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_question_10">
+        <item>Answer 10 questions correctly in “%1$s”.</item>
+        <item>You answered 10 questions correctly in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_fast">
+        <item>Answer every question with at least 20 seconds left in “%1$s”.</item>
+        <item>You answered every question with at least 20 seconds left in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_no_joker">
+        <item>Answer every question without using a joker in “%1$s”.</item>
+        <item>You answered every question without using a joker in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_all">
+        <item>Answer every question correctly in “%1$s”.</item>
+        <item>You answered every question correctly in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_no_letter">
+        <item>Answer a question without taking a letter in “%1$s”.</item>
+        <item>You answered a question without taking a letter in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_match_33">
+        <item>Make 33 correct matches in “%1$s”.</item>
+        <item>You made 33 correct matches in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_match_66">
+        <item>Make 66 correct matches in “%1$s”.</item>
+        <item>You made 66 correct matches in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_match_99">
+        <item>Make 99 correct matches in “%1$s”.</item>
+        <item>You made 99 correct matches in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_match_50_flawless">
+        <item>Make 50 matches without a mistake in “%1$s”.</item>
+        <item>You made 50 matches without a mistake in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_match_flawless">
+        <item>Match every name without a mistake in “%1$s”.</item>
+        <item>You matched every name without a mistake in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_match_all">
+        <item>Match every name in “%1$s”.</item>
+        <item>You matched every name in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_normal">
+        <item>Answer 10 questions correctly on Normal level in “%1$s”.</item>
+        <item>You answered 10 questions correctly on Normal level in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_hard">
+        <item>Answer 10 questions correctly on Hard level in “%1$s”.</item>
+        <item>You answered 10 questions correctly on Hard level in “%1$s”.</item>
+    </string-array>
+    <string-array name="badge_goal_joins">
+        <item>Play “%1$s” 10 times.</item>
+        <item>You played “%1$s” 10 times.</item>
+    </string-array>
+
+    <string name="badge_full_name">%1$s Badge</string>
+    <string name="badge_total">/ %1$d</string>
+    <string name="badge_section_count">%1$d / %2$d</string>
+    <plurals name="badge_earned_count">
+        <item quantity="one">You earned %1$d badge</item>
+        <item quantity="other">You earned %1$d badges</item>
+    </plurals>
+    <string name="badge_none_earned">You have no badges yet</string>
+    <string name="badge_all_earned">You earned every badge</string>
+    <string name="badge_all_earned_text">Congratulations! There is no badge left to earn.</string>
+    <string name="badge_next_goal">Your next goal: %1$s\n%2$s</string>
+    <plurals name="badge_joins_left">
+        <item quantity="one">%1$d game left</item>
+        <item quantity="other">%1$d games left</item>
+    </plurals>
+    <string name="badge_filter_all">All</string>
+    <string name="badge_filter_earned">Earned</string>
+    <string name="badge_filter_remaining">Remaining</string>
+    <string name="badge_empty_earned">You have not earned a badge yet. Join a contest and get your first one.</string>
+    <string name="badge_empty_remaining">You earned every badge.</string>
+    <string name="badge_tile_earned">%1$s, earned</string>
+    <string name="badge_tile_locked">%1$s, not earned yet</string>
+    <string name="badge_earned_label">Earned</string>
+    <string name="badge_progress">Progress</string>
+    <string name="badge_play">Go to the contest</string>
+    <string name="badge_new">You earned a new badge</string>
+</resources>

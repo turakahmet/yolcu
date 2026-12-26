@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="badge_banner_margin">12dp</dimen>
+    <dimen name="badge_banner_max_width">440dp</dimen>
+    <dimen name="badge_banner_slide">40dp</dimen>
+</resources>

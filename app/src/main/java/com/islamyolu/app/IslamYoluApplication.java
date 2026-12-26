@@ -5,6 +5,7 @@ import android.content.Context;
 
 import androidx.annotation.NonNull;
 
+import com.islamyolu.app.Rozet.BadgeCelebration;
 import com.islamyolu.app.account.AccountService;
 import com.islamyolu.app.account.UserAccountRepository;
 import com.islamyolu.app.account.sync.AccountSyncScheduler;
@@ -37,12 +38,15 @@ public class IslamYoluApplication extends Application {
     private volatile AccountService accountService;
     private volatile PointsService pointsService;
     private volatile ZekatRepository zekatRepository;
+    private BadgeCelebration badgeCelebration;
 
     @Override
     public void onCreate() {
         super.onCreate();
         // Kullanıcının tema seçimi (Sistem/Açık/Koyu) ilk ekran çizilmeden uygulanır
         AppThemeManager.applySaved(this);
+        // Öndeki ekranı izlemesi gerektiğinden ilk ekrandan önce kurulur
+        badgeCelebration = new BadgeCelebration(this);
         // Haftalık vakit senkronizasyonu + açılışta tek seferlik kontrol (veri yeterliyse indirmez)
         PrayerTimesSyncScheduler.onAppStart(this);
         // Hava durumu saat başı arka planda yenilenir (internet varken)
@@ -54,6 +58,12 @@ public class IslamYoluApplication extends Application {
     @NonNull
     public static IslamYoluApplication from(@NonNull Context context) {
         return (IslamYoluApplication) context.getApplicationContext();
+    }
+
+    /** Kazanılan rozetin ekranda gösterimi. */
+    @NonNull
+    public BadgeCelebration getBadgeCelebration() {
+        return badgeCelebration;
     }
 
     @NonNull

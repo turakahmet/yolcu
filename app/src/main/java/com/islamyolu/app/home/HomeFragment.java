@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.islamyolu.app.R;
+import com.islamyolu.app.Rozet.BadgeGroup;
 import com.islamyolu.app.Service.NetworkServiceUtil;
 import com.islamyolu.app.databinding.FragmentHomeBinding;
 import com.islamyolu.app.points.PointsService;
@@ -28,6 +29,7 @@ public class HomeFragment extends Fragment {
     private static final String REQUEST_NETWORK = "contestNetwork";
     private static final String STATE_PENDING = "contestPending";
     private static final String TAG_SHEET = "contestSheet";
+    private static final String ARG_OPEN = "openGame";
     private static final int MIN_TWO_COLUMN_DP = 280;
     private static final int WIDE_DP = 600;
 
@@ -36,6 +38,14 @@ public class HomeFragment extends Fragment {
     /** İnternet olmadığı için açılamayan oyun; "Yeniden dene" bununla sürer */
     @Nullable
     private ContestGame pending;
+
+    /** Menüyle birlikte bu yarışmayı da açan bağımsız değişkenler */
+    @NonNull
+    public static Bundle openGame(@NonNull BadgeGroup group) {
+        Bundle args = new Bundle();
+        args.putString(ARG_OPEN, group.name());
+        return args;
+    }
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -84,6 +94,16 @@ public class HomeFragment extends Fragment {
     public void onResume() {
         super.onResume();
         adapter.refreshJoins();
+        openRequested();
+    }
+
+    /** Rozetten gelindiyse yarışma bir kez açılır; oyundan dönünce yinelenmez. */
+    private void openRequested() {
+        String game = getArguments() != null ? getArguments().getString(ARG_OPEN) : null;
+        if (game != null) {
+            getArguments().remove(ARG_OPEN);
+            play(ContestGame.of(BadgeGroup.valueOf(game)));
+        }
     }
 
     private void play(ContestGame game) {

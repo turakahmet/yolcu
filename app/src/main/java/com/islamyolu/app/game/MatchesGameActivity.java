@@ -204,7 +204,10 @@ public class MatchesGameActivity extends BaseGameActivity {
     }
 
     private void onAllMatched() {
-        badgeService.enableBadge(anyWrong ? BadgeType.ESMA_YARISMA_KAZANAN : BadgeType.ESMA_YARISMA_5);
+        badgeService.enableBadge(BadgeType.ESMA_YARISMA_KAZANAN);
+        if (!anyWrong) {
+            badgeService.enableBadge(BadgeType.ESMA_YARISMA_5);
+        }
         endGame(GameEndReason.WIN, null, null);
     }
 }

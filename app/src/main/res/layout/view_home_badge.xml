@@ -26,11 +26,8 @@
                 android:id="@+id/badgeIcon"
                 android:layout_width="104dp"
                 android:layout_height="104dp"
-                android:background="@drawable/bg_home_badge_ring"
                 android:importantForAccessibility="no"
-                android:padding="21dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/medal" />
+                android:scaleType="fitCenter" />
 
             <LinearLayout
                 android:layout_width="0dp"

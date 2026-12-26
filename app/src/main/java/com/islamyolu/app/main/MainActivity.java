@@ -276,7 +276,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         // Menüdeki puan, bakiye her değiştiğinde (oyun, eşitleme, giriş/çıkış) güncellenir
         pointsService.observeBalance().observe(this, balance ->
                 drawerHeader.setPoints(PointsFormat.format(balance != null ? balance : pointsService.balance())));
-        drawerHeader.setBadges(0, badgeService.getBadges().size());
+        drawerHeader.setBadges(0, BadgeService.total());
 
         // DrawerLayout'a DrawerListener ekleyin
         drawer.addDrawerListener(new DrawerLayout.DrawerListener() {
@@ -289,8 +289,8 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
             public void onDrawerOpened(@NonNull View drawerView) {
                 drawerHeader.refreshProfile();
                 drawerHeader.setPoints(PointsFormat.format(pointsService.balance()));
-                int badgeTotal = badgeService.getBadges().size();
-                ValueAnimator animator = ValueAnimator.ofInt(0, badgeService.getEnabledBadgeCount());
+                int badgeTotal = BadgeService.total();
+                ValueAnimator animator = ValueAnimator.ofInt(0, badgeService.earnedCount());
                 animator.setDuration(1000);
                 animator.addUpdateListener(animation -> {
                     // TextView'de sayıyı yavaş yavaş artırarak göster
@@ -303,7 +303,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
             public void onDrawerClosed(@NonNull View drawerView) {
                 // NavigationView kapandığında yapılacak işlemler
                 Log.d("MainActivity", "Navigation kapandı");
-                drawerHeader.setBadges(0, badgeService.getBadges().size());
+                drawerHeader.setBadges(0, BadgeService.total());
             }
 
             @Override

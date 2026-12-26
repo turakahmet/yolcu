@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rozetlerin yarışmaya göre renkleri; iki temada da aynıdır -->
+<resources>
+    <color name="badge_info_start">#43A047</color>
+    <color name="badge_info_end">#14532D</color>
+    <color name="badge_word_start">#26A0AD</color>
+    <color name="badge_word_end">#075B66</color>
+    <color name="badge_matches_start">#C98A2B</color>
+    <color name="badge_matches_end">#7A4A0C</color>
+    <color name="badge_kuran_start">#8E6BBF</color>
+    <color name="badge_kuran_end">#4B2E7E</color>
+    <color name="badge_siyer_start">#C65D75</color>
+    <color name="badge_siyer_end">#7D2A40</color>
+    <color name="badge_prophets_start">#4A7FD0</color>
+    <color name="badge_prophets_end">#1E3F7F</color>
+    <color name="badge_history_start">#C4733E</color>
+    <color name="badge_history_end">#74390F</color>
+    <color name="badge_locked">#E3E4DF</color>
+    <color name="badge_locked_symbol">#9A9E97</color>
+    <!-- Opak: yarı saydam olunca halkanın başında çizgi üst üste binip açık renkli nokta bırakıyor -->
+    <color name="badge_ring_track">#5C8A6E</color>
+</resources>

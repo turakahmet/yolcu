@@ -40,7 +40,7 @@ final class ContestLauncher {
     private static void open(Context context, ContestGame game, Intent intent) {
         SoundManager.from(context).play(AppSound.PLAY_GAME);
         int joins = AppPreferences.from(context).game().incrementJoinCount(game.countKey);
-        if (joins == ContestGame.BADGE_JOINS && game.badge != null) {
+        if (joins >= ContestGame.BADGE_JOINS && game.badge != null) {
             new BadgeService(context).enableBadge(game.badge);
         }
         context.startActivity(intent);

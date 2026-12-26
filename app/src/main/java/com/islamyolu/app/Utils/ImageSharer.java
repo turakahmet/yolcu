@@ -1,5 +1,6 @@
 package com.islamyolu.app.Utils;
 
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -62,6 +63,8 @@ public final class ImageSharer {
                 .setType("image/png")
                 .putExtra(Intent.EXTRA_STREAM, uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        // Okuma izni ancak ClipData ile paylaşım penceresine de geçer; yoksa önizleme çıkmıyor
+        send.setClipData(ClipData.newRawUri(null, uri));
         context.startActivity(Intent.createChooser(send, context.getString(R.string.ibadet_share)));
     }
 }

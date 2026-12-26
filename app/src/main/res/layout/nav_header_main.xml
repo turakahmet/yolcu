@@ -146,7 +146,7 @@
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/medal" />
+                    android:src="@drawable/ic_badge_medal" />
 
                 <LinearLayout style="@style/NavHeaderStatTexts">
 

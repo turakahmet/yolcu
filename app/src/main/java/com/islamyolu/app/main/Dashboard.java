@@ -47,7 +47,8 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.islamyolu.app.Entity.Hadis;
 import com.islamyolu.app.R;
-import com.islamyolu.app.Rozet.Badge;
+import com.islamyolu.app.Rozet.BadgeDrawable;
+import com.islamyolu.app.Rozet.BadgeType;
 import com.islamyolu.app.Service.BadgeService;
 import com.islamyolu.app.preferences.AppPreferences;
 import com.islamyolu.app.preferences.WeatherPreferences;
@@ -364,26 +365,24 @@ public class Dashboard extends Fragment {
         kBabyRefreshClick();
     }
 
-    /** Rozet kartı: listede kazanılmamış ilk rozet (sabit bir hedef) ve toplam ilerleme */
+    /** Rozet kartı: Rozetler ekranıyla aynı sıradaki hedef ve toplam ilerleme */
     private void initializeBadgeList() {
-        List<Badge> remaining = badgeService.getDisableBadges();
-        if (remaining.isEmpty()) {
+        BadgeType next = badgeService.nearest();
+        if (next == null) {
             // Kazanılmamış rozet kalmadı: boş/yer tutucu kart gösterme
             rozetBasari.setVisibility(View.GONE);
             return;
         }
-        Badge next = remaining.get(0);
-        badgeName.setText(next.getBadgeType().getLabel());
-        badgeDescription.setText(next.getBadgeType().getDescription());
-        badgeIcon.setImageResource(next.getBadgeType().getIconResId());
-        int total = badgeService.getBadges().size();
-        int earned = total - remaining.size();
+        badgeName.setText(next.fullName(requireContext()));
+        badgeDescription.setText(next.goal(requireContext(), false));
+        badgeIcon.setImageDrawable(new BadgeDrawable(requireContext(), next, true));
+        int total = BadgeService.total();
+        int earned = badgeService.earnedCount();
         badgeProgress.setMax(total);
         badgeProgress.setProgress(earned);
         badgeProgressText.setText(getString(R.string.home_badge_progress, earned, total));
         rozetBasari.setVisibility(View.VISIBLE);
     }
-
     private void initializeServices(Context context) {
         badgeService = new BadgeService(context);
     }

@@ -52,9 +52,6 @@
     <!-- Kısayol kartı gölgesi: panel iç boşluğu + kart kenar boşluğu gölgeye yer bırakır -->
     <dimen name="home_shortcut_elevation">6dp</dimen>
     <!-- Ana Sayfa rozet kartı -->
-    <dimen name="home_badge_icon">72dp</dimen>
-    <dimen name="home_badge_text">14sp</dimen>
-    <dimen name="home_badge_padding">16dp</dimen>
     <!-- Motifli cam panel köşe motifi (yükseklik; genişlik görsel oranından) ve tarih paneli -->
     <dimen name="home_glass_corner">96dp</dimen>
     <dimen name="home_glass_corner_small">46dp</dimen>

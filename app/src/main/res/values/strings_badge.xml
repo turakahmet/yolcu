@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_info_1">İslam Yolcusu</string>
+    <string name="badge_info_2">İlim Peşinde</string>
+    <string name="badge_info_3">Öncü</string>
+    <string name="badge_info_4">Salih Amel</string>
+    <string name="badge_info_5">Hidayet Yolu</string>
+    <string name="badge_info_win">Hidayet</string>
+    <string name="badge_word_1">Tevhid Yolcusu</string>
+    <string name="badge_word_2">İlim Sevdalısı</string>
+    <string name="badge_word_3">Fayda Peşinde</string>
+    <string name="badge_word_4">İhsan</string>
+    <string name="badge_word_5">Takva Yolcusu</string>
+    <string name="badge_word_win">Sabırla Başarı</string>
+    <string name="badge_esma_1">Şükredenler</string>
+    <string name="badge_esma_2">Feyz ve Bereket</string>
+    <string name="badge_esma_3">Nur Yolu</string>
+    <string name="badge_esma_4">Hakkın Yolunda</string>
+    <string name="badge_esma_5">Tefekkür</string>
+    <string name="badge_esma_win">Zikr Yolu</string>
+    <string name="badge_kuran_1">İrfan Yolcusu</string>
+    <string name="badge_kuran_2">Takva</string>
+    <string name="badge_kuran_3">Kalp Anahtarı</string>
+    <string name="badge_siyer_1">Darü’l-Erkam</string>
+    <string name="badge_siyer_2">Veda Hutbesi</string>
+    <string name="badge_siyer_3">Ashab-ı Suffa</string>
+    <string name="badge_prophets_1">Tufan Bilgini</string>
+    <string name="badge_prophets_2">Ahir Zaman</string>
+    <string name="badge_prophets_3">Nebilerin İzinde</string>
+    <string name="badge_history_1">Suffa Talebesi</string>
+    <string name="badge_history_2">Kufe Bilgini</string>
+    <string name="badge_history_3">Asr-ı Saadet</string>
+
+    <!-- Rozetin hedefi: önce kazanılmamış, sonra kazanılmış hâli; %1$s yarışmanın adı -->
+    <string-array name="badge_goal_first_three">
+        <item>“%1$s” yarışmasında ilk 3 soruyu doğru yanıtla.</item>
+        <item>“%1$s” yarışmasında ilk 3 soruyu doğru yanıtladın.</item>
+    </string-array>
+    <string-array name="badge_goal_question_10">
+        <item>“%1$s” yarışmasında 10 soruyu doğru yanıtla.</item>
+        <item>“%1$s” yarışmasında 10 soruyu doğru yanıtladın.</item>
+    </string-array>
+    <string-array name="badge_goal_fast">
+        <item>“%1$s” yarışmasında en az 20 saniye kala bütün soruları doğru yanıtla.</item>
+        <item>“%1$s” yarışmasında en az 20 saniye kala bütün soruları doğru yanıtladın.</item>
+    </string-array>
+    <string-array name="badge_goal_no_joker">
+        <item>“%1$s” yarışmasında joker kullanmadan bütün soruları doğru yanıtla.</item>
+        <item>“%1$s” yarışmasında joker kullanmadan bütün soruları doğru yanıtladın.</item>
+    </string-array>
+    <string-array name="badge_goal_all">
+        <item>“%1$s” yarışmasında bütün soruları doğru yanıtla.</item>
+        <item>“%1$s” yarışmasında bütün soruları doğru yanıtladın.</item>
+    </string-array>
+    <string-array name="badge_goal_no_letter">
+        <item>“%1$s” yarışmasında harf almadan bir soruyu doğru yanıtla.</item>
+        <item>“%1$s” yarışmasında harf almadan bir soruyu doğru yanıtladın.</item>
+    </string-array>
+    <string-array name="badge_goal_match_33">
+        <item>“%1$s” yarışmasında 33 doğru eşleştirme yap.</item>
+        <item>“%1$s” yarışmasında 33 doğru eşleştirme yaptın.</item>
+    </string-array>
+    <string-array name="badge_goal_match_66">
+        <item>“%1$s” yarışmasında 66 doğru eşleştirme yap.</item>
+        <item>“%1$s” yarışmasında 66 doğru eşleştirme yaptın.</item>
+    </string-array>
+    <string-array name="badge_goal_match_99">
+        <item>“%1$s” yarışmasında 99 doğru eşleştirme yap.</item>
+        <item>“%1$s” yarışmasında 99 doğru eşleştirme yaptın.</item>
+    </string-array>
+    <string-array name="badge_goal_match_50_flawless">
+        <item>“%1$s” yarışmasında hiç yanılmadan 50 eşleştirme yap.</item>
+        <item>“%1$s” yarışmasında hiç yanılmadan 50 eşleştirme yaptın.</item>
+    </string-array>
+    <string-array name="badge_goal_match_flawless">
+        <item>“%1$s” yarışmasında hiç yanılmadan bütün isimleri eşleştir.</item>
+        <item>“%1$s” yarışmasında hiç yanılmadan bütün isimleri eşleştirdin.</item>
+    </string-array>
+    <string-array name="badge_goal_match_all">
+        <item>“%1$s” yarışmasında bütün isimleri eşleştir.</item>
+        <item>“%1$s” yarışmasında bütün isimleri eşleştirdin.</item>
+    </string-array>
+    <string-array name="badge_goal_normal">
+        <item>“%1$s” yarışmasında Normal seviyede 10 soruyu doğru yanıtla.</item>
+        <item>“%1$s” yarışmasında Normal seviyede 10 soruyu doğru yanıtladın.</item>
+    </string-array>
+    <string-array name="badge_goal_hard">
+        <item>“%1$s” yarışmasında Zor seviyede 10 soruyu doğru yanıtla.</item>
+        <item>“%1$s” yarışmasında Zor seviyede 10 soruyu doğru yanıtladın.</item>
+    </string-array>
+    <string-array name="badge_goal_joins">
+        <item>“%1$s” yarışmasına 10 defa katıl.</item>
+        <item>“%1$s” yarışmasına 10 defa katıldın.</item>
+    </string-array>
+
+    <string name="badge_full_name">%1$s Rozeti</string>
+    <string name="badge_total">/ %1$d</string>
+    <string name="badge_section_count">%1$d / %2$d</string>
+    <plurals name="badge_earned_count">
+        <item quantity="one">%1$d rozet kazandın</item>
+        <item quantity="other">%1$d rozet kazandın</item>
+    </plurals>
+    <string name="badge_none_earned">Henüz rozetin yok</string>
+    <string name="badge_all_earned">Bütün rozetleri kazandın</string>
+    <string name="badge_all_earned_text">Tebrikler! Kazanılacak rozet kalmadı.</string>
+    <string name="badge_next_goal">Sıradaki hedefin: %1$s\n%2$s</string>
+    <plurals name="badge_joins_left">
+        <item quantity="one">%1$d katılım kaldı</item>
+        <item quantity="other">%1$d katılım kaldı</item>
+    </plurals>
+    <string name="badge_filter_all">Tümü</string>
+    <string name="badge_filter_earned">Kazandıklarım</string>
+    <string name="badge_filter_remaining">Kalanlar</string>
+    <string name="badge_empty_earned">Henüz rozet kazanmadın. Bir yarışmaya katıl, ilk rozetini al.</string>
+    <string name="badge_empty_remaining">Bütün rozetleri kazandın.</string>
+    <string name="badge_tile_earned">%1$s, kazanıldı</string>
+    <string name="badge_tile_locked">%1$s, henüz kazanılmadı</string>
+    <string name="badge_earned_label">Kazandın</string>
+    <string name="badge_progress">İlerleme</string>
+    <string name="badge_play">Yarışmaya git</string>
+    <string name="badge_new">Yeni rozet kazandın</string>
+</resources>

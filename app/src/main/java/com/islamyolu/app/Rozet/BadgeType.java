@@ -1,64 +1,76 @@
 package com.islamyolu.app.Rozet;
 
+import android.content.Context;
+
+import androidx.annotation.ArrayRes;
+import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
+
 import com.islamyolu.app.R;
+import com.islamyolu.app.home.ContestGame;
 
+/** Rozetler. Kazanılanlar enum adıyla saklanır; adlar değişirse kullanıcının rozeti kaybolur. */
 public enum BadgeType {
-    BILGI_YARISMA_1("İslam Yolcusu Rozeti", "'Kim hidayete erişmek ister?' yarışmasında ilk 3 soruyu tamamla", R.drawable.medal),
-    BILGI_YARISMA_2("İlim Peşinde Rozeti", "'Kim hidayete erişmek ister?' yarışmasında 10. soruya ulaş", R.drawable.medal),
-    BILGI_YARISMA_3("Öncü Rozeti", "'Kim hidayete erişmek ister?' yarışmasında, 20 saniyeden önce tüm soruları doğru yanıtla", R.drawable.medal),
-    BILGI_YARISMA_4("Salih Amel Rozeti", "'Kim hidayete erişmek ister?' yarışmasında, Joker kullanmadan tüm soruları doğru yanıtla", R.drawable.medal),
-    BILGI_YARISMA_5("Hidayet Yolu Rozeti", "10 defa 'Kim hidayete erişmek ister?' yarışmasına katıl", R.drawable.medal),
-    BILGI_YARISMA_KAZANAN("Hidayet Rozeti", "'Kim hidayete erişmek ister?' yarışmasında tüm soruları doğru yanıtla", R.drawable.medal),
-    KELIME_YARISMA_1("Tevhid Yolcusu Rozeti", "'Kelime-i Hikmet' yarışmasında harf almadan soru yanıtla", R.drawable.medal_2),
-    KELIME_YARISMA_2("İlim Sevdalısı Rozeti", "'Kelime-i Hikmet' yarışmasında 10. soruya ulaş", R.drawable.medal_2),
-    KELIME_YARISMA_3("Fayda Peşinde Rozeti", "'Kelime-i Hikmet' yarışmasında, 20 saniyeden önce tüm soruları doğru yanıtla", R.drawable.medal_2),
-    KELIME_YARISMA_4("İhsan Rozeti", "'Kelime-i Hikmet' yarışmasında, Joker kullanmadan tüm soruları doğru yanıtla", R.drawable.medal_2),
-    KELIME_YARISMA_5("Takva Yolcusu Rozeti", "10 defa 'Kelime-i Hikmet' yarışmasına katıl", R.drawable.medal_2),
-    KELIME_YARISMA_KAZANAN("Sabırla Başarı Rozeti", "'Kelime-i Hikmet' yarışmasında tüm soruları doğru yanıtla", R.drawable.medal_2),
-    ESMA_YARISMA_1("Şükredenler Rozeti", "'Esma-i Hüsna Keşfi' yarışmasında 33 adet doğru yanıt ver", R.drawable.medal_3),
-    ESMA_YARISMA_2("Feyz ve Bereket Rozeti", "'Esma-i Hüsna Keşfi' yarışmasında 66 adet doğru yanıt ver", R.drawable.medal_3),
-    ESMA_YARISMA_3("Nur Yolu Rozeti", "'Esma-i Hüsna Keşfi' yarışmasında 99 adet doğru yanıt ver", R.drawable.medal_3),
-    ESMA_YARISMA_4("Hakkın Yolunda Rozeti", "'Esma-i Hüsna Keşfi' yarışmasında yanlış eşleştirmeden 50 adet doğru yanıt ver", R.drawable.medal_3),
-    ESMA_YARISMA_5("Tefekkür Rozeti", "'Esma-i Hüsna Keşfi' yarışmasında yanlış eşleştirmeden tüm eşleştirmeleri doğru yanıtla", R.drawable.medal_3),
-    ESMA_YARISMA_KAZANAN("Zikr Yolu Rozeti", "'Kelime-i Hikmet' yarışmasında tüm eşleştirmeleri doğru yanıtla", R.drawable.medal_3),
-    KURAN_YARISMA_1("İrfan Yolcusu Rozeti", "'Kur-an Yolculuğu' yarışmasında Normal seviyede 10 adet doğru yanıt ver", R.drawable.medal_4),
-    KURAN_YARISMA_2("Takva Rozeti", "'Kur-an Yolculuğu' yarışmasında Zor seviyede 10 adet doğru yanıt ver", R.drawable.medal_4),
-    KURAN_YARISMA_3("Kalp Anahtarı Rozeti", "10 defa 'Kur-an Yolculuğu' yarışmasına katıl", R.drawable.medal_4),
+    BILGI_YARISMA_1(BadgeGroup.INFO, BadgeSymbol.FLAG, R.string.badge_info_1, R.array.badge_goal_first_three),
+    BILGI_YARISMA_2(BadgeGroup.INFO, BadgeSymbol.N10, R.string.badge_info_2, R.array.badge_goal_question_10),
+    BILGI_YARISMA_3(BadgeGroup.INFO, BadgeSymbol.BOLT, R.string.badge_info_3, R.array.badge_goal_fast),
+    BILGI_YARISMA_4(BadgeGroup.INFO, BadgeSymbol.SHIELD, R.string.badge_info_4, R.array.badge_goal_no_joker),
+    BILGI_YARISMA_5(BadgeGroup.INFO, BadgeSymbol.JOINS, R.string.badge_info_5, R.array.badge_goal_joins),
+    BILGI_YARISMA_KAZANAN(BadgeGroup.INFO, BadgeSymbol.CUP, R.string.badge_info_win, R.array.badge_goal_all),
+    KELIME_YARISMA_1(BadgeGroup.WORD, BadgeSymbol.LETTER, R.string.badge_word_1, R.array.badge_goal_no_letter),
+    KELIME_YARISMA_2(BadgeGroup.WORD, BadgeSymbol.N10, R.string.badge_word_2, R.array.badge_goal_question_10),
+    KELIME_YARISMA_3(BadgeGroup.WORD, BadgeSymbol.BOLT, R.string.badge_word_3, R.array.badge_goal_fast),
+    KELIME_YARISMA_4(BadgeGroup.WORD, BadgeSymbol.SHIELD, R.string.badge_word_4, R.array.badge_goal_no_joker),
+    KELIME_YARISMA_5(BadgeGroup.WORD, BadgeSymbol.JOINS, R.string.badge_word_5, R.array.badge_goal_joins),
+    KELIME_YARISMA_KAZANAN(BadgeGroup.WORD, BadgeSymbol.CUP, R.string.badge_word_win, R.array.badge_goal_all),
+    ESMA_YARISMA_1(BadgeGroup.MATCHES, BadgeSymbol.N33, R.string.badge_esma_1, R.array.badge_goal_match_33),
+    ESMA_YARISMA_2(BadgeGroup.MATCHES, BadgeSymbol.N66, R.string.badge_esma_2, R.array.badge_goal_match_66),
+    ESMA_YARISMA_3(BadgeGroup.MATCHES, BadgeSymbol.N99, R.string.badge_esma_3, R.array.badge_goal_match_99),
+    ESMA_YARISMA_4(BadgeGroup.MATCHES, BadgeSymbol.N50, R.string.badge_esma_4, R.array.badge_goal_match_50_flawless),
+    ESMA_YARISMA_5(BadgeGroup.MATCHES, BadgeSymbol.SHIELD, R.string.badge_esma_5, R.array.badge_goal_match_flawless),
+    ESMA_YARISMA_KAZANAN(BadgeGroup.MATCHES, BadgeSymbol.CUP, R.string.badge_esma_win, R.array.badge_goal_match_all),
+    KURAN_YARISMA_1(BadgeGroup.KURAN, BadgeSymbol.STAR, R.string.badge_kuran_1, R.array.badge_goal_normal),
+    KURAN_YARISMA_2(BadgeGroup.KURAN, BadgeSymbol.TWO_STARS, R.string.badge_kuran_2, R.array.badge_goal_hard),
+    KURAN_YARISMA_3(BadgeGroup.KURAN, BadgeSymbol.JOINS, R.string.badge_kuran_3, R.array.badge_goal_joins),
+    SIYER_YARISMA_1(BadgeGroup.SIYER, BadgeSymbol.STAR, R.string.badge_siyer_1, R.array.badge_goal_normal),
+    SIYER_YARISMA_2(BadgeGroup.SIYER, BadgeSymbol.TWO_STARS, R.string.badge_siyer_2, R.array.badge_goal_hard),
+    SIYER_YARISMA_3(BadgeGroup.SIYER, BadgeSymbol.JOINS, R.string.badge_siyer_3, R.array.badge_goal_joins),
+    PEYGAMBERLER_YARISMA_1(BadgeGroup.PROPHETS, BadgeSymbol.STAR, R.string.badge_prophets_1, R.array.badge_goal_normal),
+    PEYGAMBERLER_YARISMA_2(BadgeGroup.PROPHETS, BadgeSymbol.TWO_STARS, R.string.badge_prophets_2, R.array.badge_goal_hard),
+    PEYGAMBERLER_YARISMA_3(BadgeGroup.PROPHETS, BadgeSymbol.JOINS, R.string.badge_prophets_3, R.array.badge_goal_joins),
+    ISLAMTARIHI_YARISMA_1(BadgeGroup.HISTORY, BadgeSymbol.STAR, R.string.badge_history_1, R.array.badge_goal_normal),
+    ISLAMTARIHI_YARISMA_2(BadgeGroup.HISTORY, BadgeSymbol.TWO_STARS, R.string.badge_history_2, R.array.badge_goal_hard),
+    ISLAMTARIHI_YARISMA_3(BadgeGroup.HISTORY, BadgeSymbol.JOINS, R.string.badge_history_3, R.array.badge_goal_joins);
 
-    SIYER_YARISMA_1("Darü’l-Erkam Rozeti", "'Siyer-i Nebi' yarışmasında Normal seviyede 10 adet doğru yanıt ver", R.drawable.medal_5),
-    SIYER_YARISMA_2("Veda Hutbesi Rozeti", "'Siyer-i Nebi' yarışmasında Zor seviyede 10 adet doğru yanıt ver", R.drawable.medal_5),
-    SIYER_YARISMA_3("Ashab-ı Suffa Rozeti ", "10 defa 'Siyer-i Nebi' yarışmasına katıl", R.drawable.medal_5),
+    public final BadgeGroup group;
+    final BadgeSymbol symbol;
+    /** Kısa ad ("Hidayet"); tam ad için {@link #fullName} */
+    @StringRes
+    final int shortName;
+    /** İki hâli var: kazanılmamış, kazanılmış */
+    @ArrayRes
+    private final int goal;
 
-    PEYGAMBERLER_YARISMA_1("Tufan Bilgini Rozeti", "'Peygamberler Tarihi' yarışmasında Normal seviyede 10 adet doğru yanıt ver", R.drawable.medal_6),
-    PEYGAMBERLER_YARISMA_2("Ahir Zaman Rozeti", "'Peygamberler Tarihi' yarışmasında Zor seviyede 10 adet doğru yanıt ver", R.drawable.medal_6),
-    PEYGAMBERLER_YARISMA_3("Nebilerin İzinde Rozeti", "10 defa 'Peygamberler Tarihi' yarışmasına katıl", R.drawable.medal_6),
-
-    ISLAMTARIHI_YARISMA_1("Suffa Talebesi Rozeti", "'İslam Tarihi' yarışmasında Normal seviyede 10 adet doğru yanıt ver", R.drawable.medal_7),
-    ISLAMTARIHI_YARISMA_2("Kufe Bilgini Rozeti", "'İslam Tarihi' yarışmasında Zor seviyede 10 adet doğru yanıt ver", R.drawable.medal_7),
-    ISLAMTARIHI_YARISMA_3("Asr-ı Saadet Rozeti", "10 defa 'İslam Tarihi' yarışmasına katıl", R.drawable.medal_7);
-
-    // Diğer rozetler
-
-    private final String label;
-    private final String description;
-    private final int iconResId;
-
-    BadgeType(String label, String description, int iconResId) {
-        this.label = label;
-        this.description = description;
-        this.iconResId = iconResId;
+    BadgeType(BadgeGroup group, BadgeSymbol symbol, @StringRes int shortName, @ArrayRes int goal) {
+        this.group = group;
+        this.symbol = symbol;
+        this.shortName = shortName;
+        this.goal = goal;
     }
 
-    public String getLabel() {
-        return label;
+    /** Yarışmaya katılım sayısıyla kazanılır; yalnızca bunların ara ilerlemesi bilinir. */
+    boolean countsJoins() {
+        return symbol == BadgeSymbol.JOINS;
     }
 
-    public String getDescription() {
-        return description;
+    @NonNull
+    public String fullName(@NonNull Context context) {
+        return context.getString(R.string.badge_full_name, context.getString(shortName));
     }
 
-    public int getIconResId() {
-        return iconResId;
+    @NonNull
+    public String goal(@NonNull Context context, boolean earned) {
+        return String.format(context.getResources().getStringArray(goal)[earned ? 1 : 0],
+                context.getString(ContestGame.of(group).title));
     }
 }
-

@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="museum_intro">The sacred relics and their stories. Tap a piece to see it.</string>
+    <string name="museum_mushaf">Copies of the Noble Quran</string>
+    <string name="museum_hirka">The Blessed Mantle</string>
+    <string name="museum_sakal">The Blessed Beard</string>
+    <string name="museum_kisve">The Kiswah of the Kaaba</string>
+    <string name="museum_kilic">The Prophet\'s Sword and Bow</string>
+    <string name="museum_kadem">The Blessed Footprint</string>
+    <string name="museum_nal">The Blessed Sandal</string>
+    <string name="museum_sancak">The Blessed Banner</string>
+    <string name="museum_ev">The Prophet\'s House</string>
+    <string name="museum_image_description">%1$s, image %2$d of %3$d</string>
+    <string name="museum_counter">%1$d / %2$d</string>
+    <string name="museum_previous">‹ Previous</string>
+    <string name="museum_next">Next ›</string>
+    <string name="museum_share">Share</string>
+    <string name="museum_close">Close</string>
     <string name="museum_zoom_hint">Pinch to zoom in</string>
     <plurals name="museum_images">
         <item quantity="one">%d image</item>
