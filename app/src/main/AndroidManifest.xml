@@ -114,7 +114,11 @@
             android:label="@string/menu_muze"
             android:theme="@style/Theme.Yolcu.NoActionBar" />
         <activity android:name=".feedback.FeedbackActivity" />
-        <activity android:name=".feedback.PrivacyActivity" />
+        <activity
+            android:name=".feedback.PrivacyActivity"
+            android:exported="false"
+            android:label="@string/privacy_header"
+            android:theme="@style/Theme.Yolcu.NoActionBar" />
         <activity android:name=".feedback.BilgilendirmeActivity" />
         <activity
             android:name=".main.SettingsActivity"

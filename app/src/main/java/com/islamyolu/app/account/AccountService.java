@@ -18,8 +18,12 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.FirebaseNetworkException;
+import com.google.firebase.auth.AdditionalUserInfo;
 import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -253,38 +257,108 @@ public final class AccountService {
             Log.e(TAG, "Giriş tamamlanamadı", e);
             // Firestore'a yazılamadıysa yarım oturum bırakılmaz
             FirebaseAuth.getInstance().signOut();
-            return isNetworkError(e) ? AccountError.NO_NETWORK : AccountError.GENERIC;
+            return networkOrGeneric(e);
         }
     }
 
     @WorkerThread
     @Nullable
     private AccountError deleteBlocking(@NonNull String idToken) {
+        String localUid = repository.current().getFirebaseUid();
+        if (localUid == null) {
+            return AccountError.GENERIC;
+        }
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null) {
-            // Oturum zaten yok: cihazı misafire döndürmek yeterli
-            becomeGuest();
-            return null;
+        if (user != null && !localUid.equals(user.getUid())) {
+            // Yarım kalmış başka bir oturum: bu cihazdaki hesap yerine o hesap silinmesin
+            FirebaseAuth.getInstance().signOut();
+            user = null;
+        }
+        AuthCredential credential = GoogleAuthProvider.getCredential(idToken, null);
+        AccountError error = user != null ? reauthenticate(user, credential)
+                : reopenSession(credential, localUid);
+        if (error != null) {
+            return error;
+        }
+        user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || !localUid.equals(user.getUid())) {
+            return AccountError.GENERIC;
         }
         try {
-            AuthCredential credential = GoogleAuthProvider.getCredential(idToken, null);
-            awaitAuth(user.reauthenticate(credential));
             AccountSyncScheduler.cancel(app);
-            store().delete(user.getUid());
+            store().delete(localUid);
             awaitAuth(user.delete());
         } catch (CloudAccountStore.CloudException | AuthException e) {
             Log.e(TAG, "Hesap silinemedi", e);
-            if (e.getCause() instanceof com.google.firebase.auth.FirebaseAuthInvalidUserException
-                    || e.getCause() instanceof com.google.firebase.auth.FirebaseAuthInvalidCredentialsException) {
-                // Doğrulamada oturumdakinden farklı bir Google hesabı seçildi
-                return AccountError.WRONG_ACCOUNT;
-            }
-            return isNetworkError(e) ? AccountError.NO_NETWORK : AccountError.GENERIC;
+            return networkOrGeneric(e);
         }
         FirebaseAuth.getInstance().signOut();
         becomeGuest();
         main.post(() -> google().clearState(app));
         return null;
+    }
+
+    /** Açık oturumu silme öncesi yeniden doğrular; sorun yoksa null döner. */
+    @WorkerThread
+    @Nullable
+    private static AccountError reauthenticate(@NonNull FirebaseUser user,
+                                               @NonNull AuthCredential credential) {
+        try {
+            awaitAuth(user.reauthenticate(credential));
+            return null;
+        } catch (AuthException e) {
+            Log.e(TAG, "Hesap yeniden doğrulanamadı", e);
+            if (e.getCause() instanceof FirebaseAuthInvalidUserException
+                    && "ERROR_USER_NOT_FOUND".equals(
+                    ((FirebaseAuthInvalidUserException) e.getCause()).getErrorCode())) {
+                // Hesap başka bir cihazdan silinmiş olabilir
+                return AccountError.ACCOUNT_NOT_FOUND;
+            }
+            if (e.getCause() instanceof FirebaseAuthInvalidCredentialsException) {
+                // Doğrulamada oturumdakinden farklı bir Google hesabı seçildi
+                return AccountError.WRONG_ACCOUNT;
+            }
+            return networkOrGeneric(e);
+        }
+    }
+
+    /**
+     * Cihazda hesap görünüyor ama oturum düşmüşse yeniden açar; açılmadan bulut silinemez.
+     * Seçilen Google hesabı cihazdaki hesap değilse oturum kapatılır ve hata döner.
+     */
+    @WorkerThread
+    @Nullable
+    private static AccountError reopenSession(@NonNull AuthCredential credential,
+                                              @NonNull String localUid) {
+        AuthResult result;
+        try {
+            result = awaitAuth(FirebaseAuth.getInstance().signInWithCredential(credential));
+        } catch (AuthException e) {
+            Log.e(TAG, "Silme için oturum açılamadı", e);
+            FirebaseAuth.getInstance().signOut();
+            return networkOrGeneric(e);
+        }
+        FirebaseUser user = result.getUser();
+        if (user != null && localUid.equals(user.getUid())) {
+            return null;
+        }
+        AdditionalUserInfo info = result.getAdditionalUserInfo();
+        boolean created = user != null && info != null && info.isNewUser();
+        if (created) {
+            // Bu giriş yeni bir Firebase kaydı açtı; boş kayıt geride bırakılmaz
+            try {
+                awaitAuth(user.delete());
+            } catch (AuthException e) {
+                Log.w(TAG, "Yeni açılan boş kayıt silinemedi", e);
+            }
+        }
+        FirebaseAuth.getInstance().signOut();
+        return created ? AccountError.ACCOUNT_NOT_FOUND : AccountError.WRONG_ACCOUNT;
+    }
+
+    @NonNull
+    private static AccountError networkOrGeneric(@NonNull Throwable e) {
+        return isNetworkError(e) ? AccountError.NO_NETWORK : AccountError.GENERIC;
     }
 
     /** Puan ve ad hesaba aittir; cihazda kalıp sonraki hesaba geçmez. Profil resmi cihazda kalır. */

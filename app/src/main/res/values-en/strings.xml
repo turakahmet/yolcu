@@ -368,7 +368,7 @@
     <string name="account_points_value">%1$,d</string>
     <string name="account_points_synced">%1$,d · Synced</string>
     <string name="account_points_pending">%1$,d · Waiting to sync</string>
-    <string name="account_info_guest">If you sign in with Google, your in-app name and points are saved to the cloud and can be used on other devices too. If your account already has a name, it is used on this device. A new account starts with 1000 points; guest points are not transferred. Only your in-app username and points are stored in the cloud.</string>
+    <string name="account_info_guest">If you sign in with Google, your in-app name and points are saved to the cloud and can be used on other devices too. If your account already has a name, it is used on this device. A new account starts with 1000 points; guest points are not transferred. Your in-app username and points are stored in the cloud; for sign-in, your Google account email address and basic profile details are also stored in Google Firebase.</string>
     <string name="account_info_signed_in">Your name and points sync automatically when you are online. If you sign out, this device becomes a new guest with 1000 points; your account name and points stay in the cloud.</string>
     <string name="account_unavailable">Sign-in is not available because Google Play services are missing on this device. The app works fully as a guest.</string>
     <string name="account_progress_description">In progress</string>
@@ -390,6 +390,7 @@
     <string name="account_error_no_google_account">No Google account found on this device. Add a Google account in your phone settings and try again.</string>
     <string name="account_error_generic">The operation could not be completed. Please try again later.</string>
     <string name="account_error_wrong_account">The selected Google account does not match the signed-in account. Choose the account you signed in with and try again.</string>
+    <string name="account_error_not_found">No account was found for this Google account. It may already have been deleted, or a different account was chosen. Choose the right account, or sign out to clear this device.</string>
     <string name="account_cloud_default_username">User</string>
 
     <!-- ===== Oyun ekranları (ortak) ===== -->
