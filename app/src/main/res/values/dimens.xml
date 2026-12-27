@@ -5,4 +5,6 @@
     <dimen name="city_selection_list_padding">12dp</dimen>
     <!-- Oyun ekranlarında geniş pencerede içerik en çok bu genişliğe açılır -->
     <dimen name="game_content_max_width">680dp</dimen>
+    <!-- Tanıtım görseli; kısa pencerede küçük (values-h600dp'de büyük) -->
+    <dimen name="intro_image_height">160dp</dimen>
 </resources>

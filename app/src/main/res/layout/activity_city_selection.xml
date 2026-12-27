@@ -11,6 +11,21 @@
     android:orientation="vertical"
     tools:context=".prayertimes.ui.CitySelectionActivity">
 
+    <!-- Yalnızca ilk şehir seçiminde görünür -->
+    <TextView
+        android:id="@+id/welcomeText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/city_selection_side_margin"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="@dimen/city_selection_side_margin"
+        android:lineSpacingMultiplier="1.15"
+        android:text="@string/city_selection_welcome"
+        android:textColor="@color/color_text_secondary"
+        android:textSize="15sp"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
     <!-- Adım göstergesi; tamamlanan adıma dokunulunca o adıma dönülür -->
     <LinearLayout
         android:id="@+id/steps"

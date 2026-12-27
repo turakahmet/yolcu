@@ -55,18 +55,13 @@ import com.islamyolu.app.sound.SoundManager;
 import com.islamyolu.app.VakitApi.DailyPrayerWorkerReceiver;
 import com.islamyolu.app.databinding.ActivityMainBinding;
 import com.islamyolu.app.monthlyCalender.MonthlyPrayerActivity;
-import com.islamyolu.app.prayertimes.LegacyCityMigration;
 import com.islamyolu.app.prayertimes.PrayerSlot;
-import com.islamyolu.app.prayertimes.PrayerSyncResult;
-import com.islamyolu.app.prayertimes.ui.CitySelectionActivity;
 import com.islamyolu.app.prayertimes.ui.PrayerTimesPanel;
 import com.islamyolu.app.prayertimes.ui.PrayerTimesViewModel;
 import com.islamyolu.app.profile.Avatar;
 import com.islamyolu.app.weather.WeatherUpdateScheduler;
 
 import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity implements ProfilePictureDialogFragment.ProfilePictureDialogListener {
 
@@ -114,8 +109,25 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     private HomeDatePanel datePanel;
     @Nullable private PrayerTimesViewModel.State prayerState;
     private boolean alarmsScheduled;
-    private boolean legacyMigrationChecked;
-    private final ExecutorService background = Executors.newSingleThreadExecutor();
+
+    /** Açılış adımları: şehir seçimi → Google ile giriş önerisi → izinler */
+    private final StartupSteps startupSteps = new StartupSteps(this, new StartupSteps.Host() {
+        @Override
+        public void onCityReady() {
+            prayerTimesViewModel.refresh(MAIN_SCREEN_DAYS_AHEAD);
+        }
+
+        @Override
+        public void onSignedIn() {
+            drawerHeader.refreshProfile();
+        }
+
+        @Override
+        public void onStartupDone() {
+            // İzin yoksa istenir; konum kapalıysa pencere gösterilmez, son kayıtlı konum kullanılır
+            locationAccess.requestSingleLocation(false);
+        }
+    });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -153,11 +165,6 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
                 alarmsScheduled = true;
                 setupPrayerAlarms();
             }
-            // Önceki sürümden gelen kullanıcı: kayıtlı il yeni şehir yapısına bir kez taşınır (onayla)
-            if (state.status == PrayerTimesViewModel.Status.NO_CITY && !legacyMigrationChecked) {
-                legacyMigrationChecked = true;
-                offerLegacyMigration();
-            }
         });
 
         // Yenile: şehir seçilmemişse seçim ekranı, vakitler güncel değilse indirme yeniden denenir
@@ -178,12 +185,15 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         });
 
 
-        // Açılışta: izin yoksa istenir; konum kapalıysa pencere gösterilmez, son kayıtlı konum kullanılır
-        if (savedInstanceState == null) {
-            locationAccess.requestSingleLocation(false);
-        }
-
         remain_time_layout.setOnClickListener(v -> openMonthlyPrayers());
+
+        startupSteps.begin(savedInstanceState);
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        startupSteps.saveState(outState);
     }
 
     /** Aylık vakit takvimi (sayaç ve Ana Sayfa'daki Vakitler kısayolu); şehir yoksa önce şehir seçilir. */
@@ -226,7 +236,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
     }
 
     private void openCitySelection() {
-        startActivity(new Intent(this, CitySelectionActivity.class));
+        startupSteps.openCitySelection();
     }
 
 
@@ -409,50 +419,6 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
                 });
     }
 
-    /** Eski il kaydı varsa il merkezinin vakitlerini önerir; eşleşmez veya internet yoksa sessiz kalır. */
-    private void offerLegacyMigration() {
-        background.execute(() -> {
-            LegacyCityMigration.Offer offer = LegacyCityMigration.findOffer(getApplicationContext());
-            if (offer != null) {
-                runOnUiThread(() -> showLegacyMigrationDialog(offer));
-            }
-        });
-    }
-
-    private void showLegacyMigrationDialog(LegacyCityMigration.Offer offer) {
-        if (isFinishing() || isDestroyed()) {
-            return;
-        }
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.legacy_migration_title)
-                .setMessage(getString(R.string.legacy_migration_message, offer.legacyName, offer.selection.getCityName()))
-                .setCancelable(false)
-                .setPositiveButton(R.string.legacy_migration_yes, (d, w) -> acceptLegacyMigration(offer))
-                .setNegativeButton(R.string.legacy_migration_other, (d, w) -> {
-                    LegacyCityMigration.decline(getApplicationContext());
-                    openCitySelection();
-                })
-                .show();
-    }
-
-    private void acceptLegacyMigration(LegacyCityMigration.Offer offer) {
-        Toast.makeText(this, getString(R.string.city_selection_downloading, offer.selection.getCityName()),
-                Toast.LENGTH_SHORT).show();
-        background.execute(() -> {
-            PrayerSyncResult result = LegacyCityMigration.accept(getApplicationContext(), offer);
-            runOnUiThread(() -> {
-                if (isFinishing() || isDestroyed()) return;
-                if (result.isSuccess()) {
-                    prayerTimesViewModel.refresh(MAIN_SCREEN_DAYS_AHEAD);
-                } else {
-                    // İndirilemedi (internet/sunucu): taşıma durumu yazılmadı, sonraki açılışta yeniden sorulur
-                    Toast.makeText(this, R.string.legacy_migration_failed, Toast.LENGTH_LONG).show();
-                    openCitySelection();
-                }
-            });
-        });
-    }
-
     /** Açılışta bir kez: ezan/bildirim alarmları Room'daki bugünün vakitleriyle kurulur. */
     private void setupPrayerAlarms() {
         sendBroadcast(new Intent(this, DailyPrayerWorkerReceiver.class));
@@ -590,7 +556,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
 
     @Override
     protected void onDestroy() {
-        background.shutdown();
+        startupSteps.destroy();
         super.onDestroy();
         Log.d("Lifecycle", "onDestroy called");
     }

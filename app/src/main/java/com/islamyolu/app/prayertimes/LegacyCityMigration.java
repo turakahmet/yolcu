@@ -53,21 +53,34 @@ public final class LegacyCityMigration {
     }
 
     /**
+     * Taşınmayı bekleyen eski il kaydı var mı. Ağ kullanmaz. Eski kaydı olmayan yeni kurulum
+     * işaretlenir; sonradan hava durumu için yazılan il adı eski kayıt sanılmaz.
+     */
+    public static boolean hasPendingLegacyCity(@NonNull Context context) {
+        LocationPreferences prefs = prefs(context);
+        if (prefs.getPrayerCitySelection() != null || prefs.getLegacyMigrationState() != null) {
+            return false;
+        }
+        String legacyName = prefs.getLegacyCityName();
+        if (legacyName == null || legacyName.trim().isEmpty()) {
+            prefs.setLegacyMigrationState(STATE_NO_LEGACY);
+            return false;
+        }
+        return true;
+    }
+
+    /**
      * Taşıma önerisi; gerek yoksa (yeni seçim var, daha önce denenmiş, eski kayıt yok) veya
      * eşleşmezse null. Ağ ve disk kullanır.
      */
     @WorkerThread
     @Nullable
     public static Offer findOffer(@NonNull Context context) {
+        if (!hasPendingLegacyCity(context)) {
+            return null;
+        }
         LocationPreferences prefs = prefs(context);
-        if (prefs.getPrayerCitySelection() != null || prefs.getLegacyMigrationState() != null) {
-            return null;
-        }
-        String legacyName = prefs.getLegacyCityName();
-        if (legacyName == null || legacyName.trim().isEmpty()) {
-            prefs.setLegacyMigrationState(STATE_NO_LEGACY);
-            return null;
-        }
+        String legacyName = nonNull(prefs.getLegacyCityName());
         RemoteResult<PlacesResponse> turkey = IslamYoluApplication.from(context)
                 .getPrayerTimesRepository().fetchPlaces(TURKEY_COUNTRY_ID);
         if (!turkey.isSuccess() || turkey.getData() == null) {

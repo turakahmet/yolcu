@@ -68,12 +68,7 @@ public class CitySelectionViewModel extends AndroidViewModel {
 
     /** Başarılı indirme sonrası bir kez tüketilen olay. */
     public static final class Completion {
-        @NonNull final String cityName;
         private boolean handled;
-
-        Completion(@NonNull String cityName) {
-            this.cityName = cityName;
-        }
 
         boolean consume() {
             if (handled) return false;
@@ -570,7 +565,7 @@ public class CitySelectionViewModel extends AndroidViewModel {
             case UPDATED:
             case NOT_MODIFIED:
                 message.setValue(null);
-                completion.setValue(new Completion(item.name));
+                completion.setValue(new Completion());
                 break;
             case CITY_HAS_NO_DATA:
                 unavailableCityIds.add(item.id);

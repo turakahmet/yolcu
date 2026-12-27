@@ -1,5 +1,7 @@
 package com.islamyolu.app.prayertimes.ui;
 
+import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.location.Location;
@@ -8,7 +10,6 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
@@ -40,6 +41,10 @@ import java.util.Locale;
  */
 public class CitySelectionActivity extends AppCompatActivity {
 
+    private static final String EXTRA_FIRST_CHOICE = "firstChoice";
+    /** Bundan kısa pencerede (yatay telefon, bölünmüş ekran) açıklama gösterilmez; yer listeye kalır */
+    private static final int WELCOME_MIN_HEIGHT_DP = 480;
+
     private ActivityCitySelectionBinding binding;
     @Nullable private AlertDialog suggestionDialog;
     private CitySelectionViewModel viewModel;
@@ -68,6 +73,12 @@ public class CitySelectionActivity extends AppCompatActivity {
                     viewModel.onLocationUnavailable(reason);
                 }
             });
+
+    /** @param firstChoice hiç şehir seçilmemiş: neden gerektiği ekranın başında açıklanır */
+    @NonNull
+    public static Intent intent(@NonNull Context context, boolean firstChoice) {
+        return new Intent(context, CitySelectionActivity.class).putExtra(EXTRA_FIRST_CHOICE, firstChoice);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -125,6 +136,7 @@ public class CitySelectionActivity extends AppCompatActivity {
             shownLevel = level;
             renderSteps();
             updateLocationButton();
+            updateWelcome(level);
         });
         viewModel.getSelection().observe(this, selected -> renderSteps());
         bindStepClick(binding.stepCountry, CitySelectionViewModel.Level.COUNTRY);
@@ -151,8 +163,6 @@ public class CitySelectionActivity extends AppCompatActivity {
             if (completion != null && completion.consume()) {
                 allStepsDone = true;
                 renderSteps();
-                Toast.makeText(this, getString(R.string.city_selection_success, completion.cityName),
-                        Toast.LENGTH_LONG).show();
                 setResult(RESULT_OK);
                 finish();
             }
@@ -289,6 +299,13 @@ public class CitySelectionActivity extends AppCompatActivity {
             wordStart = c == ' ' || c == '-' || c == '/' || c == '(';
         }
         return sb.toString();
+    }
+
+    private void updateWelcome(CitySelectionViewModel.Level level) {
+        boolean show = getIntent().getBooleanExtra(EXTRA_FIRST_CHOICE, false)
+                && level == CitySelectionViewModel.Level.COUNTRY
+                && getResources().getConfiguration().screenHeightDp >= WELCOME_MIN_HEIGHT_DP;
+        binding.welcomeText.setVisibility(show ? View.VISIBLE : View.GONE);
     }
 
     private void updateLocationButton() {

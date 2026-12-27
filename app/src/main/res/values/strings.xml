@@ -1035,7 +1035,6 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="city_selection_load_error">Liste yüklenemedi. Lütfen tekrar deneyin.</string>
     <string name="city_selection_download_error">Namaz vakitleri şu an indirilemedi. Mevcut verileriniz korunuyor; lütfen daha sonra tekrar deneyin.</string>
     <string name="city_selection_downloading">%1$s için namaz vakitleri indiriliyor…</string>
-    <string name="city_selection_success">%1$s için 1 yıllık namaz vakitleri indirildi.</string>
     <string name="prayer_city_current">Diyanet vakit şehri: %1$s</string>
     <string name="prayer_city_not_selected">Diyanet vakit şehri henüz seçilmedi.</string>
     <string name="city_selection_use_location">Mevcut konumumu bul</string>
@@ -1394,4 +1393,10 @@ Kisve-i Şerif, İslam kültüründe Kâbe ile özdeşleşmiş önemli bir sembo
     <string name="avatar_tasbih">Tesbih</string>
     <string name="avatar_lantern">Kandil</string>
     <string name="avatar_quran">Rahlede Kur\'ân-ı Kerîm</string>
+
+    <!-- Açılış adımları: ilk şehir seçimi ve giriş önerisi -->
+    <string name="city_selection_welcome">Namaz vakitlerini, bildirimleri ve hava durumunu doğru gösterebilmemiz için şehrinizi seçin. Vakitler bir kez indirilir, sonra internetsiz de çalışır.</string>
+    <string name="startup_sign_in_title">Bilgileriniz kaybolmasın</string>
+    <string name="startup_sign_in_message">Google ile giriş yapın; telefon değiştirseniz de uygulamayı silseniz de adınız ve puanınız geri gelsin.</string>
+    <string name="startup_sign_in_later">Şimdi değil</string>
 </resources>
