@@ -51,7 +51,9 @@ android {
             if (keystorePropsFile.exists()) {
                 signingConfig = signingConfigs.release
             }
-            minifyEnabled = false
+            // R8: kullanılmayan kodu ve kaynakları atar, adları karartır (kurallar: proguard-rules.pro)
+            minifyEnabled = true
+            shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             resValue "string", "app_version", "${defaultConfig.versionName}"
         }
