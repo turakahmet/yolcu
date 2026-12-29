@@ -11,8 +11,8 @@ android {
         applicationId = "com.islamyolu.app"
         minSdk = 27
         targetSdk = 36
-        versionCode = 24
-        versionName = "1.0.24"
+        versionCode = 25
+        versionName = "1.0.25"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -110,6 +110,8 @@ dependencies {
     // --- Google Servisleri ---
     implementation libs.play.services.location
     implementation libs.play.review
+    implementation libs.play.app.update
+    implementation libs.billing
 
     // --- Hesap ve Senkronizasyon (Firebase Spark - ücretsiz) ---
     implementation platform(libs.firebase.bom)

@@ -3,18 +3,11 @@ package com.islamyolu.app.Service;
 import com.islamyolu.app.sound.AppSound;
 import com.islamyolu.app.sound.SoundManager;
 
-import android.app.Activity;
 import android.content.Context;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.google.android.gms.tasks.Task;
-import com.google.android.play.core.review.ReviewException;
-import com.google.android.play.core.review.ReviewInfo;
-import com.google.android.play.core.review.ReviewManager;
-import com.google.android.play.core.review.ReviewManagerFactory;
 import com.islamyolu.app.Rozet.BadgeCelebration;
 import com.islamyolu.app.Rozet.BadgeGroup;
 import com.islamyolu.app.Rozet.BadgeShelf;
@@ -75,37 +68,4 @@ public class BadgeService {
         SoundManager.from(context).play(AppSound.BADGE);
         BadgeCelebration.from(context).show(badge);
     }
-    public void showInAppReview(Activity activity) {
-        // ReviewManager oluştur
-        ReviewManager manager = ReviewManagerFactory.create(activity);
-
-        // İnceleme bilgilerini talep et
-        Task<ReviewInfo> request = manager.requestReviewFlow();
-        request.addOnCompleteListener(task -> {
-            if (task.isSuccessful()) {
-                // Başarılı bir şekilde ReviewInfo alındı
-                ReviewInfo reviewInfo = task.getResult();
-
-                // İnceleme akışını başlat
-                Task<Void> flow = manager.launchReviewFlow(activity, reviewInfo);
-                flow.addOnCompleteListener(flowTask -> {
-                    // İnceleme akışı tamamlandı
-                    // Kullanıcının puanlama yapıp yapmadığı bilgisi API tarafından sağlanmaz
-                    Log.d("InAppReview", "İnceleme akışı tamamlandı");
-                });
-            } else {
-                // Hata durumunda güvenli hata kontrolü
-                Exception exception = task.getException();
-                if (exception instanceof ReviewException) {
-                    int reviewErrorCode = ((ReviewException) exception).getErrorCode();
-                    Log.e("InAppReview", "İnceleme isteği başarısız oldu. Hata kodu: " + reviewErrorCode);
-                } else {
-                    Log.e("InAppReview", "Bilinmeyen hata: " + exception);
-                }
-            }
-        });
-    }
-
 }
-
-

@@ -32,6 +32,8 @@ okhttp = "5.5.1"
 # --- Google Servisleri (Services & Utilities) ---
 play-services-location = "21.4.0"
 play-review = "2.0.2"
+play-app-update = "2.1.0"
+billing = "9.2.1"
 
 # --- Hesap ve Senkronizasyon (Firebase Spark - ücretsiz) ---
 firebase-bom = "35.3.0"           # Auth ve Firestore sürümlerini BoM belirler
@@ -95,6 +97,10 @@ okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor",
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "play-services-location" }
 # In-App Review: Uygulama içi puanlama penceresi
 play-review = { group = "com.google.android.play", name = "review", version.ref = "play-review" }
+# In-App Updates: Google Play'de yeni sürüm olup olmadığını öğrenme
+play-app-update = { group = "com.google.android.play", name = "app-update", version.ref = "play-app-update" }
+# Play Billing: "Destek Ol" ödemeleri
+billing = { group = "com.android.billingclient", name = "billing", version.ref = "billing" }
 
 # --- Hesap ve Senkronizasyon (Firebase Spark - ücretsiz) ---
 # Firebase BoM: Firebase kütüphanelerinin birbiriyle uyumlu sürümlerini tek yerden belirler

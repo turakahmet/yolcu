@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Destek Ol ekranı ve güncelleme penceresi -->
+    <dimen name="support_content_max_width">600dp</dimen>
+    <dimen name="support_card_radius">18dp</dimen>
+    <dimen name="update_dialog_margin">24dp</dimen>
+    <dimen name="update_dialog_max_width">380dp</dimen>
+</resources>

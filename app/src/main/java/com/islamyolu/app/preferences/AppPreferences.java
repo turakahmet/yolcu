@@ -90,6 +90,12 @@ public final class AppPreferences {
         return new ReadingPreferences(open(PreferenceFiles.READING));
     }
 
+    /** Google Play puanlama ve güncelleme hatırlatmalarının kayıtları. */
+    @NonNull
+    public PlayPromptPreferences playPrompts() {
+        return new PlayPromptPreferences(open(PreferenceFiles.PLAY_PROMPTS));
+    }
+
     private SharedPreferences open(String name) {
         return appContext.getSharedPreferences(name, Context.MODE_PRIVATE);
     }

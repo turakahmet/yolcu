@@ -19,6 +19,7 @@ final class PreferenceFiles {
     static final String INTRO = "IntroPrefs";
     static final String SENT_NOTIFICATIONS = "SentNotifications";
     static final String READING = "ReadingPrefs";
+    static final String PLAY_PROMPTS = "PlayPromptPrefs";
 
     private PreferenceFiles() {
     }

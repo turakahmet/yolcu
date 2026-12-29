@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -15,13 +14,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.gms.tasks.Task;
 import com.google.android.material.textfield.TextInputEditText;
-import com.google.android.play.core.review.ReviewException;
-import com.google.android.play.core.review.ReviewInfo;
-import com.google.android.play.core.review.ReviewManager;
-import com.google.android.play.core.review.ReviewManagerFactory;
 import com.islamyolu.app.R;
+import com.islamyolu.app.play.ReviewPrompt;
 
 import java.util.Objects;
 
@@ -30,7 +25,6 @@ public class FeedbackActivity extends AppCompatActivity {
     private Spinner topicSpinner;
 
     private Button submitButton;
-//    private ReviewManager reviewManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,7 +61,7 @@ public class FeedbackActivity extends AppCompatActivity {
         });
 
 
-        showInAppReview();
+        ReviewPrompt.showIfDue(this);
 
         submitButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -103,37 +97,6 @@ public class FeedbackActivity extends AppCompatActivity {
         submitButton = findViewById(R.id.submitButton);
         topicSpinner = findViewById(R.id.topicSpinner);
 
-    }
-
-    private void showInAppReview() {
-        // ReviewManager oluştur
-        ReviewManager manager = ReviewManagerFactory.create(this);
-
-        // İnceleme bilgilerini talep et
-        Task<ReviewInfo> request = manager.requestReviewFlow();
-        request.addOnCompleteListener(task -> {
-            if (task.isSuccessful()) {
-                // Başarılı bir şekilde ReviewInfo alındı
-                ReviewInfo reviewInfo = task.getResult();
-
-                // İnceleme akışını başlat
-                Task<Void> flow = manager.launchReviewFlow(this, reviewInfo);
-                flow.addOnCompleteListener(flowTask -> {
-                    // İnceleme akışı tamamlandı
-                    // Kullanıcının puanlama yapıp yapmadığı bilgisi API tarafından sağlanmaz
-                    Log.d("InAppReview", "İnceleme akışı tamamlandı.");
-                });
-            } else {
-                // Hata durumunda güvenli hata kontrolü
-                Exception exception = task.getException();
-                if (exception instanceof ReviewException) {
-                    int reviewErrorCode = ((ReviewException) exception).getErrorCode();
-                    Log.e("InAppReview", "İnceleme isteği başarısız oldu. Hata kodu: " + reviewErrorCode);
-                } else {
-                    Log.e("InAppReview", "Bilinmeyen hata: " + exception);
-                }
-            }
-        });
     }
 
     private void sendEmail() {

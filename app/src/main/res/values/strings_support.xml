@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Destek Ol ekranı, güncelleme penceresi ve Google Play -->
+    <string name="menu_support">Destek Ol</string>
+    <string name="support_title">İslam Yolu\'na destek olun</string>
+    <string name="support_intro">İslam Yolu ücretsiz ve reklamsızdır. Katkınız, uygulamanın geliştirilmesine ve yeni bölümlerin hazırlanmasına yardımcı olur.</string>
+    <string name="support_share_title">Hayra Ortak Ol</string>
+    <string name="support_share_text">Uygulamanın ücretsiz kalmasına katkı</string>
+    <string name="support_contribution_title">Gönülden Katkı</string>
+    <string name="support_contribution_text">Yeni bölümlerin hazırlanmasına katkı</string>
+    <string name="support_loyalty_title">Vefa Desteği</string>
+    <string name="support_loyalty_text">Uygulamanın uzun ömürlü olmasına destek</string>
+    <string name="support_price_loading">Yükleniyor…</string>
+    <string name="support_price_unknown">Şu an yok</string>
+    <string name="support_buy_description">%1$s, %2$s, satın al</string>
+    <string name="support_note">Destek isteğe bağlıdır ve ek özellik açmaz. Ödeme Google Play üzerinden geliştiriciye yapılır; zekât, sadaka veya bir hayır kurumuna bağış yerine geçmez.</string>
+    <string name="support_thanks">Desteğiniz için teşekkür ederiz. Allah razı olsun.</string>
+    <string name="support_pending">Ödemeniz onay bekliyor. Onaylanınca desteğiniz tamamlanacak.</string>
+    <string name="support_failed">Ödeme tamamlanamadı. Lütfen daha sonra yeniden deneyin.</string>
+    <string name="support_unavailable">Destek seçenekleri şu anda yüklenemedi. İnternet bağlantınızı ve Google Play hesabınızı kontrol edip yeniden deneyin.</string>
+    <string name="update_title">Yeni güncelleme hazır</string>
+    <string name="update_message">İslam Yolu\'nun yeni sürümü yayında. Yenilikleri ve düzeltmeleri almak için uygulamayı güncelleyin.</string>
+    <string name="update_now">Şimdi güncelle</string>
+    <string name="update_later">Daha sonra</string>
+    <string name="play_store_unavailable">Google Play açılamadı.</string>
+</resources>

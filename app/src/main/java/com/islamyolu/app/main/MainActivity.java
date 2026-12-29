@@ -42,6 +42,7 @@ import com.islamyolu.app.account.sync.AccountSyncScheduler;
 import com.islamyolu.app.theme.SystemBars;
 import com.islamyolu.app.Service.AddressResolver;
 import com.islamyolu.app.Service.BadgeService;
+import com.islamyolu.app.play.PlayPrompts;
 import com.islamyolu.app.points.PointsFormat;
 import com.islamyolu.app.points.PointsService;
 import com.islamyolu.app.Service.LocationAccess;
@@ -52,6 +53,7 @@ import com.islamyolu.app.preferences.UserPreferences;
 import com.islamyolu.app.Service.PrayerNotificationService;
 import com.islamyolu.app.sound.AppSound;
 import com.islamyolu.app.sound.SoundManager;
+import com.islamyolu.app.support.SupportBilling;
 import com.islamyolu.app.VakitApi.DailyPrayerWorkerReceiver;
 import com.islamyolu.app.databinding.ActivityMainBinding;
 import com.islamyolu.app.monthlyCalender.MonthlyPrayerActivity;
@@ -126,6 +128,9 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         public void onStartupDone() {
             // İzin yoksa istenir; konum kapalıysa pencere gösterilmez, son kayıtlı konum kullanılır
             locationAccess.requestSingleLocation(false);
+            // Yeni sürüm varsa güncelleme penceresi, yoksa birkaç ziyaretten sonra puanlama
+            PlayPrompts.onAppOpened(MainActivity.this);
+            SupportBilling.finishPurchasesInBackground(MainActivity.this);
         }
     });
 
@@ -246,7 +251,7 @@ public class MainActivity extends AppCompatActivity implements ProfilePictureDia
         DrawerLayout drawer = binding.drawerLayout;
         NavigationView navigationView = binding.navView;
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_dashboard, R.id.nav_home, R.id.nav_gallery, R.id.nav_compass, R.id.nav_zekat, R.id.nav_muze, R.id.nav_rozet)
+                R.id.nav_dashboard, R.id.nav_home, R.id.nav_gallery, R.id.nav_compass, R.id.nav_zekat, R.id.nav_muze, R.id.nav_rozet, R.id.nav_support)
                 .setOpenableLayout(drawer)
                 .build();
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);

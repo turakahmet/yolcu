@@ -57,6 +57,12 @@
         android:label="@string/local_products_title"
         tools:layout="@layout/fragment_local_products" />
 
+    <fragment
+        android:id="@+id/nav_support"
+        android:name="com.islamyolu.app.support.SupportFragment"
+        android:label="@string/menu_support"
+        tools:layout="@layout/fragment_support" />
+
     <activity
         android:id="@+id/nav_monthly_prayer_calendar"
         android:name="com.islamyolu.app.monthlyCalender.MonthlyPrayerActivity"

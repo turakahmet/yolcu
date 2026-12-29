@@ -18,6 +18,7 @@ import com.islamyolu.app.R;
 import com.islamyolu.app.Service.APIService;
 import com.islamyolu.app.Service.BadgeService;
 import com.islamyolu.app.Utils.APIClient;
+import com.islamyolu.app.play.ReviewPrompt;
 import com.islamyolu.app.points.PointsRule;
 import com.islamyolu.app.points.PointsService;
 import com.islamyolu.app.sound.AppSound;
@@ -293,7 +294,7 @@ abstract class BaseGameActivity extends AppCompatActivity {
             sounds.play(AppSound.COMMON_BUTTON);
             finish();
         })).show();
-        badgeService.showInAppReview(this);
+        ReviewPrompt.showIfDue(this);
     }
 
     /** Ekran kapanırken açık kalmaması için pencereyi izler. */
